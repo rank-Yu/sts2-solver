@@ -12,7 +12,7 @@
 
 </div>
 
-Spire Solver is a single-player combat solver Mod for Slay the Spire 2, supporting the public branch v0.111.1 with five characters in Standard mode (for the beta branch, please subscribe to [CombatSolver](https://github.com/Torch1230/CombatSolver)). When a fight starts it reads the current combat and the real random-number state, searches the card-play line for the whole fight, and plays cards and potions in the game automatically.
+Spire Solver is a single-player combat solver Mod for Slay the Spire 2, supporting public v0.111.1 (five characters in Standard mode). When a fight starts it reads the current combat and the real random-number state, searches the card-play line for the whole fight, and plays cards and potions in the game automatically.
 
 In Slay the Spire 2, quitting and re-entering restarts the fight with the same random outcomes; this is the save-and-load (SL) trick, and the solver relies on it to predict each step. Cards and potions are played through the game's own actions.
 

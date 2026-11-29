@@ -19,13 +19,13 @@ class BundleTests(unittest.TestCase):
         self.output = self.root / "output"
         self.output.mkdir()
         self.packages = {}
-        for target, game in zip(bundle.TARGETS, ("0.111.1", "0.113.1")):
+        for target, game in zip(bundle.TARGETS, ("0.111.1",)):
             package = self.root / target
             (package / target).mkdir(parents=True)
             (package / target / "Sts2Solver.Runtime.dll").write_bytes(target.encode())
             for name in ("Sts2Solver.dll", "LICENSE", "README.md"):
                 (package / name).write_text(f"{target}/{name}")
-            manifest = dict(id="Sts2Solver", version="0.2.10", min_game_version=game,
+            manifest = dict(id="Sts2Solver", version="0.2.15", min_game_version=game,
                             dependencies=[dict(id="STS2-RitsuLib", min_version="0.6.11")],
                             has_dll=True, has_pck=False)
             (package / "Sts2Solver.json").write_text(json.dumps(manifest))
@@ -37,7 +37,7 @@ class BundleTests(unittest.TestCase):
             names = set(zipped.namelist())
             self.assertEqual(names, {"Sts2Solver/" + name for name in (
                 "Sts2Solver.dll", "Sts2Solver.json", "LICENSE", "README.md", "build-info.json",
-                "game-public/Sts2Solver.Runtime.dll", "game-public-beta/Sts2Solver.Runtime.dll")})
+                "game-public/Sts2Solver.Runtime.dll")})
             manifest = json.loads(zipped.read("Sts2Solver/Sts2Solver.json"))
             self.assertEqual(manifest["min_game_version"], "0.111.1")
             self.assertEqual(zipped.read("Sts2Solver/Sts2Solver.dll"), b"game-public/Sts2Solver.dll")
@@ -46,13 +46,11 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual(bundle.hashlib.sha256(zipped.read("Sts2Solver/" + name)).hexdigest(), expected)
         self.assertEqual((self.output / "SHA256SUMS.txt").read_text().split()[0], bundle.sha256(archive))
 
-    def test_mixed_mod_versions_are_rejected_before_packaging(self):
-        path = self.packages["game-public"] / "Sts2Solver.json"
-        manifest = bundle.read_json(path)
-        manifest["version"] = "0.2.9"
-        path.write_text(json.dumps(manifest))
-        with self.assertRaisesRegex(ValueError, "版本不同"):
-            bundle.assemble(self.packages, self.output, {})
+    def test_unexpected_target_is_rejected_before_packaging(self):
+        packages = dict(self.packages)
+        packages["game-public-beta"] = self.packages["game-public"]
+        with self.assertRaisesRegex(ValueError, "打包目标不匹配"):
+            bundle.assemble(packages, self.output, {})
         self.assertFalse((self.output / "Sts2Solver").exists())
 
     def test_wrong_runtime_is_rejected(self):
@@ -61,13 +59,21 @@ class BundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "错误的 Runtime"):
             bundle.assemble(self.packages, self.output, {})
 
-    def test_mixed_dependencies_are_rejected(self):
-        path = self.packages["game-public"] / "Sts2Solver.json"
-        manifest = bundle.read_json(path)
-        manifest["dependencies"] = []
-        path.write_text(json.dumps(manifest))
-        with self.assertRaisesRegex(ValueError, "dependencies"):
-            bundle.assemble(self.packages, self.output, {})
+    def test_manifest_version_mismatch_is_rejected_before_build(self):
+        source, game = self.root / "source", self.root / "game"
+        (source / "src/Mod").mkdir(parents=True)
+        game.mkdir()
+        (source / "Directory.Build.props").write_text(
+            "<Project><PropertyGroup><SolverVersion>0.2.15</SolverVersion></PropertyGroup></Project>")
+        (source / "src/Mod/GameTarget.props").write_text(
+            "<Project><PropertyGroup><SolverGameTarget>game-public</SolverGameTarget>"
+            "<SolverGameVersion>0.111.1</SolverGameVersion>"
+            "<RitsuLibReferenceTarget>0.111.0</RitsuLibReferenceTarget></PropertyGroup></Project>")
+        (source / "src/Mod/Sts2Solver.json").write_text(json.dumps(
+            {"version": "0.2.14", "min_game_version": "0.111.1"}))
+        (game / "release_info.json").write_text(json.dumps({"version": "v0.111.1", "commit": "cc1f9462"}))
+        with self.assertRaisesRegex(ValueError, "清单版本与构建配置不一致"):
+            bundle.inspect_source(source, "game-public", game)
 
     def test_wrong_game_is_rejected_before_build(self):
         source, game = self.root / "source", self.root / "game"

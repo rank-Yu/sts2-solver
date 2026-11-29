@@ -95,7 +95,10 @@ public static class ModEntry
         RitsuLibFramework.SubscribeLifecycle<CombatEndedEvent>(
             static _ => NativeCallbackGuard.OnCombatEnded());
         if (CombatManager.Instance != null)
+        {
+            CombatManager.Instance.CombatBegan += NativeCallbackGuard.OnCombatBegan;
             CombatManager.Instance.TurnStarted += NativeCallbackGuard.OnTurnStarted;
+        }
         else
             ModLog.Error("[Sts2Solver] TURN_EVENT_UNAVAILABLE reason=CombatManager_missing");
 #if STS2_SOLVER_TESTING

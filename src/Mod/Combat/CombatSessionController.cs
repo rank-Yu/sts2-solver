@@ -573,6 +573,43 @@ internal static partial class CombatSessionController
         }
         if (state.Players.Count == 1 && _player != null)
             CombatLogRecorder.BeginCombat(state, _player);
+        CompileCombatRules(state);
+        PublishSnapshot();
+        ModLog.Info(
+            $"[Sts2Solver] CONTROLLER_BEGIN combat={state.GetHashCode()} players={state.Players.Count} " +
+            $"auto_search={_autoSearch} run={_runCombat} " +
+            $"multiplayer={IsMultiplayerSession} error={_errorCode ?? "-"}");
+    }
+
+    /// <summary>
+    /// Refreshes the frozen rules and tracker after <c>Hook.BeforeCombatStart</c> and
+    /// <c>Hook.BeforeCombatStartLate</c> have finished (DelicateFrond, PetrifiedToad,
+    /// TeaOfDiscourtesy, GalvanicPower, VitalSparkPower). <see cref="BeginCombat"/> runs in the
+    /// prefix of <c>BeforeCombatStart</c>, before those hooks populate potion slots and cards.
+    /// </summary>
+    internal static void OnCombatBegan(CombatState state)
+    {
+        RequireMainThread();
+        if (!_combatActive || !ReferenceEquals(_state, state))
+            return;
+        ReconcilePersistedPotionDirectives();
+        CompileCombatRules(state);
+        if (_importErrorCode == null && _phase == CombatUiPhase.Failed)
+            _phase = CombatUiPhase.WaitingTurn;
+        PublishSnapshot();
+    }
+
+    private static void CompileCombatRules(CombatState state)
+    {
+        _tracker?.Detach(state);
+        _rules = null;
+        _tracker = null;
+        _trackerSeeded = false;
+        _names = null;
+        _importErrorCode = null;
+        _importErrorDetail = null;
+        _errorCode = null;
+        _errorDetail = null;
         if (state.Players.Count == 1 && state.RunState is RunState runState && _player != null)
         {
             try
@@ -623,11 +660,6 @@ internal static partial class CombatSessionController
             _runCombat = CanRunCombat();
 #endif
         _potionHistoryAtStart = CombatManager.Instance.History.Entries.OfType<PotionUsedEntry>().Count();
-        PublishSnapshot();
-        ModLog.Info(
-            $"[Sts2Solver] CONTROLLER_BEGIN combat={state.GetHashCode()} players={state.Players.Count} " +
-            $"auto_search={_autoSearch} run={_runCombat} " +
-            $"multiplayer={IsMultiplayerSession} error={_errorCode ?? "-"}");
     }
 
     internal static async Task<bool> CancelAndWaitAsync(NGame host, string reason,

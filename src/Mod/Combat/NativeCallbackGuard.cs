@@ -56,6 +56,9 @@ internal static class NativeCallbackGuard
 #endif
         });
 
+    internal static void OnCombatBegan(CombatState state)
+        => Try("CombatBegan", () => CombatSessionController.OnCombatBegan(state));
+
     internal static void OnTurnStarted(CombatState state)
         => Try("TurnStarted", () => CombatSessionController.OnTurnStarted(state));
 

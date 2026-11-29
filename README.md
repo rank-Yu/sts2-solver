@@ -2,10 +2,11 @@
 
 # 尖塔求解
 
-**中文** | [English](README.en.md) | [技术博客](https://rank-yu.github.io/sts2-solver)
+**中文** | [English](README.en.md)
 
 [![STS2 v0.111.1](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F%E7%89%88%E6%9C%AC-v0.111.1-8B0000)](#)
 [![RitsuLib 0.6.11+](https://img.shields.io/badge/RitsuLib-0.6.11%2B-6A5ACD)](#)
+[![技术博客](https://img.shields.io/badge/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2-rank--yu.github.io-0969da)](https://rank-yu.github.io/sts2-solver)
 [![License: MIT](https://img.shields.io/github/license/rank-Yu/sts2-solver?color=green)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/rank-Yu/sts2-solver?style=flat&logo=github)](https://github.com/rank-Yu/sts2-solver/stargazers)
 

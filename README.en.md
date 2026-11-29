@@ -2,10 +2,11 @@
 
 # Spire Solver
 
-[中文](README.md) | **English** | [Technical Blog](https://rank-yu.github.io/sts2-solver)
+[中文](README.md) | **English**
 
 [![STS2 v0.111.1](https://img.shields.io/badge/game-v0.111.1-8B0000)](#)
 [![RitsuLib 0.6.11+](https://img.shields.io/badge/RitsuLib-0.6.11%2B-6A5ACD)](#)
+[![Technical Blog](https://img.shields.io/badge/blog-rank--yu.github.io-0969da)](https://rank-yu.github.io/sts2-solver)
 [![License: MIT](https://img.shields.io/github/license/rank-Yu/sts2-solver?color=green)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/rank-Yu/sts2-solver?style=flat&logo=github)](https://github.com/rank-Yu/sts2-solver/stargazers)
 

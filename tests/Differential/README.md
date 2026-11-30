@@ -47,6 +47,7 @@ dotnet artifacts/bin/Differential/release/Differential.dll --import-negative
 胖地精用例比较原版金币比例与求解器的保钱目标，同时检验从逃跑后的状态重新开始搜索。两组用药用例都要求本回合击杀，并用禁药搜索验证药水是胜利所必需的。
 
 ```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/deathbringer-gremlin-reinforcements.json play:0:255
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fat-gremlin-reward.json hp-loss-clamp gremlin-gold:100 play:0:2 end end gremlin-gold:50
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fat-gremlin-reward.json gremlin-gold:100 end play:0:2 end end gremlin-gold:0
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/smart-cheaper.json potion-win:POTION_SHAPED_ROCK

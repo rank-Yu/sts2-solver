@@ -27,7 +27,6 @@
     "THIEVERY_MOVE"
   ],
   "initialPlayerBlock": 30,
-  "theftPolicyForTest": "LetEscape",
   "flashPrefixActions": [
     "EndTurn"
   ]

@@ -2,10 +2,6 @@ using Sts2Solver.Simulation.Combat;
 
 namespace Sts2Solver.Content.Cards.Necrobinder;
 
-/// <summary>
-/// <c>Deathbringer</c>: for each hittable enemy in roster order, apply Doom then Weak
-/// (<c>CardOnPlaySupport.Apply</c>'s Deathbringer case).
-/// </summary>
 [ContentId("DEATHBRINGER")]
 public sealed class Deathbringer : CardDef
 {
@@ -13,28 +9,9 @@ public sealed class Deathbringer : CardDef
 
     public override void OnPlay(ref Exec x)
     {
-        int doom = (int)NecrobinderContent.Var(ref x, 0);
-        int weak = (int)NecrobinderContent.Var(ref x, 1);
-        ushort doomId = Registry.PowerId<Powers.DoomPower>();
-        ushort weakId = Registry.PowerId<Powers.WeakPower>();
-        // Native ApplyAll enumerates a HittableEnemies snapshot; a Doom application can kill its target
-        // (Sleight of Flesh) and compact the live roster, which must not skip later enemies.
-        Span<byte> owners = stackalloc byte[Limits.Enemies];
-        int count = x.B.RosterCount;
-        for (int position = 0; position < count; position++)
-            owners[position] = Kernel.EnemyOwner(x.B.Roster[position]);
-        for (int position = 0; position < count; position++)
-        {
-            byte enemy = owners[position];
-            if (!Kernel.IsHittable(x.B, enemy))
-                continue;
-            Kernel.ApplyPower(ref x, enemy, doomId, doom, Limits.PlayerOwner);
-            if (x.NeedsChoice)
-                return;
-            Kernel.ApplyPower(ref x, enemy, weakId, weak, Limits.PlayerOwner);
-            if (x.NeedsChoice)
-                return;
-        }
+        CardEffects.ApplyToAllEnemies(ref x, Registry.PowerId<Powers.DoomPower>(), 0);
+        if (!x.NeedsChoice)
+            CardEffects.ApplyToAllEnemies(ref x, Registry.PowerId<Powers.WeakPower>(), 1);
     }
 }
 

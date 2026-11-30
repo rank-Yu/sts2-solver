@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "deathbringer-gremlin-reinforcements",
+  "characterId": "NECROBINDER",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "DEATHBRINGER",
+  "enemyCurrentHp": 1,
+  "clearPlayerPiles": true,
+  "cards": [{ "cardId": "DEATHBRINGER", "pile": "Hand" }],
+  "powers": [{ "powerId": "SLEIGHT_OF_FLESH_POWER", "target": "Player", "amount": 9 }]
+}

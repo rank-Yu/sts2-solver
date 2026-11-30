@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "p13-exoskeletons-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-exoskeletons-weak.json\u0022}",
-  "rulesSha256": "7fea434c1690b4724a61a6b745984f54bbd3be291e093e10371769dae2ddce3c",
+  "rulesSha256": "6041f20395f0ff7605e9ed189690c35e1e75571098ee84d4149fc40b1d9718d6",
   "counts": {
     "roots": 1,
     "k1": 17,

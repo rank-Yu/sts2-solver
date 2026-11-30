@@ -1,4 +1,4 @@
-// Native 0.113.0 (16ac0fe3); compared with CombatSolver
+// Native 0.114.0 (a7b9a9c0); compared with CombatSolver
 // src/Engine/InCombat/Mirrors/Cards/OnPlay/FoolArrowCardMirrors.cs at
 // f48b69c590cb8b689ec7fdf033c2f62e625e0f1e (MIT, Copyright (c) 2026 Torch1230 and contributors).
 using Sts2Solver.Simulation.Combat;
@@ -31,8 +31,8 @@ public abstract class SingleArrowCard : CardDef
 [ContentId("QUICK_SHOT")] public sealed class QuickShot : SingleArrowCard;
 [ContentId("SKY_SHOT")] public sealed class SkyShot : SingleArrowCard;
 
-[ContentId("RAPID_SHOT")]
-public sealed class RapidShot : SingleArrowCard
+[ContentId("TWIN_SHOT")]
+public sealed class TwinShot : SingleArrowCard
 {
     public override IReadOnlyList<string> VarNames => ["Damage", "HitCount"];
     public override void OnPlay(ref Exec x)

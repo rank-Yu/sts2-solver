@@ -326,126 +326,96 @@ public static partial class Kernel
         decimal modified = HookDispatch.ModifyDamage(ref x, target, dealer, amount, props, hasCardSource, cardSource, capOnly);
         if (x.NeedsChoice)
             return false;
-        // HookMirrors.BeforeDamageReceived iterates the run listeners without the ending gate; deck cards
-        // outside combat with this hook are rejected at admission, so the combat listeners are the list.
+        // CreatureCmd.GetDamageResults computes every redirect, Block and HP loss before
+        // BeforeDamageReceived. Retaliation may spend the same Block or kill a creature.
+        int first = count;
+        int originalIndex = count++;
+        DamageResult original;
+        int petIndex = -1;
+        decimal remaining = modified;
+        if (target == Limits.PlayerOwner && props.IsPoweredAttack() && x.B.Wuppy.IsAlive
+            && Registry.TryPower("WUPPYS_LOYALTY_POWER", out ushort loyalty)
+            && GetAmount(x.B, Limits.WuppyOwner, loyalty) != 0)
+        {
+            petIndex = count++;
+            results[petIndex] = PreviewHpLoss(x.B, Limits.WuppyOwner, remaining, props);
+            remaining = results[petIndex].OverkillDamage;
+        }
+        byte blockOwner = target is Limits.OstyOwner or Limits.WuppyOwner ? Limits.PlayerOwner : target;
+        decimal blocked = (props & ValueProps.Unblockable) == 0 ? Math.Min(x.B.Creature(blockOwner).Block, remaining) : 0m;
+        decimal unblocked = Math.Max(0m, remaining - blocked);
+        HpLossContext loss = new(target, props, dealer, hasCardSource, cardSource);
+        Span<Listener> changed = stackalloc Listener[HookDispatch.MaxListenerCount(x.B, x.R) * 2];
+        bool hasHpLossHooks = (Registry.AnyHooks & HpLossHooks) != 0;
+        if (hasHpLossHooks)
+            unblocked = HookDispatch.ModifyHpLost(ref x, loss, unblocked, afterOsty: false, changed, out _);
+        byte redirect = HookDispatch.ModifyUnblockedDamageTarget(ref x, target, unblocked, props, dealer);
+        int changedCount = 0;
+        if (hasHpLossHooks)
+        {
+            HpLossContext redirectedLoss = new(redirect, props, dealer, hasCardSource, cardSource);
+            unblocked = HookDispatch.ModifyHpLost(ref x, redirectedLoss, unblocked, afterOsty: true, changed, out changedCount);
+        }
+        DamageResult hit = PreviewHpLoss(x.B, redirect, unblocked, props);
+        int redirectIndex = -1;
+        int overflowCount = 0;
+        if (redirect == target)
+            original = hit;
+        else
+        {
+            redirectIndex = count++;
+            results[redirectIndex] = hit;
+            decimal overflow = hit.OverkillDamage;
+            if (hasHpLossHooks)
+                overflow = HookDispatch.ModifyHpLost(ref x, loss, overflow, afterOsty: true, changed[changedCount..], out overflowCount);
+            original = PreviewHpLoss(x.B, target, overflow, props);
+        }
+        original.BlockedDamage = (int)blocked;
+        original.WasBlockBroken = blocked > 0 && x.B.Creature(target).Block <= blocked;
+        original.WasFullyBlocked = (props & ValueProps.Unblockable) == 0
+            && (blocked > 0 || x.B.Creature(target).Block > 0) && (int)unblocked == 0;
+        results[originalIndex] = original;
+        if (blockOwner != target && redirect == target)
+        {
+            results[count++] = new DamageResult { Receiver = blockOwner, Props = props,
+                BlockedDamage = original.BlockedDamage, WasBlockBroken = original.WasBlockBroken,
+                WasFullyBlocked = original.WasFullyBlocked };
+        }
         BeforeDamageReceivedHook before = new()
         {
             Target = target, Amount = modified, Props = props, Dealer = dealer, HasCardSource = hasCardSource, CardSource = cardSource,
         };
         HookDispatch.Dispatch(ref x, ref before, gatedByEnding: false);
-        if (x.NeedsChoice)
-            return false;
-        // The block holder is the pet owner (CreatureCmd.UseBlockTarget): Osty's incoming damage spends
-        // the player's block.
-        // Native v0.113.1 WuppysLoyalty redirects before block. BeforeWuppy is an empty
-        // HP-loss phase; only overkill proceeds through the player block and Osty pipeline.
-        if (target == Limits.PlayerOwner && props.IsPoweredAttack() && x.B.Wuppy.IsAlive
-            && Registry.TryPower("WUPPYS_LOYALTY_POWER", out ushort loyalty)
-            && GetAmount(x.B, Limits.WuppyOwner, loyalty) != 0)
+        if (x.NeedsChoice) return false;
+        if (petIndex >= 0)
+            LoseHp(ref x.B.Wuppy, Limits.WuppyOwner, results[petIndex].UnblockedDamage, props);
+        if (blockOwner != target && redirect == target)
+            DamageBlock(ref x.B.Creature(blockOwner), original.BlockedDamage, props);
+        DamageBlock(ref x.B.Creature(target), original.BlockedDamage, props);
+        if (redirectIndex >= 0)
+            LoseHp(ref x.B.Creature(redirect), redirect, hit.UnblockedDamage, props);
+        HookDispatch.AfterModifyingHpLostAfterOsty(ref x, changed[..changedCount]);
+        if (x.NeedsChoice) return false;
+        LoseHp(ref x.B.Creature(target), target, original.UnblockedDamage, props);
+        HookDispatch.AfterModifyingHpLostAfterOsty(ref x, changed.Slice(changedCount, overflowCount));
+        for (int index = first; index < count; index++)
         {
-            DamageResult pet = LoseHp(ref x.B.Wuppy, Limits.WuppyOwner, modified, props);
-            pet.HasCardSource = hasCardSource;
-            pet.CardSource = cardSource;
-            RecordDamageReceived(ref x.B, Limits.WuppyOwner, dealer, ref pet);
-            results[count++] = pet;
-            modified = pet.OverkillDamage;
+            ref DamageResult result = ref results[index];
+            result.HasCardSource = hasCardSource;
+            result.CardSource = cardSource;
+            RecordDamageReceived(ref x.B, result.Receiver, dealer, ref result);
         }
-        byte blockTarget = target is Limits.OstyOwner or Limits.WuppyOwner ? Limits.PlayerOwner : target;
-        decimal blocked = DamageBlock(ref x.B.Creature(blockTarget), modified, props);
-        decimal unblocked = Math.Max(modified - blocked, 0m);
-        // ModifyHpLost's before-Osty phase is evaluated on the original target, then
-        // Hook.ModifyUnblockedDamageTarget chooses the HP-loss receiver, then the after-Osty phase runs
-        // on that receiver. A listener that changed the truncated amount is notified afterwards. The
-        // redirect query itself is dispatched even without HP-loss hooks (DieForYouPower has none).
-        HpLossContext loss = new(target, props, dealer, hasCardSource, cardSource);
-        Span<Listener> changed = stackalloc Listener[HookDispatch.MaxListenerCount(x.B, x.R) * 2];
-        bool hasHpLossHooks = (Registry.AnyHooks & HpLossHooks) != 0;
-        if (hasHpLossHooks)
-        {
-            unblocked = HookDispatch.ModifyHpLost(ref x, loss, unblocked, afterOsty: false, changed, out _);
-            if (x.NeedsChoice)
-                return false;
-        }
-        byte redirect = HookDispatch.ModifyUnblockedDamageTarget(ref x, target, unblocked, props, dealer);
-        if (x.NeedsChoice)
-            return false;
-        if (hasHpLossHooks && (redirect == target
-                || (Registry.AnyHooks & AfterOstyHooks) != 0))
-        {
-            HpLossContext redirectedLoss = new(redirect, props, dealer, hasCardSource, cardSource);
-            unblocked = HookDispatch.ModifyHpLost(ref x, redirectedLoss, unblocked, afterOsty: true, changed, out int changedCount);
-            HookDispatch.AfterModifyingHpLostAfterOsty(ref x, changed[..changedCount]);
-            if (x.NeedsChoice)
-                return false;
-        }
-        if (redirect != target)
-            return RecordRedirectedDamage(ref x, target, redirect, blocked, unblocked, props, dealer,
-                hasCardSource, cardSource, results, ref count);
-        target = redirect;
-        ref Creature creature = ref x.B.Creature(target);
-        DamageResult result = LoseHp(ref creature, target, unblocked, props);
-        result.HasCardSource = hasCardSource;
-        result.CardSource = cardSource;
-        result.BlockedDamage = (int)blocked;
-        result.WasBlockBroken = creature.Block <= 0 && blocked > 0m;
-        result.WasFullyBlocked = (props & ValueProps.Unblockable) == 0
-            && (blocked > 0m || creature.Block > 0)
-            && (int)unblocked == 0;
-        RecordDamageReceived(ref x.B, target, dealer, ref result);
-        results[count++] = result;
-        return true;
+        return !x.NeedsChoice;
     }
 
-    /// <summary>
-    /// The two-result branch of <c>CombatPredictionSimulator.TryDamageTarget</c> when
-    /// <c>ModifyUnblockedDamageTarget</c> moved the HP loss off the original receiver: the redirected
-    /// receiver loses <paramref name="unblocked"/>, then the original receiver loses the modified overkill.
-    /// </summary>
-    private static bool RecordRedirectedDamage(ref Exec x, byte originalTarget, byte redirect,
-        decimal blocked, decimal unblocked, ValueProps props, byte dealer, bool hasCardSource,
-        in Card cardSource, scoped Span<DamageResult> results, ref int count)
+    private static DamageResult PreviewHpLoss(in Battle battle, byte owner, decimal amount, ValueProps props)
     {
-        ref Creature redirected = ref x.B.Creature(redirect);
-        DamageResult redirectedResult = LoseHp(ref redirected, redirect, unblocked, props);
-        redirectedResult.HasCardSource = hasCardSource;
-        redirectedResult.CardSource = cardSource;
-        redirectedResult.BlockedDamage = (int)blocked;
-        ref Creature original = ref x.B.Creature(originalTarget);
-        redirectedResult.WasBlockBroken = original.Block <= 0 && blocked > 0m;
-        redirectedResult.WasFullyBlocked = (props & ValueProps.Unblockable) == 0
-            && (blocked > 0m || original.Block > 0)
-            && (int)unblocked == 0;
-        RecordDamageReceived(ref x.B, redirect, dealer, ref redirectedResult);
-        results[count++] = redirectedResult;
-
-        decimal overflow = redirectedResult.OverkillDamage;
-        if ((Registry.AnyHooks & HpLossHooks) != 0)
-        {
-            Span<Listener> changed = stackalloc Listener[HookDispatch.MaxListenerCount(x.B, x.R) * 2];
-            HpLossContext loss = new(originalTarget, props, dealer, hasCardSource, cardSource);
-            overflow = HookDispatch.ModifyHpLost(ref x, loss, overflow, afterOsty: true, changed, out int changedCount);
-            HookDispatch.AfterModifyingHpLostAfterOsty(ref x, changed[..changedCount]);
-            if (x.NeedsChoice)
-                return false;
-        }
-        DamageResult originalResult = overflow > 0m
-            ? LoseHp(ref original, originalTarget, overflow, props)
-            : new DamageResult { Receiver = originalTarget, Props = props };
-        originalResult.HasCardSource = hasCardSource;
-        originalResult.CardSource = cardSource;
-        originalResult.BlockedDamage = (int)blocked;
-        originalResult.WasBlockBroken = redirectedResult.WasBlockBroken;
-        originalResult.WasFullyBlocked = redirectedResult.WasFullyBlocked;
-        RecordDamageReceived(ref x.B, originalTarget, dealer, ref originalResult);
-        results[count++] = originalResult;
-        return true;
+        Creature creature = battle.Creature(owner);
+        return LoseHp(ref creature, owner, amount, props);
     }
 
     private const HookMask HpLossHooks = HookMask.ModifyHpLostBeforeOsty | HookMask.ModifyHpLostBeforeOstyLate
         | HookMask.ModifyHpLostAfterOsty | HookMask.ModifyHpLostAfterOstyLate | HookMask.AfterModifyingHpLostAfterOsty;
-
-    private const HookMask AfterOstyHooks = HookMask.ModifyHpLostAfterOsty | HookMask.ModifyHpLostAfterOstyLate
-        | HookMask.AfterModifyingHpLostAfterOsty;
 
     /// <summary>Mirrors <c>CombatPredictionSimulator.ProcessDamageResults</c>.</summary>
     private static void ProcessDamageResults(ref Exec x, scoped ReadOnlySpan<DamageResult> results, byte dealer)
@@ -607,13 +577,14 @@ public static partial class Kernel
                 if (teammate != owner && x.B.Creature(teammate).IsAlive)
                     aliveTeammates[aliveCount++] = teammate;
             }
-            if (remove && InRoster(x.B, owner))
+            bool acting = (x.B.Enemy(owner).Flags & EnemyFlags.ActingThisRound) != 0;
+            if (!acting && remove && InRoster(x.B, owner))
                 RemoveFromRoster(ref x.B, owner);
             // ICombatPredictionCreatureSemantics.IsPrimaryEnemy reads EffectivePowers, which hold only the powers of
             // roster creatures: once removed, the dead enemy has no secondary-making power there. Native
             // reads IsPrimaryEnemy before RemoveAllPowersAfterDeath.
             bool isPrimary = !InRoster(x.B, owner) || IsPrimaryEnemy(x.B, owner);
-            if (deathPass)
+            if (deathPass && !acting)
             {
                 CompleteEnemyDeath(ref x, owner);
                 if (x.NeedsChoice)

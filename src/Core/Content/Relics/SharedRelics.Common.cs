@@ -173,9 +173,8 @@ public sealed class CentennialPuzzle : RelicDef
 }
 
 /// <summary>
-/// <c>HappyFlower</c>: <c>AfterSideTurnStart</c> advances its cycle and grants Energy on wrap
-/// (<c>SimulatedCombatState.RelicTurnStart.TriggerRelicsAfterSideTurnStart</c>).
-/// Counter = turns seen in the current cycle.
+/// v0.114.0 advances the cycle before the player's side starts and grants pending energy
+/// in AfterPlayerTurnStartEarly. Aux retains the pending grant through opening choices.
 /// </summary>
 [ContentId("HAPPY_FLOWER")]
 public sealed class HappyFlower : RelicDef
@@ -185,15 +184,22 @@ public sealed class HappyFlower : RelicDef
     // HappyFlower.cs: EnergyVar(1), DynamicVar("Turns", 3m).
     public override IReadOnlyList<string> VarNames => ["Energy", "Turns"];
 
-    public override void AfterSideTurnStart(ref Exec x, Listener self, Side side)
+    public override void BeforeSideTurnStart(ref Exec x, Listener self, Side side)
     {
         if (side != Side.Player || Kernel.IsOverOrEnding(x.B))
             return;
         ref RelicState relic = ref x.B.RelicState(x.R, self.Index);
         int turns = (int)x.R.RelicVar(Id, 1);
         relic.Counter = (relic.Counter + 1) % turns;
-        if (relic.Counter == 0)
-            Kernel.GainEnergy(ref x, x.R.RelicVar(Id, 0));
+        relic.Aux = relic.Counter == 0 ? 1 : 0;
+    }
+
+    public override void AfterPlayerTurnStartEarly(ref Exec x, Listener self)
+    {
+        ref RelicState relic = ref x.B.RelicState(x.R, self.Index);
+        if (relic.Aux == 0) return;
+        relic.Aux = 0;
+        Kernel.GainEnergy(ref x, x.R.RelicVar(Id, 0));
     }
 }
 

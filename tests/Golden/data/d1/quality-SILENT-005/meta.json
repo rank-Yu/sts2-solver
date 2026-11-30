@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "quality-SILENT-005",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/SILENT-005/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/SILENT-005/request.json\u0022}",
-  "rulesSha256": "725148b6ff523569c60677aa25fefac9013d19d01a9a2646ec24a1f212355ba4",
+  "rulesSha256": "873877043cc30b4d4665d9eb61e96d6d6dbc0c3a64bcebf3a2cc619909d63c5c",
   "counts": {
     "roots": 1,
     "k1": 17,

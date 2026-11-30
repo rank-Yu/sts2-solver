@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "a3-devoted-sculptor-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-devoted-sculptor-weak.json\u0022}",
-  "rulesSha256": "845e7013890d0a684ddedfd9980f18dc46c8771fa48bcabffae54d3f28dab6ed",
+  "rulesSha256": "ead744220c30ad84f39079a52639c43e5f7f7ba66ff7fb9f9a13927c4e6af999",
   "counts": {
     "roots": 1,
     "k1": 7,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "lr-c2-generation",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-lr-c2-generation.json\u0022}",
-  "rulesSha256": "7be151e2b4243dcb70905e1f618f69fb85e438d91e8e7702438d36e6d0503078",
+  "rulesSha256": "405a10f2498d0bf6551ffbeb025c867d2a0fc4365f58f92b0724bcc29749ed0e",
   "counts": {
     "roots": 1,
     "k1": 11,

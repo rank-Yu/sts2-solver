@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "relic-mighty-wings",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-relic-mighty-wings.json\u0022}",
-  "rulesSha256": "fdea6f9d9f24719ee3f9caf57f0bae69a4b9eb30d6aeaa048f42878d02671b1b",
+  "rulesSha256": "a77f4bf935865376c274b184dbee2c7ff4823d232376494fdbcbcecb145c3398",
   "counts": {
     "roots": 1,
     "k1": 7,

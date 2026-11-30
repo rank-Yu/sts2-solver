@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "tw-gremlin-merc",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-tw-gremlin-merc.json\u0022}",
-  "rulesSha256": "26b23b00592ca442b7affe1c50da1ff2b7258e8ee33fe54b835c2c9bc046f337",
+  "rulesSha256": "b181fca2eb6f40da1f6c9356f5231d4793d89c3fb02334fc2685cf359f89fc99",
   "counts": {
     "roots": 1,
     "k1": 7,

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "v114-wither-recapture",
+  "characterId": "IRONCLAD",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "NATIVE114",
+  "initialPlayerMaxHp": 100,
+  "initialPlayerHp": 100,
+  "initialEnemyMaxHps": [
+    190,
+    190
+  ],
+  "initialEnemyCurrentHps": [
+    190,
+    190
+  ],
+  "initialPlayerEnergy": 15,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    {
+      "cardId": "WITHER",
+      "pile": "Hand",
+      "dynamicVars": {
+        "Damage": 17
+      }
+    },
+    {
+      "cardId": "WITHER",
+      "pile": "Hand",
+      "dynamicVars": {
+        "Damage": 9
+      }
+    }
+  ],
+  "initialPlayerBlock": 8
+}

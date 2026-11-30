@@ -13,7 +13,7 @@
   "clearPlayerPiles": true,
   "cards": [
     {
-      "cardId": "RAPID_SHOT",
+      "cardId": "TWIN_SHOT",
       "pile": "Hand"
     },
     {

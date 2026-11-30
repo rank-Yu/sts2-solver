@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "qt2-art-of-war-endturn",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qt2-art-of-war-endturn.json\u0022}",
-  "rulesSha256": "30d03399d2ba99089580e53117b6b55e5102c2a2bbd50492632343011338d130",
+  "rulesSha256": "36fe96ad316ad5dff63d8401e825bfac7d02c52436923b7c17b185a411908c58",
   "counts": {
     "roots": 1,
     "k1": 2,

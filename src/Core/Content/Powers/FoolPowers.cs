@@ -1,4 +1,4 @@
-// Checked against native 0.113.0 (16ac0fe3) and CombatSolver's
+// Checked against native 0.114.0 (a7b9a9c0) and CombatSolver's
 // src/Engine/InCombat/Mirrors/Hooks/Attack/AimPowerMirrors.cs at
 // f48b69c590cb8b689ec7fdf033c2f62e625e0f1e (MIT, Copyright (c) 2026 Torch1230 and contributors).
 using Sts2Solver.Simulation.Combat;
@@ -55,7 +55,8 @@ public sealed class ImpaledPower : PowerDef
 
     public override void AfterDamageReceived(ref Exec x, Listener self, in DamageResult result, byte dealer)
     {
-        if (result.Receiver != self.Owner || dealer != x.B.Powers[self.Index].Applier
+        if (result.Receiver != self.Owner || dealer == Limits.NoOwner || !result.HasCardSource
+            || x.B.Powers[self.Index].Applier != Limits.PlayerOwner
             || !result.Props.IsPoweredAttack()) return;
         if (--x.B.Powers[self.Index].Aux0 > 0) return;
         x.B.Powers[self.Index].Aux0 = (int)x.R.PowerVar(Id, 0);

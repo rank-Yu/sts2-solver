@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "nb-c-utility",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-c-utility.json\u0022}",
-  "rulesSha256": "8d604c930d4a2e77391e8580b1e4e438d3eac07fc577788e2730912721979165",
+  "rulesSha256": "5f5241c357154cc337b0cc34edc71b9f76663b42da2b6800128df974fd506a0a",
   "counts": {
     "roots": 1,
     "k1": 67,

@@ -1,4 +1,4 @@
-// 对照游戏 0.113.0 (16ac0fe3) 的同名 CardModel。
+// 对照游戏 0.114.0 (a7b9a9c0) 的同名 CardModel。
 using Sts2Solver.Simulation.Combat;
 using Sts2Solver.Content.Powers;
 namespace Sts2Solver.Content.Cards.Fool;
@@ -123,8 +123,5 @@ public sealed class MythicForm : CardDef
     public override void OnPlay(ref Exec x)
     {
         FoolEffects.Apply<MythicFormPower>(ref x, 1);
-        if (x.NeedsChoice || x.Card.Upgrade == 0) return;
-        int power = Kernel.FindPower(x.B, Limits.PlayerOwner, Registry.PowerId<MythicFormPower>());
-        if (power >= 0) x.B.Powers[power].Aux0++;
     }
 }

@@ -264,11 +264,12 @@ public sealed class Expose : CardDef
     {
         if (x.Target == Limits.NoOwner)
             return;
+        int vulnerable = (int)CardEffects.Var(x, 0);
         if (x.B.Creature(x.Target).Block > 0)
             Kernel.LoseBlock(ref x, x.Target, x.B.Creature(x.Target).Block, Limits.PlayerOwner);
         if (Kernel.GetAmount(x.B, x.Target, Registry.PowerId<Powers.ArtifactPower>()) > 0)
             Kernel.SetPowerAmount(ref x.B, x.Target, Registry.PowerId<Powers.ArtifactPower>(), 0);
-        CardEffects.ApplyToTarget(ref x, Registry.PowerId<Powers.VulnerablePower>(), 0);
+        Kernel.ApplyPower(ref x, x.Target, Registry.PowerId<Powers.VulnerablePower>(), vulnerable, Limits.PlayerOwner);
     }
 }
 

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "a3-construct-menagerie-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-construct-menagerie-normal.json\u0022}",
-  "rulesSha256": "bcb3437e1fb3ba06582f393a159350ea49abeaae9d67fdfb98b1f532d5d9fed5",
+  "rulesSha256": "43b1a54a991198b704b6a40a70cabc5325e665e447cd8a3461a0b7c7c80924e2",
   "counts": {
     "roots": 1,
     "k1": 11,

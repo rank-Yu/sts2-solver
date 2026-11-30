@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "requestsCaptured": 2094,
-  "requestsUnique": 2094,
-  "comparable": 2094,
-  "equal": 2094,
+  "formatVersion": 17,
+  "requestsCaptured": 2134,
+  "requestsUnique": 2134,
+  "comparable": 2134,
+  "equal": 2134,
   "mismatch": 0,
   "timeAffected": 0
 }

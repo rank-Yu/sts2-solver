@@ -1,4 +1,4 @@
-// 对照游戏 0.113.0 (16ac0fe3) 的 BlossomShot、RainShot、Florescence 和 TheShot。
+// 对照游戏 0.114.0 (a7b9a9c0) 的 BlossomShot、RainShot、Florescence 和 TheShot。
 using Sts2Solver.Simulation.Combat;
 using Sts2Solver.Content.Powers;
 namespace Sts2Solver.Content.Cards.Fool;
@@ -12,7 +12,12 @@ public sealed class BlossomShot : SingleArrowCard
         byte target = x.Target;
         if (x.B.Creature(target).IsDead) return;
         int arrow = Kernel.TryShootArrow(ref x);
-        if (arrow < 0 || x.NeedsChoice || x.B.Creature(target).IsDead) return;
+        if (arrow < 0 || x.NeedsChoice) return;
+        if (x.B.Creature(target).IsDead)
+        {
+            x.B.Fool.Arrows[arrow].SetStatus(0);
+            return;
+        }
         int outer = x.B.Fool.ActiveAttack;
         x.B.Fool.ActiveAttack = ++x.B.Fool.AttackSerial;
         try
@@ -44,6 +49,12 @@ public sealed class RainShot : SingleArrowCard
         HookDispatch.Dispatch(ref x, ref before, gatedByEnding: true);
         if (x.NeedsChoice) return;
         Kernel.BeginAttack(ref x, ValueProps.Move, hasCardSource: true);
+        if (x.B.Creature(target).IsDead)
+        {
+            x.B.Fool.Arrows[arrow].SetStatus(0);
+            Kernel.EndAttackContext(ref x, Limits.PlayerOwner);
+            return;
+        }
         Span<byte> targets = stackalloc byte[Limits.Enemies];
         targets[0] = target;
         Kernel.Damage(ref x, targets[..1], FoolEffects.Var(ref x, 0),
@@ -67,21 +78,7 @@ public sealed class RainShot : SingleArrowCard
 }
 
 [ContentId("THE_SHOT")]
-public sealed class TheShot : SingleArrowCard
-{
-    public override IReadOnlyList<string> VarNames => ["CalculationBase", "ExtraDamage"];
-    public override bool TryGetCalculatedDamage(ref Exec x, in Card self, byte target,
-        bool selfInHand, out decimal damage)
-    {
-        damage = CardEffects.Var(x.B, x.R, self, 0) + CardEffects.Var(x.B, x.R, self, 1) * self.Private;
-        return true;
-    }
-    public override void OnPlay(ref Exec x)
-    {
-        TryGetCalculatedDamage(ref x, x.Card, x.Target, false, out decimal damage);
-        Kernel.ShootArrow(ref x, damage);
-    }
-}
+public sealed class TheShot : SingleArrowCard;
 
 [ContentId("FLORESCENCE")]
 public sealed class Florescence : CardDef
@@ -89,44 +86,11 @@ public sealed class Florescence : CardDef
     public override IReadOnlyList<(string CardId, int Upgrade)> GeneratedCards => [("THE_SHOT", 0), ("THE_SHOT", 1)];
     public override void OnPlay(ref Exec x)
     {
-        int count = 0;
-        for (int i = 0; i < x.B.CardCount; i++)
-            if (Piles.PileOf(x.B, i, out _) != Pile.Exhaust
-                && (x.R.Card(x.B.Cards[i].Id, x.B.Cards[i].Upgrade).Tags & CardTag.Shoot) != 0) count++;
-        Span<byte> marks = stackalloc byte[count];
-        Span<byte> outer = stackalloc byte[count];
-        int saved = Kernel.ReserveTransientMarks(ref x, count, out int first);
-        int next = 0;
-        for (int i = 0; i < x.B.CardCount; i++)
-        {
-            if (Piles.PileOf(x.B, i, out _) == Pile.Exhaust
-                || (x.R.Card(x.B.Cards[i].Id, x.B.Cards[i].Upgrade).Tags & CardTag.Shoot) == 0) continue;
-            outer[next] = x.B.Cards[i].TransientMark;
-            marks[next] = checked((byte)(first + next));
-            x.B.Cards[i].TransientMark = marks[next++];
-        }
-        try
-        {
-            for (int i = 0; i < count; i++)
-            {
-                if (Kernel.TryFindUniqueTransientMark(x.B, marks[i], out Pile pile, out int index))
-                {
-                    int playCount = x.B.PlayCount;
-                    Kernel.Exhaust(ref x, pile, index);
-                    // Exhausting an earlier queued arrow shifts this auto-play's own slot.
-                    if (pile == Pile.Play && index < x.PlayPosition && x.B.PlayCount < playCount)
-                        x.PlayPosition--;
-                }
-                if (x.NeedsChoice) return;
-            }
-        }
-        finally
-        {
-            Kernel.RestoreMarkedCards(ref x.B, marks, outer);
-            Kernel.ReleaseTransientMarks(ref x, saved, first, count);
-        }
-        Card shot = Kernel.CreateCard(x.R, Registry.CardId<TheShot>(), x.Card.Upgrade);
-        shot.Private = checked((short)count);
-        Kernel.AddGeneratedCard(ref x, shot, Pile.Hand);
+        Span<int> options = stackalloc int[x.B.HandCount];
+        for (int i = 0; i < options.Length; i++) options[i] = i;
+        Span<int> chosen = stackalloc int[1];
+        if (Kernel.ChooseCards(ref x, ChoiceEffect.Transform, Pile.Hand, options, 1, chosen, out int count)
+            && count > 0)
+            Kernel.ReplaceCard(ref x, Pile.Hand, chosen[0], Kernel.CreateCard(x.R, Registry.CardId<TheShot>(), x.Card.Upgrade));
     }
 }

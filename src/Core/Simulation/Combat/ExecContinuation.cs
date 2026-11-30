@@ -28,6 +28,7 @@ internal readonly struct ExecContinuation
     internal readonly int XValue;
     internal readonly int StarValue;
     internal readonly int PlayIndex;
+    internal readonly bool CurrentPlayGainedBlock;
     internal readonly int PlayPosition;
     internal readonly int DrawnCardPosition;
     internal readonly bool IntrinsicDrawHandled;
@@ -66,7 +67,7 @@ internal readonly struct ExecContinuation
         bool historyRisk, int attackUnblockedHits, int attackSuckHitLists, int cardDamageTotal,
         bool cardKilledTarget,
         int lastDamageKills, int lastDamageTotal, int lastDamageOverkill, in Card card,
-        CardStats? stats, byte target, int xValue, int starValue, int playIndex, int playPosition,
+        CardStats? stats, byte target, int xValue, int starValue, int playIndex, bool currentPlayGainedBlock, int playPosition,
         int drawnCardPosition, bool intrinsicDrawHandled, in GeneratedChoiceOptions generatedOptions,
         int generatedOptionCount, in PowerAmountChanges pendingPowerChanges, int pendingPowerChangeCount,
         in CardPlayPairs cardPlayPairs, int cardPlayPairCount, in MonologuePendingArray monologuePending,
@@ -93,6 +94,7 @@ internal readonly struct ExecContinuation
         XValue = xValue;
         StarValue = starValue;
         PlayIndex = playIndex;
+        CurrentPlayGainedBlock = currentPlayGainedBlock;
         PlayPosition = playPosition;
         DrawnCardPosition = drawnCardPosition;
         IntrinsicDrawHandled = intrinsicDrawHandled;

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "qf-misery-roster",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-misery-roster.json\u0022}",
-  "rulesSha256": "e8654879efe7c7d5688ba19ecfa0cde01463999b7dcfba9eeb1425e22f154202",
+  "rulesSha256": "2a03c290c70a1326ad656b236ab2b9238aaeccf70d588bf2367a41893048112a",
   "counts": {
     "roots": 1,
     "k1": 11,

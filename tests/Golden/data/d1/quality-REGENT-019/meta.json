@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "quality-REGENT-019",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/REGENT-019/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/REGENT-019/request.json\u0022}",
-  "rulesSha256": "26b4394d29a3db4167dfb153ebd5fdaf495b64ab23919259c2492eb195ec6fbf",
+  "rulesSha256": "6c694b606c3711542658c0ea0126b855af3e7d5db08b08d4375a7ed716dbb29a",
   "counts": {
     "roots": 1,
     "k1": 12,

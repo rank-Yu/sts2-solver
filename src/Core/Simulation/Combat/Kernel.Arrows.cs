@@ -38,7 +38,12 @@ public static partial class Kernel
         byte target = x.Target;
         if (x.B.Creature(target).IsDead) return false;
         int arrow = TryShootArrow(ref x);
-        if (x.NeedsChoice || arrow < 0 || x.B.Creature(target).IsDead) return arrow >= 0;
+        if (x.NeedsChoice || arrow < 0) return false;
+        if (x.B.Creature(target).IsDead)
+        {
+            x.B.Fool.Arrows[arrow].SetStatus(0);
+            return true;
+        }
         int outer = x.B.Fool.ActiveAttack;
         x.B.Fool.ActiveAttack = ++x.B.Fool.AttackSerial;
         try
@@ -68,8 +73,6 @@ public static partial class Kernel
                 if (x.NeedsChoice) return;
                 if (x.B.Creature(target).IsDead)
                     RetrieveShotArrow(ref x, target, arrow, true, x.Card);
-                else if (x.B.Fool.Arrows[arrow].DestroyAfterImpaled)
-                    x.B.Fool.Arrows[arrow].SetStatus(2);
                 return;
             }
             ApplyPower(ref x, target, id, 1, Limits.PlayerOwner);
@@ -87,28 +90,6 @@ public static partial class Kernel
         }
         x.B.Fool.Arrows[arrow].Next = 0;
         HookDispatch.Arrow(ref x, HookMaskExt.AfterArrowImpaled, target, arrow);
-        if (x.NeedsChoice) return;
-        if (x.B.Fool.Arrows[arrow].DestroyAfterImpaled)
-        {
-            UnlinkArrow(ref x.B, target, arrow);
-            x.B.Fool.Arrows[arrow].SetStatus(2);
-        }
-    }
-
-    private static void UnlinkArrow(ref Battle battle, byte target, int arrow)
-    {
-        int power = ImpaledPowerIndex(battle, target);
-        if (power < 0) return;
-        int head = battle.Powers[power].Aux1 - 1;
-        if (head == arrow) battle.Powers[power].Aux1 = battle.Fool.Arrows[arrow].Next;
-        else
-        {
-            while (head >= 0 && battle.Fool.Arrows[head].Next != arrow + 1)
-                head = battle.Fool.Arrows[head].Next - 1;
-            if (head >= 0) battle.Fool.Arrows[head].Next = battle.Fool.Arrows[arrow].Next;
-        }
-        battle.Fool.Arrows[arrow].Next = 0;
-        if (battle.Powers[power].Aux1 == 0) RemovePowerAt(ref battle, power);
     }
 
     public static void DislodgeArrow(ref Exec x, byte target)
@@ -131,11 +112,6 @@ public static partial class Kernel
     private static void RetrieveShotArrow(ref Exec x, byte target, int arrow,
         bool hasCardSource, in Card cardSource)
     {
-        if (x.B.Fool.Arrows[arrow].DestroyAfterImpaled)
-        {
-            x.B.Fool.Arrows[arrow].SetStatus(2);
-            return;
-        }
         HookDispatch.Arrow(ref x, HookMaskExt.AfterArrowDislodged, target, arrow, hasCardSource, cardSource);
         if (!x.NeedsChoice) x.B.Fool.Arrows[arrow].Flags = 0;
     }

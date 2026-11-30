@@ -1,14 +1,14 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "fool-mythic-form",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-fool-mythic-form.json\u0022}",
-  "rulesSha256": "a8721a9b6f590e0c8309f2727627dab9f77de709f92055f63fd56c680b2d513d",
+  "rulesSha256": "c231bcf7537840b3c734999b40d07fc6f560dc9dcbd1b239e0b52c0653c9d731",
   "counts": {
     "roots": 1,
     "k1": 9,
     "walks": 32,
-    "walkStates": 702,
-    "transitions": 670
+    "walkStates": 918,
+    "transitions": 886
   }
 }

@@ -1,14 +1,14 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "blitz-fool",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-blitz-fool.json\u0022}",
-  "rulesSha256": "474eaaa6a477937f5d97fd630cdb54dd46423006e684bde8ee4564bf67adfc36",
+  "rulesSha256": "e0be438b9e44a1cf11d556f18dcccae7089b4f2ca5196b14c35c886751d64749",
   "counts": {
     "roots": 1,
     "k1": 9,
     "walks": 32,
-    "walkStates": 819,
-    "transitions": 787
+    "walkStates": 903,
+    "transitions": 871
   }
 }

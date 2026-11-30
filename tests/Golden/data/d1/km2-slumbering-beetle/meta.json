@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "km2-slumbering-beetle",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-slumbering-beetle.json\u0022}",
-  "rulesSha256": "59c1c25bcfaf8304bd8fbe0a58d083fd10a0a651d5ec562528766c062ff5f95f",
+  "rulesSha256": "c27d1373b92328b75f1ced949f1a443148fb4896ce71cf08f932b7e28d44f3ce",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "nb-d-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-d-powers.json\u0022}",
-  "rulesSha256": "c90a0cc41b4c3cf6811880c759f2212ad9b268b87eb4142a6f4b9903c254c118",
+  "rulesSha256": "2256697327d5d410cf5c96663a2f8da758a3a227bd84814869e08e5ea3f2d872",
   "counts": {
     "roots": 1,
     "k1": 13,

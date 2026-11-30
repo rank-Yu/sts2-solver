@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "sk-e-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-e-powers.json\u0022}",
-  "rulesSha256": "9c71aa6bc0c7001f310dc920e46d8e78c297cc510390bfa50c87a390447c5493",
+  "rulesSha256": "5069fafbd283eae6c412f63dfe53bee945777fc2931e45a81c22d42fe65e115e",
   "counts": {
     "roots": 1,
     "k1": 21,

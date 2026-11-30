@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "p9-draw",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-draw.json\u0022}",
-  "rulesSha256": "9363fa4366692ab95741f7f19dfa114af561623463a909efa7c40b765fc1ffb6",
+  "rulesSha256": "69ca2d5f16051f0790d3c27c29fd931887a2b63d470d1536035de16fc8c4bf28",
   "counts": {
     "roots": 1,
     "k1": 6,

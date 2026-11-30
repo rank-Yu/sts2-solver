@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "ka-mystic-lighter",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ka-mystic-lighter.json\u0022}",
-  "rulesSha256": "4556ae307abf2e24fe9ec4bd59919e21f83ba6b971acef75a5c766a2b8e9bda0",
+  "rulesSha256": "a2248d69974716f3b91a25dfc846f0f1a0b5ee3df3392f63b8797b1b83cad221",
   "counts": {
     "roots": 1,
     "k1": 7,

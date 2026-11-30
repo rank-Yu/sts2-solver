@@ -1,4 +1,4 @@
-// Native game 0.113.0 (16ac0fe3); Stretch reviewed against 0.113.1 (d09d48e5).
+// Native game 0.114.0 (a7b9a9c0).
 using Sts2Solver.Simulation.Combat;
 namespace Sts2Solver.Content.Powers;
 
@@ -32,7 +32,7 @@ public sealed class StretchPower : FoolBuff
             return 0;
         // Native records gaveBonusBlock here, even when the final block amount becomes zero.
         power.AmountOnTurnStart = -Math.Abs(power.AmountOnTurnStart);
-        return power.Amount;
+        return power.Aux1;
     }
 
     private static bool GainsBlock(Rules rules, in Card card)
@@ -173,12 +173,24 @@ public sealed class LostLutePower : FirstMelodyCountPower
 [ContentId("TUNE_POWER")]
 public sealed class TunePower : FoolBuff
 {
-    public override IReadOnlyList<string> AppliedPowers => ["FREE_CARD_POWER"];
-    public override void EndTurnRegular(ref Exec x, Listener self, Side side, bool participates)
+    public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
-        if (side != Side.Enemy && self.Owner == Limits.PlayerOwner && Kernel.PlayedMelody(x.B, CardTag.Ki))
-            Kernel.ApplyPower(ref x, self.Owner, Registry.PowerId<FreeCardPower>(),
-                x.B.Powers[self.Index].Amount, self.Owner);
+        if (self.Owner != Limits.PlayerOwner || !Kernel.FirstMelodyPlay(ref x, CardTag.Ki)) return;
+        Span<int> options = stackalloc int[x.B.HandCount];
+        int count = 0;
+        for (int i = 0; i < x.B.HandCount; i++)
+        {
+            ref readonly Card card = ref x.B.Cards[i];
+            if (card.Upgrade < x.R.Card(card.Id, card.Upgrade).MaxUpgradeLevel) options[count++] = i;
+        }
+        var rng = x.B.RngStream(RngStream.CombatCardSelection).CreateShuffleRng();
+        for (int i = count - 1; i > 0; i--)
+        {
+            int j = rng.NextInt(i + 1);
+            (options[i], options[j]) = (options[j], options[i]);
+        }
+        for (int i = 0; i < Math.Min(count, x.B.Powers[self.Index].Amount); i++)
+            Kernel.UpgradeCard(x.R, ref x.B.Cards[options[i]]);
     }
 }
 
@@ -196,18 +208,5 @@ public sealed class ChoBarbsPower : FoolBuff
         ushort thorns = Registry.PowerId<ThornsPower>();
         Kernel.ModifyPowerAmount(ref x.B, self.Owner, thorns,
             Kernel.GetAmount(x.B, self.Owner, thorns) - amount);
-    }
-}
-
-[ContentId("FREE_CARD_POWER")]
-public sealed class FreeCardPower : FoolBuff
-{
-    public override decimal TryModifyEnergyCostInCombatLate(in Battle battle, Rules rules, Listener self,
-        in Card card, Pile pile, decimal amount)
-        => self.Owner == Limits.PlayerOwner && pile is Pile.Hand or Pile.Play ? 0m : amount;
-    public override void BeforeCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
-    {
-        if (self.Owner == Limits.PlayerOwner)
-            Kernel.ModifyPowerAmount(ref x.B, self.Owner, Id, x.B.Powers[self.Index].Amount - 1);
     }
 }

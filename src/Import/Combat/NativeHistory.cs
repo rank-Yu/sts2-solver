@@ -136,10 +136,10 @@ internal sealed class NativeHistory
             && ReferenceEquals(entry.CardPlay.Player.Creature, owner));
 
     public int BlockCardsPlayedThisTurn(Creature owner)
-        => _blockGained.Count(entry => ThisTurn(entry)
+        => _blockGained.Where(entry => ThisTurn(entry)
             && entry.CardPlay != null
             && ReferenceEquals(entry.CardPlay.Player.Creature, owner)
-            && entry.Props.IsCardOrMonsterMove());
+            && entry.Props.IsCardOrMonsterMove()).DistinctBy(entry => entry.CardPlay).Count();
 
     public int CardsExhaustedThisTurn(Creature owner)
         => _cardsExhausted.Count(entry => ThisTurn(entry) && ReferenceEquals(entry.Actor, owner));

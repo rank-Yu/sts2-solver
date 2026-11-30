@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "a3-turret-operator-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-turret-operator-weak.json\u0022}",
-  "rulesSha256": "3de8f002fce006cffbdd2b99a8991b2ff949566f32bac55528e88bbf5a167643",
+  "rulesSha256": "40b38bca04f0079ddec341613ffa5ac999ee6357dd80b362b07f6405fd489fc6",
   "counts": {
     "roots": 1,
     "k1": 12,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "p15-a-skills",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-a-skills.json\u0022}",
-  "rulesSha256": "ca39c2787288d3e976b93c1ac749a6967386c489c0735edb9aadde338356ddff",
+  "rulesSha256": "fad718b5cf0fac1a73b50045c1b2c628d9dc0b3b84d551b33dcb5e63dcad803e",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -1,4 +1,4 @@
-// 对照游戏 0.113.0 (16ac0fe3) 同名卡牌，以及 CombatSolver
+// 对照游戏 0.114.0 (a7b9a9c0) 同名卡牌，以及 CombatSolver
 // src/Engine/InCombat/Mirrors/Cards/OnPlay/TarotCardMirrors.cs @ f48b69c5
 // MIT, Copyright (c) 2026 Torch1230 and contributors；按 Battle 布局重写。
 using Sts2Solver.Simulation.Combat;
@@ -135,8 +135,8 @@ public sealed class TheSun : CardDef
     {
         Kernel.Draw(ref x, FoolEffects.Var(ref x, 0), false);
         if (!x.NeedsChoice) Kernel.GainEnergy(ref x, FoolEffects.Var(ref x, 1));
-        if (!x.NeedsChoice) Kernel.AddGeneratedCard(ref x,
-            Kernel.CreateCard(x.R, Registry.CardId<Status.Soot>()), Pile.Discard);
+        for (int i = 0; i < 2 && !x.NeedsChoice; i++)
+            Kernel.AddGeneratedCard(ref x, Kernel.CreateCard(x.R, Registry.CardId<Status.Soot>()), Pile.Draw, PilePosition.Random);
     }
 }
 
@@ -215,14 +215,7 @@ public sealed class TheFool : CardDef
             for (int i = 0; i < x.B.HandCount; i++)
                 if (!Kernel.HasKeyword(x.B, x.B.Cards[i], Keywords.Unplayable))
                 { cards[count] = x.B.Cards[i]; order[count++] = i; }
-            // Both native shuffles consume a parent RNG draw, including an empty candidate list.
             int pick = Shuffle(ref x, cards[..count], order[..count]);
-            if (pick < 0)
-            {
-                count = x.B.HandCount;
-                for (int i = 0; i < count; i++) { cards[i] = x.B.Cards[i]; order[i] = i; }
-                pick = Shuffle(ref x, cards[..count], order[..count]);
-            }
             if (pick >= 0) Kernel.AutoPlay(ref x, Pile.Hand, pick);
         }
     }
@@ -266,8 +259,6 @@ public sealed class TheHierophant : CardDef
             RngStream.CombatCardGeneration, cards);
         for (int i = 0; i < count && !x.NeedsChoice; i++)
         {
-            Kernel.AddEnergyCostModifier(ref cards[i], -1, CostType.Relative,
-                CostExpiration.EndOfTurnOrWhenPlayed, false);
             Kernel.AddGeneratedCard(ref x, cards[i], Pile.Hand);
         }
     }

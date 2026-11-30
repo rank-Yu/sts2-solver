@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "dx5-history-course-choice",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx5-history-course-choice.json\u0022}",
-  "rulesSha256": "7a6bd5d0282b190b30ac0602b43e41080ee024e0ba9534a58a4ebdd4ca784abe",
+  "rulesSha256": "8ba5f0cde25c581131d421f860b2ed8fbbb86bd7a1d7fd26e5214781d18afc84",
   "counts": {
     "roots": 1,
     "k1": 9,

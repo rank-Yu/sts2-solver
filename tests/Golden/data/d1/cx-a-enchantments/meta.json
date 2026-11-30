@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "cx-a-enchantments",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-cx-a-enchantments.json\u0022}",
-  "rulesSha256": "80a66f9656ef9064d3848f284f30f37a97f5088e3a692c99818f26e4c6b2e37b",
+  "rulesSha256": "f2e94c5049e0cdabddfb7a18217449bbd5eadc6305fb1405b292371a874f0bca",
   "counts": {
     "roots": 1,
     "k1": 5,

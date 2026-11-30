@@ -1,4 +1,4 @@
-// Rules checked against game 0.113.0 (16ac0fe3), and CombatSolver at
+// Melody and arrow status checked against game 0.114.0 (a7b9a9c0). Original reference: CombatSolver at
 // f48b69c590cb8b689ec7fdf033c2f62e625e0f1e, src/Search/SimulatedCombatState.Melodies.cs
 // (MIT, Copyright (c) 2026 Torch1230 and contributors).
 using System.Runtime.CompilerServices;
@@ -9,16 +9,10 @@ namespace Sts2Solver.Simulation.Combat;
 [StructLayout(LayoutKind.Sequential)]
 public struct FoolArrow
 {
-    // Native ArrowStatus: Retrieved=0, Away=1, Destroyed=2; bit 2 is DestroyAfterImpaled.
     public byte Flags;
     public byte Next;
-    public readonly bool Available => (Flags & 3) == 0;
-    public bool DestroyAfterImpaled
-    {
-        readonly get => (Flags & 4) != 0;
-        set => Flags = (byte)((Flags & ~4) | (value ? 4 : 0));
-    }
-    public void SetStatus(int status) => Flags = (byte)((Flags & ~3) | status);
+    public readonly bool Available => Flags == 0;
+    public void SetStatus(int status) => Flags = checked((byte)status);
 }
 
 [InlineArray(FoolState.ArrowCapacity)]
@@ -53,11 +47,11 @@ public static partial class Kernel
     }
 
     public static int MelodiesThisTurn(in Battle battle)
-        => (battle.Fool.Finished[0] > 0 ? 1 : 0) + (battle.Fool.Finished[1] > 0 ? 1 : 0)
-            + (battle.Fool.Finished[2] > 0 ? 1 : 0);
+        => (battle.Fool.Started[0] > 0 ? 1 : 0) + (battle.Fool.Started[1] > 0 ? 1 : 0)
+            + (battle.Fool.Started[2] > 0 ? 1 : 0);
 
     public static bool PlayedMelody(in Battle battle, CardTag melody)
-        => battle.Fool.Finished[MelodyIndex(melody)] > 0;
+        => battle.Fool.Started[MelodyIndex(melody)] > 0;
 
     public static bool FirstMelodyPlay(ref Exec x, CardTag melody)
         => x.PlayIndex == 0 && x.B.Fool.FirstPlay[MelodyIndex(melody)] == x.PlayIdentity

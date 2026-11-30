@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "qf-turn-start-choice-forge",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-turn-start-choice-forge.json\u0022}",
-  "rulesSha256": "06b01384fd2f5fa3910c2767239bfc0c00b972568dd498372c516579578e2e0c",
+  "rulesSha256": "724e72fe6daf834715adc6df74ccaf9e3854c2f265b1bec88e0e4e6355858616",
   "counts": {
     "roots": 1,
     "k1": 43,

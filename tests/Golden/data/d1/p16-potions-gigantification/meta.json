@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "p16-potions-gigantification",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-potions-gigantification.json\u0022}",
-  "rulesSha256": "70de6763baf5061dca8736dc63008e5df8a73a49290719d2adddf17fe6d68c6b",
+  "rulesSha256": "99c45ab7f6a1e0adb63953bf8d6d80f0a3380aace5ba7659dcdb30ec83d81e1f",
   "counts": {
     "roots": 1,
     "k1": 12,

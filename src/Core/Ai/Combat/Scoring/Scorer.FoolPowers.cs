@@ -6,7 +6,7 @@ namespace Sts2Solver.Ai.Combat.Scoring;
 internal sealed partial class Scorer
 {
     private readonly record struct FoolPowerWindow(int ShotDamage, bool CanImpale,
-        int NewMelodies, int MelodyPlays, bool CanComplete, bool CanFinishWithKi)
+        int NewMelodies, int MelodyPlays, bool CanComplete, bool CanGainKi)
     {
         internal int Draws(in Battle battle, int amount) => Math.Min(amount * NewMelodies,
             Math.Min(battle.DrawCount + battle.DiscardCount, Math.Max(0, battle.MaxHandSize - battle.HandCount + MelodyPlays)));
@@ -44,14 +44,12 @@ internal sealed partial class Scorer
                 int hits = Registry.Card(card.Id).NativeId switch
                 {
                     "REPEAT_SHOT" => energy,
-                    "RAPID_SHOT" => (int)Var(battle, card, stats, 1),
+                    "TWIN_SHOT" => (int)Var(battle, card, stats, 1),
                     "MELODIC_SHOT" => (int)(Var(battle, card, stats, 1)
                         + Var(battle, card, stats, 2) * Kernel.MelodiesThisTurn(battle)),
                     _ => 1,
                 };
                 int damage = (int)Var(battle, card, stats, 0);
-                if (Registry.Card(card.Id).NativeId == "THE_SHOT")
-                    damage += (int)Var(battle, card, stats, 1) * card.Private;
                 bestShot = Math.Max(bestShot, damage * hits);
                 canImpale |= hits > 0;
             }
@@ -67,14 +65,14 @@ internal sealed partial class Scorer
         {
             if (costs[mask] == int.MaxValue) continue;
             newMelodies = Math.Max(newMelodies, BitOperations.PopCount((uint)(mask & ~played)));
-            ki |= (mask & ((int)CardTag.Ki / (int)CardTag.Wah)) != 0;
+            ki |= ((mask & ~played) & ((int)CardTag.Ki / (int)CardTag.Wah)) != 0;
         }
         return new(bestShot, canImpale, newMelodies, Math.Min(melodyCards, newMelodies), costs[7] != int.MaxValue && hasPlayableCard, ki);
     }
 
     private StrategicEffectVector EvaluateFoolPower(in Battle battle, in Power power,
         StrategicKind kind, FoolPowerWindow window, in StrategicEffectContext context,
-        long openBlockableDamage, ref int handDraw)
+        long openBlockableDamage)
     {
         int amount = power.Amount;
         switch (kind)
@@ -87,39 +85,22 @@ internal sealed partial class Scorer
                 return CardAccess(window.Draws(battle, amount) * context.AverageCardValue);
             case StrategicKind.Lullaby when power.Aux0 == 0 && window.CanComplete:
                 return new(0, (int)Math.Clamp(openBlockableDamage, 0, amount), 0, 0, 0);
-            case StrategicKind.Tune when window.CanFinishWithKi:
-                return Resource(TuneEnergySavings(battle, amount, ref handDraw) * Math.Max(3, context.AverageCardValue));
+            case StrategicKind.Tune when window.CanGainKi:
+                return CardAccess(TuneUpgrades(battle, amount) * Math.Max(1, context.AverageCardValue / 2));
             default:
                 return default;
         }
     }
 
-    // Tune grants one free play per stack. Only retained cards and the visible draw
-    // prefix can supply a known next-turn cost; do not infer the order of a shuffle.
-    private int TuneEnergySavings(in Battle battle, int freePlays, ref int handDraw)
+    private int TuneUpgrades(in Battle battle, int amount)
     {
-        int draws = Math.Min(battle.DrawCount, Math.Min(battle.MaxHandSize, ModifiedHandDraw(battle, ref handDraw)));
-        Span<int> costs = stackalloc int[battle.HandCount + draws];
-        int retained = 0;
         int count = 0;
-        for (int i = 0; i < battle.HandCount + draws; i++)
+        for (int i = 0; i < battle.HandCount; i++)
         {
             ref readonly Card card = ref battle.Cards[i];
-            if (i < battle.HandCount)
-            {
-                if (!ShouldRetainThisTurn(card)) continue;
-                retained++;
-            }
-            else if (i - battle.HandCount >= battle.MaxHandSize - retained) break;
-            if (card.HasKeyword(Keywords.Unplayable) || (card.Flags & CardFlags.CostsX) != 0) continue;
-            int cost = Kernel.EnergyCostWithLocalModifiers(battle, card);
-            if (cost > 0) costs[count++] = cost;
+            if (card.Upgrade < Rules.Card(card.Id, card.Upgrade).MaxUpgradeLevel) count++;
         }
-        costs[..count].Sort();
-        int saved = 0;
-        for (int i = 0; i < Math.Min(count, freePlays); i++)
-            saved += costs[count - 1 - i];
-        return saved;
+        return Math.Min(count, amount);
     }
 
     // The opening projection prices only the effect gained by playing this copy.

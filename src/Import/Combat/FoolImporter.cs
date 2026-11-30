@@ -24,7 +24,6 @@ public static partial class BattleImporter
         for (int i = 0; i < arrows.Length; i++)
         {
             battle.Fool.Arrows[i].SetStatus((int)arrows[i].Status);
-            battle.Fool.Arrows[i].DestroyAfterImpaled = arrows[i].DestroyAfterImpaled;
         }
         Dictionary<CardModel, int> cards = new(ReferenceEqualityComparer.Instance);
         int position = 0;

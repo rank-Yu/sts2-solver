@@ -320,6 +320,14 @@ public static partial class Kernel
         enemy.Flags &= ~EnemyFlags.ActingThisRound;
         if (enemy.Creature.IsAlive)
             enemy.Flags &= ~EnemyFlags.DeathProcessed;
+        else if ((enemy.Flags & EnemyFlags.DeathProcessed) != 0)
+        {
+            // A monster killed during its move keeps its powers through the final hit callbacks.
+            byte deadOwner = EnemyOwner((byte)row);
+            if (ShouldRemoveAfterDeath(x.B, deadOwner) && InRoster(x.B, deadOwner))
+                RemoveFromRoster(ref x.B, deadOwner);
+            CompleteEnemyDeath(ref x, deadOwner);
+        }
         return playerDied;
     }
 

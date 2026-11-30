@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "v114-scroll-retaliation",
+  "characterId": "IRONCLAD",
+  "encounterId": "SCROLLS_OF_BITING_NORMAL",
+  "seed": "NATIVE114",
+  "initialPlayerMaxHp": 100,
+  "initialPlayerHp": 100,
+  "initialEnemyMaxHps": [
+    30,
+    30,
+    30,
+    30
+  ],
+  "initialEnemyCurrentHps": [
+    1,
+    30,
+    30,
+    30
+  ],
+  "initialPlayerEnergy": 15,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [],
+  "powers": [
+    {
+      "powerId": "THORNS_POWER",
+      "target": "Player",
+      "amount": 4
+    },
+    {
+      "powerId": "EXPLOSIVE_POWER",
+      "target": "Enemy",
+      "targetIndex": 0,
+      "amount": 5
+    }
+  ],
+  "initialPlayerBlock": 6,
+  "initialEnemyMoveIds": [
+    "CHOMP",
+    "MORE_TEETH",
+    "MORE_TEETH",
+    "MORE_TEETH"
+  ]
+}

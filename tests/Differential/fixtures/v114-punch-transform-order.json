@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "v114-punch-transform-order",
+  "characterId": "FOOL",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "NATIVE114",
+  "initialPlayerMaxHp": 100,
+  "initialPlayerHp": 100,
+  "initialEnemyMaxHps": [
+    190,
+    190
+  ],
+  "initialEnemyCurrentHps": [
+    190,
+    190
+  ],
+  "initialPlayerEnergy": 15,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    {
+      "cardId": "PUNCH_OF_JOY",
+      "pile": "Hand",
+      "upgradeLevels": 1
+    },
+    {
+      "cardId": "SADNESS",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "STRIKE_FOOL",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "SADNESS",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "DEFEND_FOOL",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "SADNESS",
+      "pile": "Hand"
+    }
+  ]
+}

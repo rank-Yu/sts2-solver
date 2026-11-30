@@ -1,4 +1,4 @@
-// Generated for game 0.113.0 (16ac0fe3) from the effective card/death risk values,
+// Risk values updated for game 0.114.0 (a7b9a9c0),
 // including the kernel-settled current content. No namespace or version override is applied.
 // Original table: CombatSolver src/Flash/Bridge/FlashRulesCompiler.cs export hook at
 // flash/m0 91641ff0 (M2A3_RULES_TABLES_DUMP), reference engine a62f1850,
@@ -503,7 +503,8 @@ internal static class MirrorRiskTables
         ["RAIN_SHOT"] = false,
         ["RALLY"] = true,
         ["RAMPAGE"] = true,
-        ["RAPID_SHOT"] = false,
+        ["TWIN_SHOT"] = false,
+        ["OPTIMISM"] = false,
         ["RATTLE"] = true,
         ["REANIMATE"] = true,
         ["REAP"] = false,
@@ -841,7 +842,6 @@ internal static class MirrorRiskTables
         ["FOREGONE_CONCLUSION_POWER"] = false,
         ["FRAIL_POWER"] = false,
         ["FREE_ATTACK_POWER"] = false,
-        ["FREE_CARD_POWER"] = false,
         ["FREE_POWER_POWER"] = false,
         ["FREE_SKILL_POWER"] = false,
         ["FRIENDSHIP_POWER"] = false,

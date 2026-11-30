@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "nb-k-doomkill",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-k-doomkill.json\u0022}",
-  "rulesSha256": "d2a398dc9d0f04c965c2cb76784358e40bb1cf35881c8c237ee4f9f68e597c56",
+  "rulesSha256": "c8540986c40590be5164c0257e7843ac2d96e51324c236c432ea3d9f23e780f9",
   "counts": {
     "roots": 1,
     "k1": 7,

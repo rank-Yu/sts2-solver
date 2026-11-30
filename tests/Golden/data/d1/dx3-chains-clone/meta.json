@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "dx3-chains-clone",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-chains-clone.json\u0022}",
-  "rulesSha256": "61200838130b15aaaf462e4340ddcb348efe91bf33a87225d45f55844090d52c",
+  "rulesSha256": "d46756ecdfab09667646f1b3fb3852f83fcebf8f4032436aee7500eeeaefed9b",
   "counts": {
     "roots": 1,
     "k1": 17,

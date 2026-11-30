@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "r2-d-no-combat",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r2-d-no-combat.json\u0022}",
-  "rulesSha256": "bf9c352d998d133e1a591f9749d35c34765014486c917113a34ce2b58e420555",
+  "rulesSha256": "87a2f01f122f5c2b65866f30eda35d4512031509e12f6babf73125c64f9e955c",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -1,4 +1,4 @@
-// 对照游戏 0.113.0 (16ac0fe3) MythicFormPower.BeforeHandDraw。
+// 对照游戏 0.114.0 (a7b9a9c0) MythicFormPower.BeforeHandDraw。
 using Sts2Solver.Simulation.Combat;
 namespace Sts2Solver.Content.Powers;
 
@@ -10,14 +10,12 @@ public sealed class MythicFormPower : FoolBuff
     {
         if (self.Owner != Limits.PlayerOwner) return;
         int count = x.B.Powers[self.Index].Amount;
-        int upgraded = x.B.Powers[self.Index].Aux0;
         Span<Card> selected = stackalloc Card[1];
         for (int i = 0; i < count && !x.NeedsChoice; i++)
         {
             int chosen = Kernel.SampleCardPool(ref x.B, x.R, CardPools.Tarot, 1, false,
                 RngStream.CombatCardSelection, selected);
             if (chosen == 0) continue;
-            if (i < upgraded) Kernel.UpgradeCard(x.R, ref selected[0]);
             Kernel.AddGeneratedCard(ref x, selected[0], Pile.Hand);
         }
     }

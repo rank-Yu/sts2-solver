@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从固定 Git 提交构建正式版单工坊条目安装包；游戏目录仅作为编译引用。"""
+"""从两个固定 Git 提交构建单工坊条目安装包；游戏目录仅作为编译引用。"""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-TARGETS = ("game-public",)
+TARGETS = ("game-public", "game-public-beta")
 
 
 def git(*args):
@@ -53,16 +53,25 @@ def inspect_source(source, target, game):
 def assemble(packages, output, provenance):
     if set(packages) != set(TARGETS):
         raise ValueError(f"打包目标不匹配: {sorted(packages)}")
-    public = packages["game-public"]
-    manifest = read_json(public / "Sts2Solver.json")
+    public, beta = (packages[t] for t in TARGETS)
+    manifests = [read_json(p / "Sts2Solver.json") for p in (public, beta)]
+    if manifests[0]["version"] != manifests[1]["version"]:
+        raise ValueError("两份 Runtime 的 Mod 版本不同")
+    for name in ("id", "dependencies", "has_dll", "has_pck"):
+        if manifests[0][name] != manifests[1][name]:
+            raise ValueError(f"两份清单的 {name} 不同")
     for target, package in packages.items():
         runtimes = sorted(p.parent.name for p in package.glob("*/Sts2Solver.Runtime.dll"))
         if runtimes != [target]:
             raise ValueError(f"{target} 产物包含错误的 Runtime 目录: {runtimes}")
     bundle = output / "Sts2Solver"
     bundle.mkdir()
-    for name in ("Sts2Solver.dll", "LICENSE", "README.md"):
-        shutil.copy2(public / name, bundle)
+    # 加载器以较低版本游戏为引用构建；两边的加载器源码必须相同。
+    shutil.copy2(public / "Sts2Solver.dll", bundle)
+    for name in ("LICENSE", "README.md"):
+        shutil.copy2(beta / name, bundle)
+    manifest = manifests[1]
+    manifest["min_game_version"] = manifests[0]["min_game_version"]
     (bundle / "Sts2Solver.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     for target, package in packages.items():
         (bundle / target).mkdir()
@@ -82,13 +91,15 @@ def assemble(packages, output, provenance):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public-ref", default="game-public")
+    parser.add_argument("--beta-ref", default="main")
     parser.add_argument("--public-game", type=Path, required=True)
+    parser.add_argument("--beta-game", type=Path, required=True)
     parser.add_argument("--ritsu-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="新建的产物与日志目录")
     args = parser.parse_args()
-    refs = {"game-public": args.public_ref}
+    refs = dict(zip(TARGETS, (args.public_ref, args.beta_ref)))
     commits = {target: git("rev-parse", "--verify", f"{ref}^{{commit}}") for target, ref in refs.items()}
-    games = {"game-public": args.public_game.resolve()}
+    games = dict(zip(TARGETS, (args.public_game.resolve(), args.beta_game.resolve())))
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     temp_root = ROOT / ".local"
@@ -108,6 +119,13 @@ def main():
             metadata[target] = inspect_source(source, target, games[target])
             metadata[target]["sourceCommit"] = commits[target]
             print(f"{target}: {commits[target]} / game {metadata[target]['gameVersion']}", flush=True)
+        if metadata[TARGETS[0]]["version"] != metadata[TARGETS[1]]["version"]:
+            raise ValueError("两个分支的 Mod 版本必须一致")
+        loader_sources = [{str(p.relative_to(source)): sha256(p)
+                           for p in sorted((source / "src/Loader").rglob("*")) if p.is_file()}
+                          for source in sources.values()]
+        if not loader_sources[0] or loader_sources[0] != loader_sources[1]:
+            raise ValueError("两个分支的共用加载器源码不同")
         packages = {}
         for target, source in sources.items():
             packages[target] = source / "artifacts/mod/Sts2Solver"

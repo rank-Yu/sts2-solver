@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "a3-owl-magistrate-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-owl-magistrate-normal.json\u0022}",
-  "rulesSha256": "77bc0452859cc252524428228dbeb901f86cad5d18137d9a2db509c3b29ea9c2",
+  "rulesSha256": "c2ea68ed93eb5126a7b29ed6a3342c990667a16cb895366925526cf47b9a9a6d",
   "counts": {
     "roots": 1,
     "k1": 7,

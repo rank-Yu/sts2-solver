@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "p16-b-selection-random",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-b-selection-random.json\u0022}",
-  "rulesSha256": "6dbf98e59d8ac393b25009111651793f2525916fd4c17890144d3e7625611338",
+  "rulesSha256": "50bb439677a2774d19fa6819c535c05262c67657c616bca13585a8f89ae2332d",
   "counts": {
     "roots": 1,
     "k1": 25,

@@ -1,4 +1,4 @@
-// Native 0.113.0 (16ac0fe3), compared with CombatSolver's
+// Native 0.114.0 (a7b9a9c0), compared with CombatSolver's
 // src/Engine/InCombat/Mirrors/Cards/OnPlay/FoolCardMirrors.cs at
 // f48b69c590cb8b689ec7fdf033c2f62e625e0f1e (MIT, Copyright (c) 2026 Torch1230 and contributors).
 using Sts2Solver.Simulation.Combat;
@@ -178,14 +178,11 @@ public sealed class KiWhip : CardDef
 [ContentId("WAH_KI")]
 public sealed class WahKi : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Damage", "HitCount", "Energy", "Cards"];
-    public override IReadOnlyList<string> AppliedPowers => ["ENERGY_NEXT_TURN_POWER", "DRAW_CARDS_NEXT_TURN_POWER"];
+    public override IReadOnlyList<string> VarNames => ["Damage", "HitCount"];
     public override void OnPlay(ref Exec x)
     {
         FoolEffects.Attack(ref x, hits: FoolEffects.Int(ref x, 1));
-        if (x.NeedsChoice) return;
-        FoolEffects.Apply<EnergyNextTurnPower>(ref x, FoolEffects.Int(ref x, 2));
-        if (!x.NeedsChoice) FoolEffects.Apply<DrawCardsNextTurnPower>(ref x, FoolEffects.Int(ref x, 3));
+        if (!x.NeedsChoice) FoolChoices.Pick(ref x, Pile.Discard, Pile.Draw, false);
     }
 }
 
@@ -276,8 +273,26 @@ public sealed class Timber : CardDef
     public override IReadOnlyList<string> VarNames => ["Damage", "OnKillDamage"];
     public override void OnPlay(ref Exec x)
     {
-        FoolEffects.Attack(ref x);
-        if (!x.NeedsChoice && x.CardKilledTarget) FoolEffects.Attack(ref x, 1, all: true);
+        BeforeAttackHook before = new() { Attacker = Limits.PlayerOwner, Props = ValueProps.Move };
+        HookDispatch.Dispatch(ref x, ref before, gatedByEnding: true);
+        if (x.NeedsChoice) return;
+        x.AttackUnblockedHits = 0;
+        Kernel.BeginAttack(ref x, ValueProps.Move, hasCardSource: true);
+        Span<byte> targets = stackalloc byte[Limits.Enemies];
+        targets[0] = x.Target;
+        Kernel.Damage(ref x, targets[..1], FoolEffects.Var(ref x, 0), ValueProps.Move, Limits.PlayerOwner, true, x.Card);
+        if (x.NeedsChoice) return;
+        if (x.LastDamageKills > 0)
+        {
+            int count = 0;
+            for (int i = 0; i < x.B.RosterCount; i++)
+            {
+                byte owner = Kernel.EnemyOwner(x.B.Roster[i]);
+                if (Kernel.IsHittable(x.B, owner)) targets[count++] = owner;
+            }
+            Kernel.Damage(ref x, targets[..count], FoolEffects.Var(ref x, 1), ValueProps.Move, Limits.PlayerOwner, true, x.Card);
+        }
+        if (!x.NeedsChoice) Kernel.EndAttackContext(ref x, Limits.PlayerOwner);
     }
 }
 
@@ -323,13 +338,13 @@ public sealed class Rummage : CardDef
 [ContentId("VITRIOL")]
 public sealed class Vitriol : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["WeakPower"];
+    public override IReadOnlyList<string> VarNames => ["WeakPower", "Cards"];
     public override IReadOnlyList<(string CardId, int Upgrade)> GeneratedCards => [("SADNESS", 0)];
     public override IReadOnlyList<string> AppliedPowers => ["WEAK_POWER"];
     public override void OnPlay(ref Exec x)
     {
         FoolEffects.Apply<WeakPower>(ref x, FoolEffects.Int(ref x, 0), true);
-        if (!x.NeedsChoice) FoolEffects.Generate<Sadness>(ref x, 1);
+        if (!x.NeedsChoice) FoolEffects.Generate<Sadness>(ref x, FoolEffects.Int(ref x, 1));
     }
 }
 
@@ -480,7 +495,7 @@ public sealed class SongPath : CardDef
 [ContentId("TUNE")]
 public sealed class Tune : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Energy"];
+    public override IReadOnlyList<string> VarNames => ["Cards"];
     public override IReadOnlyList<string> AppliedPowers => ["TUNE_POWER"];
     public override void OnPlay(ref Exec x)
     {

@@ -3,9 +3,7 @@ using Sts2Solver.Simulation.Combat;
 namespace Sts2Solver.Content.Powers;
 
 /// <summary>
-/// Native <c>HardToKillPower</c> (Exoskeleton, nine stacks applied in <c>AfterAddedToRoom</c>): the
-/// owner's damage taken from one hit is capped at the power amount
-/// (<c>ModifyDamageCap</c>). No private slot.
+/// HardToKill caps HP loss per hit after Block in game v0.114.0.
 /// </summary>
 [ContentId("HARD_TO_KILL_POWER")]
 public sealed class HardToKillPower : PowerDef
@@ -14,8 +12,8 @@ public sealed class HardToKillPower : PowerDef
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override decimal ModifyDamageCap(ref Exec x, Listener self, in DamageContext damage)
-        => damage.Target == self.Owner ? x.B.Powers[self.Index].Amount : decimal.MaxValue;
+    public override decimal ModifyHpLostBeforeOstyLate(ref Exec x, Listener self, in HpLossContext loss, decimal amount)
+        => loss.Target == self.Owner ? Math.Min(amount, x.B.Powers[self.Index].Amount) : amount;
 }
 
 /// <summary>

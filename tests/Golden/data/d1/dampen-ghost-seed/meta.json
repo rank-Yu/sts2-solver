@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "dampen-ghost-seed",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dampen-ghost-seed.json\u0022}",
-  "rulesSha256": "94de95e0506f5725f08a9b92738ba4eb9d25b49db61e37d290c938ac18c97284",
+  "rulesSha256": "8f27d3003f43cd4b537d3eee1a534babf0579669416d8a89ccca26e28e3e8436",
   "counts": {
     "roots": 1,
     "k1": 25,

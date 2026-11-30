@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "k5-intangible",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-k5-intangible.json\u0022}",
-  "rulesSha256": "f56f65dc1f689c242a9ac23fddb55c38ca6f43542561153e8b37dddf45a5fd3f",
+  "rulesSha256": "78b15a9640f979f60d06ffab018bff011a13ed27eaac69a59d7bc2fe00c37e37",
   "counts": {
     "roots": 1,
     "k1": 10,

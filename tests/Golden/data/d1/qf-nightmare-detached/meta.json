@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "qf-nightmare-detached",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-nightmare-detached.json\u0022}",
-  "rulesSha256": "70d57af044297fb00187e553cdee92ce994ca7380dbbe8ce6070e4af1676da93",
+  "rulesSha256": "3d7590110a5afeeb38046e97f2633926daec2d973ef918040a3d60bfb1f68b0f",
   "counts": {
     "roots": 1,
     "k1": 1,

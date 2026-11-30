@@ -91,10 +91,10 @@ internal static class NativeEffectChecks
                 {
                     var native = new MegaCrit.Sts2.Core.Entities.Creatures.Creature(player, 75, 100);
                     Creature simulated = new() { CurrentHp = 75, MaxHp = 100 };
-                    var expected = native.LoseHpInternal(amount, MegaCrit.Sts2.Core.ValueProps.ValueProp.Move);
+                    var expected = native.LoseHpInternal(amount);
                     var actual = Kernel.LoseHp(ref simulated, Limits.PlayerOwner, amount, ValueProps.Move);
-                    if (simulated.CurrentHp != native.CurrentHp || actual.WasTargetKilled != expected.WasTargetKilled
-                        || actual.UnblockedDamage != expected.UnblockedDamage || actual.OverkillDamage != expected.OverkillDamage)
+                    if (simulated.CurrentHp != native.CurrentHp || actual.WasTargetKilled != expected.killed
+                        || actual.UnblockedDamage != expected.hpLost || actual.OverkillDamage != expected.overkillAmount)
                         throw new InvalidDataException($"HP loss {amount}: native={native.CurrentHp}, solver={simulated.CurrentHp}.");
                 }
             }
@@ -248,7 +248,7 @@ internal static class NativeEffectChecks
         for (int i = 0; i < expected; i++)
         {
             var arrow = player.PlayerCombatState.Arrows[i];
-            byte flags = (byte)((int)arrow.Status | (arrow.DestroyAfterImpaled ? 4 : 0));
+            byte flags = (byte)arrow.Status;
             if (simulated.Fool.Arrows[i].Flags != flags)
                 throw new InvalidDataException($"arrow {i}: native flags={flags}, kernel={simulated.Fool.Arrows[i].Flags}");
         }

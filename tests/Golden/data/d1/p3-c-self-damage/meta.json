@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "p3-c-self-damage",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p3-c-self-damage.json\u0022}",
-  "rulesSha256": "434f24e6d160097911aa682fc53137cf48399307324b82173248d6d5ebe2ae73",
+  "rulesSha256": "1a556cb9ea62ece4aaf33569badd666f354fb63be3852463a66ea52771a906d4",
   "counts": {
     "roots": 1,
     "k1": 13,

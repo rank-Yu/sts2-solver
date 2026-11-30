@@ -27,6 +27,7 @@ internal static class ExecCoverage
         nameof(Exec.XValue),
         nameof(Exec.StarValue),
         nameof(Exec.PlayIndex),
+        nameof(Exec.CurrentPlayGainedBlock),
         nameof(Exec.PlayPosition),
         nameof(Exec.DrawnCardPosition),
         nameof(Exec.IntrinsicDrawHandled),

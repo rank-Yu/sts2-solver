@@ -1519,6 +1519,8 @@ public abstract class RelicDef : ListenerDef
     {
     }
 
+    public virtual void AfterPlayerTurnStartEarly(ref Exec x, Listener self) { }
+
     public virtual void AfterPlayerTurnStart(ref Exec x, Listener self)
     {
     }

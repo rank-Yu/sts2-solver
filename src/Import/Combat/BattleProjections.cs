@@ -51,9 +51,6 @@ internal sealed class BattleProjections(NativeHistory history, PrivateStateLedge
         bool privateStateClaimed = true;
         switch (power)
         {
-            case MythicFormPower mythic:
-                target.Aux0 = mythic.DynamicVars["Upgraded"].IntValue;
-                break;
             case EncorePower encore:
                 var encoreData = NativeAccess.PowerData<EncorePower.Data>(encore, "numberOfCardsPlayedSinceApplied");
                 if (encoreData.cardsBeingPlayed.Count != 0)
@@ -245,6 +242,7 @@ internal sealed class BattleProjections(NativeHistory history, PrivateStateLedge
                 break;
             case HappyFlower flower:
                 target.Counter = flower.TurnsSeen;
+                target.Aux = flower._grantEnergyThisTurn ? 1 : 0;
                 break;
             case JossPaper paper:
                 target.Counter = paper.CardsExhausted;
@@ -304,8 +302,9 @@ internal sealed class BattleProjections(NativeHistory history, PrivateStateLedge
             case RedSkull:
                 target.Counter = Stateful(relic).Current;
                 break;
-            case FakeHappyFlower:
-                target.Counter = Stateful(relic).Current;
+            case FakeHappyFlower fakeFlower:
+                target.Counter = fakeFlower.TurnsSeen;
+                target.Aux = fakeFlower._grantEnergyThisTurn ? 1 : 0;
                 break;
             case MusicBox musicBox:
                 if (musicBox._wasUsedThisTurn)

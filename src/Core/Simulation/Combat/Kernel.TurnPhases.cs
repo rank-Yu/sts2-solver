@@ -281,6 +281,7 @@ public static partial class Kernel
         AfterEnergyReset,
         AfterEnergyResetLate,
         BeforeHandDraw,
+        AfterPlayerTurnStartEarly,
         AfterPlayerTurnStart,
         AfterPlayerTurnStartLate,
         AfterSideTurnStart,
@@ -316,6 +317,7 @@ public static partial class Kernel
                 case RelicPhase.AfterEnergyReset: def.AfterEnergyReset(ref x, self); break;
                 case RelicPhase.AfterEnergyResetLate: def.AfterEnergyResetLate(ref x, self); break;
                 case RelicPhase.BeforeHandDraw: def.BeforeHandDraw(ref x, self); break;
+                case RelicPhase.AfterPlayerTurnStartEarly: def.AfterPlayerTurnStartEarly(ref x, self); break;
                 case RelicPhase.AfterPlayerTurnStart: def.AfterPlayerTurnStart(ref x, self); break;
                 case RelicPhase.AfterPlayerTurnStartLate: def.AfterPlayerTurnStartLate(ref x, self); break;
                 case RelicPhase.AfterSideTurnStart: def.AfterSideTurnStart(ref x, self, side); break;
@@ -800,6 +802,8 @@ public static partial class Kernel
         // Hand-draw auto-plays can end combat before this native hook pass begins.
         if (IsOverOrEnding(x.B))
             return;
+        RelicPass(ref x, RelicPhase.AfterPlayerTurnStartEarly, Side.Player);
+        if (x.NeedsChoice) return;
         PowerListenerPass(ref x, PowerPhase.AfterPlayerTurnStart, Side.Player, default, Limits.PlayerOwner, ushort.MaxValue, ushort.MaxValue, ushort.MaxValue);
         if (x.NeedsChoice)
             return;

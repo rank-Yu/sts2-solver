@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "pr-e-osty-doom",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-pr-e-osty-doom.json\u0022}",
-  "rulesSha256": "3c9485fd6a01d1bc7c5656dd47de712ec60c9d48022fdd0d515f685346579d24",
+  "rulesSha256": "08ecdc36804c69c0be383b43d2646f205803cbe9e2abbb47239fd94be3046753",
   "counts": {
     "roots": 1,
     "k1": 18,

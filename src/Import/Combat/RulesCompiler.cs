@@ -707,7 +707,7 @@ public static partial class RulesCompiler
             CardPools.OtherCharacterCards => player.UnlockState.CharacterCardPools
                 .Where(pool => player.UnlockState.CharacterCardPools.Count() <= 1 || pool != player.Character.CardPool)
                 .SelectMany(pool => pool.GetUnlockedCards(player.UnlockState, constraint)),
-            CardPools.CharacterShots => player.Character.CardPool
+            CardPools.CharacterShots => ModelDb.CardPool<FoolCardPool>()
                 .GetUnlockedCards(player.UnlockState, constraint)
                 .Where(static card => card.Tags.Contains(MegaCrit.Sts2.Core.Entities.Cards.CardTag.Shoot)),
             CardPools.Melodies or CardPools.Wah or CardPools.Cho or CardPools.Ki => player.UnlockState.CharacterCardPools

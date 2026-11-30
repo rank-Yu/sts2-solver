@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "v114-calculated-cards",
+  "characterId": "FOOL",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "NATIVE114",
+  "initialPlayerMaxHp": 100,
+  "initialPlayerHp": 100,
+  "initialEnemyMaxHps": [
+    190,
+    190
+  ],
+  "initialEnemyCurrentHps": [
+    190,
+    190
+  ],
+  "initialPlayerEnergy": 15,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    {
+      "cardId": "HARMONIC_SHIELD",
+      "pile": "Hand",
+      "dynamicVars": {
+        "CalculationBase": 17
+      }
+    },
+    {
+      "cardId": "ANGUISH",
+      "pile": "Hand",
+      "dynamicVars": {
+        "CalculationBase": 21
+      }
+    },
+    {
+      "cardId": "SADNESS",
+      "pile": "Hand"
+    }
+  ]
+}

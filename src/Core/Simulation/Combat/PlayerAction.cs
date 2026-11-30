@@ -436,6 +436,7 @@ public ref struct Exec
         XValue = 0;
         StarValue = 0;
         PlayIndex = 0;
+        CurrentPlayGainedBlock = false;
         PlayPosition = -1;
         EffectDepth = 0;
         ChoiceTiming = ChoiceTiming.Action;
@@ -493,7 +494,7 @@ public ref struct Exec
         return new ExecContinuation(
             HistoryRisk, AttackUnblockedHits, AttackSuckHitLists, CardDamageTotal, CardKilledTarget,
             LastDamageKills, LastDamageTotal, LastDamageOverkill, Card, Stats, Target, XValue,
-            StarValue, PlayIndex, PlayPosition, DrawnCardPosition, IntrinsicDrawHandled,
+            StarValue, PlayIndex, CurrentPlayGainedBlock, PlayPosition, DrawnCardPosition, IntrinsicDrawHandled,
             GeneratedOptions, GeneratedOptionCount, PendingPowerChanges, PendingPowerChangeCount,
             CardPlayPairs, CardPlayPairCount, MonologuePending, MonologuePendingCount,
             CurrentMonologueBase, CardPowerSourceActive, CardPowerSourceSerial,
@@ -522,6 +523,7 @@ public ref struct Exec
         XValue = continuation.XValue;
         StarValue = continuation.StarValue;
         PlayIndex = continuation.PlayIndex;
+        CurrentPlayGainedBlock = continuation.CurrentPlayGainedBlock;
         PlayPosition = continuation.PlayPosition;
         DrawnCardPosition = continuation.DrawnCardPosition;
         IntrinsicDrawHandled = continuation.IntrinsicDrawHandled;
@@ -652,6 +654,7 @@ public ref struct Exec
     public int StarValue;
 
     public int PlayIndex;
+    public bool CurrentPlayGainedBlock;
 
     /// <summary>Relative play-pile position of the card whose tail/attachment hook is running (-1 outside a play).</summary>
     public int PlayPosition;

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "ls-d-necro",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-d-necro.json\u0022}",
-  "rulesSha256": "1b2933f482ea81e7876727ead1adf0e99f05a6ff9aaf7a76d4c98e2bbd8c5375",
+  "rulesSha256": "cb13357e5c32b2284a34e3af337f79bde99d854c86aae82d877bee0224d3521d",
   "counts": {
     "roots": 1,
     "k1": 17,

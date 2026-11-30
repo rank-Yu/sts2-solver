@@ -436,14 +436,6 @@ public sealed class UnmovablePower : PowerDef
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    // Aux0 = BlockCardsPlayedThisTurn at the start of the current card play.
-    public override void BeforeCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
-        => x.B.Powers[self.Index].Aux0 = x.B.Counter(Counter.BlockCardsPlayedThisTurn);
-
-    // The play is complete: the engine releases its per-CardPlay powered-block count at the same tail.
-    public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
-        => x.B.Powers[self.Index].Aux0 = 0;
-
     public override decimal ModifyBlockMultiplicative(ref Exec x, Listener self,
         in BlockContext block, decimal amount)
     {
@@ -453,11 +445,9 @@ public sealed class UnmovablePower : PowerDef
             return 1m;
         // A card source from another owner cannot occur in single-player combat, and non-card block
         // (relic, power) has no card play, so the engine's CardSource owner guard passes.
-        ref Power power = ref x.B.Powers[self.Index];
-        int earlier = block.HasCardSource
-            ? power.Aux0
-            : x.B.Counter(Counter.BlockCardsPlayedThisTurn);
-        return earlier < power.Amount ? 2m : 1m;
+        int earlier = x.B.Counter(Counter.BlockCardsPlayedThisTurn);
+        if (block.HasCardSource && x.CurrentPlayGainedBlock) earlier--;
+        return earlier < x.B.Powers[self.Index].Amount ? 2m : 1m;
     }
 }
 

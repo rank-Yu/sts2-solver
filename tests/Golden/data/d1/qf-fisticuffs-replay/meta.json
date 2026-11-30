@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "qf-fisticuffs-replay",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-fisticuffs-replay.json\u0022}",
-  "rulesSha256": "a66e1cf99474c54abbc7167f2a47d2f331471e16a3d6009d05540cfdc9ee13dd",
+  "rulesSha256": "5a88218dbde8167f3526574b974a5e9c4d4b471afa8af493b90c6ee9355bc32b",
   "counts": {
     "roots": 1,
     "k1": 2,

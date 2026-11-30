@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "pr-d-inert",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-pr-d-inert.json\u0022}",
-  "rulesSha256": "142179422975955871a128bf38efcbce6a2a816f87d0acafd3213e2f1655cba7",
+  "rulesSha256": "bce0405015087761a6cded078c221dfa7a187781dd8489e7ebeebd13de902f81",
   "counts": {
     "roots": 1,
     "k1": 13,

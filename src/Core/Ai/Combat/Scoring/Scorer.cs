@@ -779,7 +779,7 @@ internal sealed partial class Scorer
             {
                 foolWindow ??= CaptureFoolPowerWindow(battle);
                 effect = EvaluateFoolPower(battle, power, rules.Kind, foolWindow.Value,
-                    effectContext, blockableDamage - blockConsumed, ref modifiedHandDraw);
+                    effectContext, blockableDamage - blockConsumed);
             }
             else
                 effect = EvaluateStrategic(rules.Kind, power.Amount, effectContext);

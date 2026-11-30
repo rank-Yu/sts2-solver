@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "kg2-g-chemical-x",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-g-chemical-x.json\u0022}",
-  "rulesSha256": "d25abd91f4c3bbcfa26c73b59b1618694a90498abb70afe5807a57de41aa7f5a",
+  "rulesSha256": "0d058c42e71818bacb1ad2910011223f003fffa2865423d7f47beee7e3b30f92",
   "counts": {
     "roots": 1,
     "k1": 5,

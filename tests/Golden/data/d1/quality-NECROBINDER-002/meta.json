@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "quality-NECROBINDER-002",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/NECROBINDER-002/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/NECROBINDER-002/request.json\u0022}",
-  "rulesSha256": "89d000bef9f9ed83331a1cdb1a747f85eb9b6fbfac5cf8656e50109b547208f6",
+  "rulesSha256": "9c122a3d856b1995b25955f7b55c69b87cc007b4a512da72967fd0f03f812c24",
   "counts": {
     "roots": 1,
     "k1": 6,

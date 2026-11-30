@@ -65,7 +65,7 @@ dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check
   tests/Differential/fixtures/cross-character-arrow.json transform:HOBBLING_SHOT play:0:2
 ```
 
-请求使用现有 `OfflineRequest` 格式。`play:<手牌下标>:<目标owner>[:选择位集]` 执行指定出牌，首个敌人 owner 为 2，无目标为 255；`end` 结束回合。`generate:<牌id>`、`replace:<牌id>`、`transform:<牌id>` 分别对照生成、单张替换和批量变牌入口（变牌选中首张手牌），核对原生箭槽数和每个槽的状态，再导入新根继续检查后续动作。箭槽检查覆盖首次获得、已有箭槽不重复增加，以及射出或销毁的箭不被重新创建。回归输入见 [跨角色箭槽场景](fixtures/cross-character-arrow.json)。
+请求使用现有 `OfflineRequest` 格式。`play:<手牌下标>:<目标owner>[:选择位集]` 执行指定出牌，首个敌人 owner 为 2，无目标为 255；`end` 结束回合。`generate:<牌id>`、`replace:<牌id>`、`transform:<牌id>` 分别对照生成、单张替换和批量变牌入口（变牌选中首张手牌），核对原生箭槽数和每个槽的状态，再导入新根继续检查后续动作。箭槽检查覆盖首次获得、已有箭槽不重复增加，以及射出的箭不被重新创建。回归输入见 [跨角色箭槽场景](fixtures/cross-character-arrow.json)。
 
 拇指夹的定点回归覆盖单段、多段、随机与群体目标、零次命中、奥斯提和箭矢。每一步核对完整原生稳定状态及随机流：
 
@@ -553,3 +553,14 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 出牌回调生成手牌后，同名卡监听仍按原实例各结算一次；WitheringPresence 不能让两张 Pinpoint 的减费串到同一张上：
 
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/card-listener-generated-hand.json random:1300285:100
+
+
+### v0.114.0 战斗差分
+
+以下场景逐动作对照原引擎，覆盖卷轴反伤致死后的纸割、双牌变换的手牌顺序、枯萎的实例伤害，以及计算型卡牌重新导入后的伤害和格挡。
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-wither-recapture.json recapture end
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-calculated-cards.json recapture play:0:255 play:0:2
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-scroll-retaliation.json end recapture
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-punch-transform-order.json play:0:2 recapture
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-expose-block-break.json play:0:2 recapture

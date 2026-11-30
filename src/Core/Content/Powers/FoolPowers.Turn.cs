@@ -1,4 +1,4 @@
-// 对照游戏 0.113.0 (16ac0fe3) 的同名 PowerModel。
+// 对照游戏 0.114.0 (a7b9a9c0) 的同名 PowerModel。
 using Sts2Solver.Simulation.Combat;
 using Sts2Solver.Content.Cards.Fool;
 namespace Sts2Solver.Content.Powers;
@@ -79,10 +79,6 @@ public sealed class SimpletonPower : FoolBuff
 [ContentId("QUIETUS_POWER")]
 public sealed class QuietusPower : FoolBuff
 {
-    public override void AfterArrowShot(ref Exec x, Listener self, int arrow)
-    {
-        if (self.Owner == Limits.PlayerOwner && arrow >= 0) x.B.Fool.Arrows[arrow].DestroyAfterImpaled = true;
-    }
     public override void BeforeAttack(ref Exec x, Listener self, byte attacker, ValueProps props)
     {
         if (attacker != self.Owner || !props.IsPoweredAttack() || (props & ValueProps.FromArrow) == 0

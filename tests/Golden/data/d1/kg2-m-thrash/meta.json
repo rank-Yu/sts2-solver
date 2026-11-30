@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "kg2-m-thrash",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-m-thrash.json\u0022}",
-  "rulesSha256": "157fce958a3902bec1fb71cf00129ec7dac1cbe291344fcbcc031e504747e137",
+  "rulesSha256": "14cebf858e37b23366d6b12e51496f5ee9ae60996d9b64709646ffb728998192",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "pr-h-potions3",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-pr-h-potions3.json\u0022}",
-  "rulesSha256": "5142537de11dc37bee865dcc28c932756e129950ea6865abfec838323e4e5a6a",
+  "rulesSha256": "1b222f706049373065c2f2b044d5e6f85e0dbc5dab7fb88a9ab7bcf429d437ca",
   "counts": {
     "roots": 1,
     "k1": 17,

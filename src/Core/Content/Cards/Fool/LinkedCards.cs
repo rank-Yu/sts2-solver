@@ -1,4 +1,4 @@
-// Native game 0.113.0 (16ac0fe3). Arrow source and melody identity are resolved by the kernel.
+// Native game 0.114.0 (a7b9a9c0). Arrow source and melody identity are resolved by the kernel.
 using Sts2Solver.Simulation.Combat;
 using Sts2Solver.Content.Powers;
 namespace Sts2Solver.Content.Cards.Fool;
@@ -50,17 +50,28 @@ public sealed class Bounce : CardDef
 [ContentId("GROWTH")]
 public sealed class Growth : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["CalculationExtra"];
-    public override IReadOnlyList<string> AppliedPowers => ["STRETCH_POWER"];
+    public override IReadOnlyList<string> VarNames => ["Block"];
+    public override void OnPlay(ref Exec x)
+    {
+        FoolEffects.Block(ref x);
+        if (x.NeedsChoice) return;
+        Span<int> order = stackalloc int[x.B.HandCount];
+        if (FoolChoices.ShuffleSadness(ref x, order) > 0)
+            Kernel.ReplaceCard(ref x, Pile.Hand, order[0], Kernel.CloneCard(x.Card));
+    }
+}
+
+[ContentId("OPTIMISM")]
+public sealed class Optimism : CardDef
+{
     public override void OnPlay(ref Exec x)
     {
         Span<int> selected = stackalloc int[x.B.HandCount];
         int count = 0;
         for (int i = 0; i < x.B.HandCount; i++)
             if (x.B.Cards[i].Id == Registry.CardId<Sadness>()) selected[count++] = i;
-        int amount = FoolEffects.Int(ref x, 0) * count;
         Kernel.ExhaustSelected(ref x, Pile.Hand, selected[..count]);
-        if (!x.NeedsChoice) FoolEffects.Apply<StretchPower>(ref x, amount);
+        if (!x.NeedsChoice) Kernel.Draw(ref x, count, false);
     }
 }
 
@@ -87,27 +98,15 @@ public sealed class MourningBlow : CardDef
 [ContentId("PUNCH_OF_JOY")]
 public sealed class PunchOfJoy : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Damage"];
+    public override IReadOnlyList<string> VarNames => ["Damage", "Cards"];
     public override IReadOnlyList<(string CardId, int Upgrade)> GeneratedCards => [("JOY", 0)];
     public override void OnPlay(ref Exec x)
     {
         FoolEffects.Attack(ref x);
         if (x.NeedsChoice) return;
-        Span<Card> candidates = stackalloc Card[x.B.HandCount];
-        Span<int> origins = stackalloc int[x.B.HandCount];
-        int count = 0;
-        for (int i = 0; i < x.B.HandCount; i++)
-            if (x.B.Cards[i].Id == Registry.CardId<Sadness>())
-            { candidates[count] = x.B.Cards[i]; origins[count++] = i; }
-        if (count == 0) return;
-        CardSort.SortWithOrigins(candidates[..count], origins[..count], x.R, x.B, Pile.Hand);
-        var rng = x.B.RngStream(RngStream.CombatCardSelection).CreateShuffleRng();
-        for (int i = count - 1; i > 0; i--)
-        {
-            int pick = rng.NextInt(i + 1);
-            (origins[i], origins[pick]) = (origins[pick], origins[i]);
-        }
-        Kernel.ReplaceCard(ref x, Pile.Hand, origins[0], Kernel.CreateCard(x.R, Registry.CardId<Joy>()));
+        Span<int> order = stackalloc int[x.B.HandCount];
+        int count = Math.Min(FoolChoices.ShuffleSadness(ref x, order), FoolEffects.Int(ref x, 1));
+        Kernel.TransformCards(ref x, Pile.Hand, order[..count], Kernel.CreateCard(x.R, Registry.CardId<Joy>()), 0);
     }
 }
 
@@ -139,7 +138,7 @@ public sealed class WahSymphony : CardDef
         int count = 0;
         for (int i = 0; i < x.B.CardCount; i++)
             if ((x.R.Card(x.B.Cards[i].Id, x.B.Cards[i].Upgrade).Tags
-                    & (CardTag.Wah | CardTag.Cho | CardTag.Ki)) != 0) count++;
+                    & (CardTag.Cho | CardTag.Ki)) != 0) count++;
         damage = CardEffects.Var(x.B, x.R, self, 0) + CardEffects.Var(x.B, x.R, self, 1) * count;
         return true;
     }
@@ -180,11 +179,11 @@ public sealed class WhistlingArrows : CardDef
 [ContentId("TRICK_SHOT")]
 public sealed class TrickShot : SingleArrowCard
 {
-    public override Pile ResultLocation(in Battle battle, Rules rules, in Card card, Pile baseLocation,
-        out PilePosition position)
+    public override IReadOnlyList<string> VarNames => ["Damage", "Cards"];
+    public override void OnPlay(ref Exec x)
     {
-        position = PilePosition.Bottom;
-        return baseLocation == Pile.Discard && Kernel.AvailableArrows(battle) > 0 ? Pile.Hand : baseLocation;
+        if (Kernel.ShootArrow(ref x, FoolEffects.Var(ref x, 0)) && !x.NeedsChoice)
+            Kernel.Draw(ref x, FoolEffects.Var(ref x, 1), false);
     }
 }
 
@@ -213,6 +212,24 @@ public sealed class MelodicShot : SingleArrowCard
 
 internal static class FoolChoices
 {
+    internal static int ShuffleSadness(ref Exec x, scoped Span<int> origins)
+    {
+        Span<Card> candidates = stackalloc Card[x.B.HandCount];
+        int count = 0;
+        for (int i = 0; i < x.B.HandCount; i++)
+            if (x.B.Cards[i].Id == Registry.CardId<Sadness>())
+            { candidates[count] = x.B.Cards[i]; origins[count++] = i; }
+        if (count == 0) return 0;
+        CardSort.SortWithOrigins(candidates[..count], origins[..count], x.R, x.B, Pile.Hand);
+        var rng = x.B.RngStream(RngStream.CombatCardSelection).CreateShuffleRng();
+        for (int i = count - 1; i > 0; i--)
+        {
+            int pick = rng.NextInt(i + 1);
+            (origins[i], origins[pick]) = (origins[pick], origins[i]);
+        }
+        return count;
+    }
+
     internal static void Pick(ref Exec x, Pile from, Pile to, bool shootOnly)
     {
         int size = Piles.Count(x.B, from), start = Piles.Start(x.B, from), count = 0;
@@ -240,12 +257,12 @@ public sealed class LockedIn : CardDef
 [ContentId("ARROW_STAB")]
 public sealed class ArrowStab : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Damage"];
+    public override IReadOnlyList<string> VarNames => ["Damage", "AimPower"];
+    public override IReadOnlyList<string> AppliedPowers => ["AIM_POWER"];
     public override void OnPlay(ref Exec x)
     {
         FoolEffects.Attack(ref x);
-        if (!x.NeedsChoice && Kernel.AvailableArrows(x.B) > 0 && x.B.HandCount < x.B.MaxHandSize)
-            FoolChoices.Pick(ref x, Pile.Discard, Pile.Hand, true);
+        if (!x.NeedsChoice) FoolEffects.Apply<AimPower>(ref x, FoolEffects.Int(ref x, 1));
     }
 }
 
@@ -256,7 +273,6 @@ public sealed class Recall : CardDef
     {
         if (!FoolEffects.Impaled(ref x)) return;
         Kernel.DislodgeAllArrows(ref x, x.Target);
-        if (!x.NeedsChoice) FoolChoices.Pick(ref x, Pile.Discard, Pile.Draw, false);
     }
 }
 

@@ -1,14 +1,14 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "fool-moon-upgraded",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-fool-moon-upgraded.json\u0022}",
-  "rulesSha256": "8d424c147458a876ed39dbc13af2d465a162d8bcdc166a54da950f1e157743f6",
+  "rulesSha256": "27fb6db980323cd548b1e81904906996c1101a5cfabcac3b40ac57ec4e13dfe4",
   "counts": {
     "roots": 1,
     "k1": 9,
     "walks": 32,
-    "walkStates": 652,
-    "transitions": 620
+    "walkStates": 699,
+    "transitions": 667
   }
 }

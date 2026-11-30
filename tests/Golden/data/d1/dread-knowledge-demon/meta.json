@@ -1,14 +1,14 @@
 {
-  "formatVersion": 16,
+  "formatVersion": 17,
   "battleSize": 32376,
   "root": "dread-knowledge-demon",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dread-knowledge-demon.json\u0022}",
-  "rulesSha256": "d72890a15a757b7421c8977f846d1621c87e44d3ca4b3a04131a78c754211d9e",
+  "rulesSha256": "c98d921d361ace08732ed37176bf7f057dd1e1dbab1d67181bbce0c5cf560439",
   "counts": {
     "roots": 1,
     "k1": 9,
     "walks": 32,
-    "walkStates": 850,
-    "transitions": 818
+    "walkStates": 923,
+    "transitions": 891
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "v114-expose-block-break",
+  "characterId": "SILENT",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "EXPOSE114",
+  "initialPlayerHp": 500,
+  "initialPlayerMaxHp": 500,
+  "initialPlayerEnergy": 20,
+  "enemyCurrentHp": 500,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "clearAllPowers": false,
+  "cards": [
+    {
+      "cardId": "EXPOSE",
+      "pile": "Hand"
+    }
+  ],
+  "powers": [],
+  "relics": [
+    {
+      "relicId": "HAND_DRILL",
+      "addWithoutObtainedEffects": true
+    }
+  ],
+  "initialEnemyBlocks": [
+    8,
+    0
+  ]
+}

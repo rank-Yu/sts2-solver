@@ -4,17 +4,18 @@
 
 [中文](README.md) | **English**
 
-[![STS2 v0.111.1](https://img.shields.io/badge/game-v0.111.1-8B0000)](#)
-[![RitsuLib 0.6.11+](https://img.shields.io/badge/RitsuLib-0.6.11%2B-6A5ACD)](#)
+[![Public v0.111.1](https://img.shields.io/badge/Public-v0.111.1-8B0000)](#)
+[![Public beta v0.114.0](https://img.shields.io/badge/Public%20beta-v0.114.0-8B0000)](#)
+[![RitsuLib 0.6.16+](https://img.shields.io/badge/RitsuLib-0.6.16%2B-6A5ACD)](#)
 [![Technical Blog](https://img.shields.io/badge/blog-rank--yu.github.io-0969da)](https://rank-yu.github.io/sts2-solver)
 [![License: MIT](https://img.shields.io/github/license/rank-Yu/sts2-solver?color=green)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/rank-Yu/sts2-solver?style=flat&logo=github)](https://github.com/rank-Yu/sts2-solver/stargazers)
 
 </div>
 
-Spire Solver is a single-player combat solver Mod for Slay the Spire 2, supporting public v0.111.1 (five characters in Standard mode). When a fight starts it reads the current combat and the real random-number state, searches the card-play line for the whole fight, and plays cards and potions in the game automatically.
+Spire Solver is a single-player combat solver for Slay the Spire 2. It searches for routes through an entire fight, shows the expected HP loss, and can automatically play cards and use potions.
 
-The development branch supports public-beta v0.114.0 with all six characters, including the Fool, in Standard, Dread, and Blitz. It requires RitsuLib 0.6.16 or later. Workshop v0.2.15 targets public v0.111.1.
+On public v0.111.1, it supports all five characters in Standard mode. On public-beta v0.114.0, it supports all six characters, including the Fool, in Standard, Dread, and Blitz.
 
 In Slay the Spire 2, quitting and re-entering restarts the fight with the same random outcomes; this is the save-and-load (SL) trick, and the solver relies on it to predict each step. Cards and potions are played through the game's own actions.
 
@@ -62,9 +63,8 @@ Spire Solver searches faster in 118 of the 126 combats. Opening searches take 37
 
 ## Installation
 
-1. Use public v0.111.1 (choose “None” under Steam Properties → Betas).
-2. Subscribe to Spire Solver on the Steam Workshop; Steam offers to subscribe to the required RitsuLib Mod along with it.
-3. Start the game. The first time it loads Mods it asks for confirmation; agree, then restart the game.
+1. Subscribe to Spire Solver and RitsuLib (0.6.16 or later) on the Steam Workshop. When you switch game branches, the mod automatically loads the matching version.
+2. On the first launch, confirm that you want to load mods, then restart the game.
 
 ## Usage
 

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "daily-murderous-reinforcements",
+  "characterId": "IRONCLAD",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "DAILYCHALLENGE20",
+  "enemyCurrentHp": 1,
+  "clearPlayerPiles": true,
+  "cards": [
+    {
+      "cardId": "STRIKE_IRONCLAD",
+      "pile": "Hand"
+    }
+  ],
+  "gameModeForTest": "Daily"
+}

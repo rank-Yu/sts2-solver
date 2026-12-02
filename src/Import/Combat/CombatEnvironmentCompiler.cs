@@ -2,13 +2,38 @@
 // 没有 DynamicVar 的领域常量在导入处冻结，内核只读取 Rules。
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Models.Dread.Dominions;
+using MegaCrit.Sts2.Core.Models.Modifiers;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Rooms;
 using Sts2Solver.Simulation.Combat;
 namespace Sts2Solver.Import;
 
 public static partial class RulesCompiler
 {
-    private static DominionRules CompileDominion(CombatState state)
+    private static void CompileEnvironment(RulesDraft builder, CombatState state)
+    {
+        builder.TotalFloor = state.RunState.TotalFloor;
+        builder.Mode = state.RunState.GameMode switch
+        {
+            GameMode.Daily => CombatMode.Daily,
+            GameMode.Standard => CombatMode.Standard,
+            GameMode.Dread => CombatMode.Dread,
+            GameMode.Blitz => CombatMode.Blitz,
+            _ => throw new UnsupportedException($"未知游戏模式 {state.RunState.GameMode}。"),
+        };
+        // Murderous.AfterRoomEntered is already reflected in the imported creatures.
+        // AfterCreatureAddedToCombat also grants Strength to every subsequent enemy.
+        if (builder.Mode == CombatMode.Daily && state.Modifiers.Any(modifier => modifier is Murderous))
+        {
+            if (!Registry.TryPower("STRENGTH_POWER", out ushort strength))
+                throw new UnsupportedImportException(ImportReason.UnsupportedPower, "STRENGTH_POWER");
+            builder.Environment = new(DominionKind.None, strength, 3);
+        }
+        else
+            builder.Environment = CompileDominion(state);
+    }
+
+    private static CombatEnvironmentRules CompileDominion(CombatState state)
     {
         if (state.Dominion is null) return default;
         NativeAccess.RequireOriginal(state.Dominion);

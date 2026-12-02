@@ -44,7 +44,7 @@ internal sealed class GodotCombatWaiter(NGame host) : ICombatHost
             Player.CreateForNewRun(character, unlocks, 1uL),
             shouldSave: false,
             ActModel.GetDefaultList(),
-            [],
+            DailyChallengeSetup.Modifiers(gameMode, character, seed),
             seed,
             gameMode,
             isCustomGame: false,

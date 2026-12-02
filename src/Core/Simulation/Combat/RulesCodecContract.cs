@@ -63,9 +63,9 @@ public static class RulesCodecContract
         Field("furCoatSpawnHpOne", value => value.FurCoatSpawnHpOne = true);
         Field("hasHistoryCourse", value => value.HasHistoryCourse = true);
         Field("totalFloor", value => value.TotalFloor = 23);
-        Field("dominion.kind", value => value.Dominion = value.Dominion with { Kind = DominionKind.WaterfallGiant });
-        Field("dominion.power", value => value.Dominion = value.Dominion with { SpawnPower = 8 });
-        Field("dominion.amount", value => value.Dominion = value.Dominion with { SpawnAmount = 9 });
+        Field("environment.kind", value => value.Environment = value.Environment with { Dominion = DominionKind.WaterfallGiant });
+        Field("environment.power", value => value.Environment = value.Environment with { SpawnPower = 8 });
+        Field("environment.amount", value => value.Environment = value.Environment with { SpawnAmount = 9 });
         Field("mode", value => value.Mode = CombatMode.Blitz);
 
         // Bound the size of the contract artifact: every table is a handful of entries.
@@ -82,7 +82,7 @@ public static class RulesCodecContract
             || rules.MonsterRule(0).Nodes[0].NativeId != "MOVE")
             throw new InvalidOperationException("Rules K0 解码后的标量或表内容不符。");
         if (rules.TotalFloor != 17 || rules.Mode != CombatMode.Dread
-            || rules.Dominion != new DominionRules(DominionKind.TestSubject, 4, 3))
+            || rules.Environment != new CombatEnvironmentRules(DominionKind.TestSubject, 4, 3))
             throw new InvalidOperationException("Rules K0 解码后的模式、领域或楼层不符。");
         CardStats card = rules.Card(0, 0);
         if (card.Type != CardType.Attack || card.EnergyCost != 1 || card.Vars[0] != 6.5m)
@@ -126,7 +126,7 @@ public static class RulesCodecContract
         public bool FurCoatSpawnHpOne;
         public bool HasHistoryCourse;
         public int TotalFloor = 17;
-        public DominionRules Dominion = new(DominionKind.TestSubject, 4, 3);
+        public CombatEnvironmentRules Environment = new(DominionKind.TestSubject, 4, 3);
         public CombatMode Mode = CombatMode.Dread;
 
         public static Spec Create() => new();
@@ -199,7 +199,7 @@ public static class RulesCodecContract
                 BaseOrbSlotCount, RootSwordSageAmount, UnsettlingLampRelicId, HasIdentityContent,
                 HasShuffleOrderEnchantment, HasBeforeFlushEnchantment, HasTheftContent,
                 HasDecimalCardVars, HasInfiniteHpDisplayMonster, HasPaelsLegion, FurCoatSpawnHpOne,
-                HasHistoryCourse, TotalFloor, Dominion, Mode);
+                HasHistoryCourse, TotalFloor, Environment, Mode);
         }
     }
 }

@@ -112,9 +112,9 @@ public static class RulesCodec
             writer.Write(rules.FurCoatSpawnHpOne);
             writer.Write(rules.HasHistoryCourse);
             writer.Write(rules.TotalFloor);
-            writer.Write((byte)rules.Dominion.Kind);
-            writer.Write(rules.Dominion.SpawnPower);
-            writer.Write(rules.Dominion.SpawnAmount);
+            writer.Write((byte)rules.Environment.Dominion);
+            writer.Write(rules.Environment.SpawnPower);
+            writer.Write(rules.Environment.SpawnAmount);
             writer.Write((byte)rules.Mode);
         });
     }
@@ -225,7 +225,7 @@ public static class RulesCodec
             int totalFloor = reader.ReadInt32();
             DominionKind dominionKind = (DominionKind)reader.ReadByte();
             if (!Enum.IsDefined(dominionKind)) throw new InvalidDataException("未知领域类型。");
-            DominionRules dominion = new(dominionKind, reader.ReadUInt16(), reader.ReadInt32());
+            CombatEnvironmentRules environment = new(dominionKind, reader.ReadUInt16(), reader.ReadInt32());
             CombatMode mode = (CombatMode)reader.ReadByte();
             if (!Enum.IsDefined(mode)) throw new InvalidDataException("未知战斗模式。");
 
@@ -235,7 +235,7 @@ public static class RulesCodec
                 unsettlingLampRelicId, hasIdentityContent, hasShuffleOrderEnchantment,
                 hasBeforeFlushEnchantment, hasTheftContent, hasDecimalCardVars,
                 hasInfiniteHpDisplayMonster, hasPaelsLegion, furCoatSpawnHpOne,
-                hasHistoryCourse, totalFloor, dominion, mode);
+                hasHistoryCourse, totalFloor, environment, mode);
         });
 
     private static void WriteCardStats(BinaryWriter writer, CardStats stats)

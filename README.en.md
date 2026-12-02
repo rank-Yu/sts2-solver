@@ -15,7 +15,7 @@
 
 Spire Solver is a single-player combat solver for Slay the Spire 2. It searches for routes through an entire fight, shows the expected HP loss, and can automatically play cards and use potions.
 
-On public v0.111.1, it supports all five characters in Standard mode. On public-beta v0.114.0, it supports all six characters, including the Fool, in Standard, Dread, and Blitz.
+On public v0.111.1, it supports all five characters in Standard and Daily Challenge. On public-beta v0.114.0, it supports all six characters, including the Fool, in Standard, Daily Challenge, Dread, and Blitz.
 
 In Slay the Spire 2, quitting and re-entering restarts the fight with the same random outcomes; this is the save-and-load (SL) trick, and the solver relies on it to predict each step. Cards and potions are played through the game's own actions.
 

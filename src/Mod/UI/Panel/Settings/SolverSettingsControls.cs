@@ -19,6 +19,7 @@ internal static class SolverSettingsControls
     private const float InputHeight = 32f;
     private const float SliderWidth = 110f;
     private const float HpInputWidth = 80f;
+    private static readonly StringName EditingAreaMeta = "sts2solver_editing_area";
 
     public static VBoxContainer CreatePageContent(string name)
     {
@@ -154,7 +155,7 @@ internal static class SolverSettingsControls
         return input;
     }
 
-    /// <summary>A number box with a muted HP suffix; clicking anywhere in the box edits the number.</summary>
+    /// <summary>A number box with a muted HP suffix; clicking anywhere in the box selects the number.</summary>
     public static (PanelContainer Box, LineEdit Edit) CreateHpInput()
     {
         StyleBoxFlat normal = CreateInputBox(SolverUiTokens.Palette.Background, SolverUiTokens.Palette.BorderSubtle);
@@ -190,16 +191,29 @@ internal static class SolverSettingsControls
             SolverUiTokens.Palette.TextMuted, FontType.Regular));
         box.GuiInput += inputEvent =>
         {
+            // Focus on release: focused while the button is down, the LineEdit would wait for a release
+            // of its own to select the number, but that release goes to the box and the caret stays
+            // before the number.
             if (edit.Editable
-                && inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+                && inputEvent is InputEventMouseButton { Pressed: false, ButtonIndex: MouseButton.Left })
             {
-                edit.GrabFocus();
+                if (!edit.HasFocus())
+                    edit.GrabFocus();
+                else if (!edit.IsEditing())
+                    edit.Edit();
+                else
+                    edit.SelectAll();
             }
         };
+        edit.SetMeta(EditingAreaMeta, box);
         edit.FocusEntered += () => box.AddThemeStyleboxOverride("panel", focus);
         edit.FocusExited += () => box.AddThemeStyleboxOverride("panel", normal);
         return (box, edit);
     }
+
+    /// <summary>The area whose clicks keep a text box editing: an HP box includes its padding and suffix.</summary>
+    public static Control EditingArea(LineEdit edit)
+        => edit.HasMeta(EditingAreaMeta) ? edit.GetMeta(EditingAreaMeta).As<Control>() : edit;
 
     /// <summary>The on/off switch of the original settings and growth panels.</summary>
     public static CheckButton CreateToggle()

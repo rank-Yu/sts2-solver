@@ -145,7 +145,7 @@ internal sealed partial class SolverGrowthStrategyPage : VBoxContainer, ISolverS
             && inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } click
             && GetViewport().GuiGetFocusOwner() is LineEdit focused
             && IsAncestorOf(focused)
-            && !focused.GetGlobalRect().HasPoint(click.Position))
+            && !SolverSettingsControls.EditingArea(focused).GetGlobalRect().HasPoint(click.Position))
         {
             focused.ReleaseFocus();
         }
@@ -332,7 +332,11 @@ internal sealed partial class SolverGrowthStrategyPage : VBoxContainer, ISolverS
     {
         row.Shown = value.ToString(SolverText.Culture);
         if (row.Edit.Text != row.Shown)
+        {
             row.Edit.Text = row.Shown;
+            // Setting the text puts the caret at the start; typing then would go in front of the number.
+            row.Edit.CaretColumn = row.Shown.Length;
+        }
         ColorNumber(row);
     }
 

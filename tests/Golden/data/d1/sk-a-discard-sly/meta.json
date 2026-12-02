@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "sk-a-discard-sly",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-a-discard-sly.json\u0022}",
-  "rulesSha256": "fa043fa02828099ead4bdd81447bcac6bf06abb884ee363c74efa6854fa6664d",
+  "rulesSha256": "62863413e5f28aa2c137f7457cd3b6ba9d007b82e7d892c0dd630eb662239ab4",
   "counts": {
     "roots": 1,
     "k1": 83,

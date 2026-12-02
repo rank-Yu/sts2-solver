@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "blitz-fool",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-blitz-fool.json\u0022}",
-  "rulesSha256": "e0be438b9e44a1cf11d556f18dcccae7089b4f2ca5196b14c35c886751d64749",
+  "rulesSha256": "77e0afab1d04edef569de07c2d4183526e0069f3c45bdbf8beca4049a643d980",
   "counts": {
     "roots": 1,
     "k1": 9,

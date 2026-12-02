@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p2-b-calculated",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p2-b-calculated.json\u0022}",
-  "rulesSha256": "1b242ad56dc7b0ca6e57af047432cbfa96d3e69f6a25305f95cd3eccfd80bc9d",
+  "rulesSha256": "ec33c4e04b64736420e01ada94029026bc849ad669c43de45aa1c00e77e1c8c8",
   "counts": {
     "roots": 1,
     "k1": 11,

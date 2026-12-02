@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "ls-a-silent-attacks",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-a-silent-attacks.json\u0022}",
-  "rulesSha256": "856d81321cd93070ad21d9447c10663b8878f223a354e20f3bce252c1c190c9c",
+  "rulesSha256": "de3277b10535df4c8d39db01efd69f537d64ca205b61674f8d0b84db1f85623e",
   "counts": {
     "roots": 1,
     "k1": 16,

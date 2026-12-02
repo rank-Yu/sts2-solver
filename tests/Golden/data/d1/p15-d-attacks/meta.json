@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p15-d-attacks",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-d-attacks.json\u0022}",
-  "rulesSha256": "404f09d98e58f50be037f109c1e3a43c09ef19c26fc98ac335fdc43fd24d6168",
+  "rulesSha256": "50a7f613b66890ae30850774a9811f8137139d9f2a205af1996f5c5c8d4d2f6f",
   "counts": {
     "roots": 1,
     "k1": 17,

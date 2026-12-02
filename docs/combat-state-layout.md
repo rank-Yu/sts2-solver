@@ -26,12 +26,12 @@
 | 头部标量 | 轮次、玩家回合数、洗牌计数、下一个 CombatId、能量、星能、金币、当前方、玩家阶段、结局、标志位、五个 `ushort` 牌堆张数、手牌上限、各数组的已用数 | — |
 | `DetachedCards` | 不在任何牌堆、但之后还要用到的完整卡值（见 3.9） | 3 |
 | `DecimalVars` | 精确的 `decimal` 卡牌变量偏移（见 3.10） | 4 |
-| `Roster` | 名单：在场敌人在 `Enemies` 里的下标，按原生名单顺序 | 12 |
+| `Roster` | 名单：在场敌人在 `Enemies` 里的下标，按原生名单顺序 | 16 |
 | `Potions` | 各药水槽 | 12 |
 | `Player`、`Osty`、`Wuppy` | `Creature`：HP、最大 HP、格挡、标志 | 各 1 |
 | `Counters` | 整数计数器（见 3.8） | 48 |
 | `Rng` | 十条随机流（含角色的 NonCombatGeneration），每条一个计数器加四个 64 位状态字 | 10 |
-| `Enemies` | 已知敌人，含已死和已逃跑的（见 3.2） | 12 |
+| `Enemies` | 已知敌人，含已死和已逃跑的（见 3.2） | 16 |
 | `Powers` | Power 表（见 3.3） | 32 |
 | `RelicStates`、`RelicStateFlags` | 遗物动态整数与本场标志（见 3.4） | 24 |
 | `Orbs` | 球（见 3.5） | 10 |
@@ -39,7 +39,7 @@
 | `HistoryCourseCard` | 上一次攻击的完整卡值（见 3.11） | 1 |
 | `Cards` | 五个牌堆的卡（见 3.6、3.7）；最后一个字段 | 640 |
 
-`HistoryCourseCard` 紧挨在 `Cards` 前面，`Battle.HeaderSize = 2936` 就是 `Cards` 的偏移。头部把五个牌堆张数存成 `ushort`，并用显式填充字节让 `DetachedCards` 之后的 `DecimalVars` 保持 8 字节对齐；头部没有编译期插入的填充。打包大小 `PackedSize = HeaderSize + CardCount × 46`。搜索状态池、展开缓冲和 BATL 编码均保存这个连续前缀。
+`HistoryCourseCard` 紧挨在 `Cards` 前面，`Battle.HeaderSize = 3192` 就是 `Cards` 的偏移。头部把五个牌堆张数存成 `ushort`，并用显式填充字节让 `DetachedCards` 之后的 `DecimalVars` 保持 8 字节对齐；头部没有编译期插入的填充。打包大小 `PackedSize = HeaderSize + CardCount × 46`。搜索状态池、展开缓冲和 BATL 编码均保存这个连续前缀。
 
 ## 3. 各部分的含义
 
@@ -66,7 +66,7 @@
 
 ### 3.2 生物与敌人
 
-Wuppy 占用头部偏移 2872 的 16 字节，之后的 2 字节保存炫技的永久成长次数；Battle 总大小为 32376 字节，头部为 2936 字节。玩家 owner 为 0，Osty 为 1，敌人为 2–13，Wuppy 为 14。Wuppy 的生命、格挡和能力独立保存；护主伤害先转移给 Wuppy，再由玩家格挡与 Osty 分担剩余伤害。死亡后保留本体与 WuppysLoyaltyPower。
+Wuppy 占用头部偏移 3128 的 16 字节，之后的 2 字节保存炫技的永久成长次数；Battle 总大小为 32632 字节，头部为 3192 字节。玩家 owner 为 0，Osty 为 1，敌人为 2–17，Wuppy 为 18。Wuppy 的生命、格挡和能力独立保存；护主伤害先转移给 Wuppy，再由玩家格挡与 Osty 分担剩余伤害。死亡后保留本体与 WuppysLoyaltyPower。
 
 Osty 死亡后保留本体和 DieForYouPower，其它能力按原版死亡清理规则移除；再次召唤时不会带回已移除的力量。
 
@@ -374,15 +374,15 @@ Osty 死亡后保留本体和 DieForYouPower，其它能力按原版死亡清理
 | `RelicState` | 8 | `Counter` + `Aux`；标志另存为每槽 1 字节 |
 | `Orb` | 8 | `Id` + `Aux` |
 | `RngState` | 40 | 计数器 + 四个 64 位状态字 |
-| `Battle` | 32,376 | 头部 2,936 + 满牌 640 × 46；打包前缀和满容量结构体尺寸相同 |
+| `Battle` | 32,632 | 头部 3,192 + 满牌 640 × 46；打包前缀和满容量结构体尺寸相同 |
 
-运行时连续前缀：23 张牌约 3.9 KiB；30 张牌为 4,300 字节。
+运行时连续前缀：23 张牌约 4.2 KiB；30 张牌为 4,572 字节。
 
 ### 大结构体与 JIT 限制
 
-`Battle` 的 32,376 字节低于 CLR 的数组元素上限 65,535，所以 `Battle[]`、`List<Battle>`、`Dictionary<..., Battle>` 这类容器可以正常使用。超过 65,535 字节的结构体不能作为数组元素，第一次 JIT 到创建该数组的代码时会抛 `TypeLoadException`，错误是“base value type is too large”。以后若要再增大 `Battle`，先检查这个上限。
+`Battle` 的 32,632 字节低于 CLR 的数组元素上限 65,535，所以 `Battle[]`、`List<Battle>`、`Dictionary<..., Battle>` 这类容器可以正常使用。超过 65,535 字节的结构体不能作为数组元素，第一次 JIT 到创建该数组的代码时会抛 `TypeLoadException`，错误是“base value type is too large”。以后若要再增大 `Battle`，先检查这个上限。
 
-C# 元组（`ValueTuple`）另有一条更低的限制：JIT 计算元组大小时把每个字段按 8 字节对齐，总大小达到 128 KiB（131,072 字节）时，第一次 JIT 就抛 `InvalidProgramException`。当前四个 `Battle` 的元组共 129,504 字节，五个则达到 161,880 字节，超过上限。不要在元组、`ValueTuple` 或由元组承载的返回值里放多个大结构体。普通结构体的局部变量、按值参数、返回值和 async 状态机字段没有这条 128 KiB 限制：32,376 字节的 `Battle` 可以按值放进这些位置；实测更大的普通结构体（约 294 KiB 的局部变量、两个约 98 KiB 的 async 状态机字段）也能编译。但多个 `Battle` 按值复制会放大栈帧和复制成本，热路径和异步路径仍优先用 `in`、引用类型或把大局部量拆进单独方法。
+C# 元组（`ValueTuple`）另有一条更低的限制：JIT 计算元组大小时把每个字段按 8 字节对齐，总大小达到 128 KiB（131,072 字节）时，第一次 JIT 就抛 `InvalidProgramException`。当前四个 `Battle` 的元组共 130,528 字节，五个则达到 163,160 字节，超过上限。不要在元组、`ValueTuple` 或由元组承载的返回值里放多个大结构体。普通结构体的局部变量、按值参数、返回值和 async 状态机字段没有这条 128 KiB 限制：32,632 字节的 `Battle` 可以按值放进这些位置；实测更大的普通结构体（约 294 KiB 的局部变量、两个约 98 KiB 的 async 状态机字段）也能编译。但多个 `Battle` 按值复制会放大栈帧和复制成本，热路径和异步路径仍优先用 `in`、引用类型或把大局部量拆进单独方法。
 
 这类错误只看方法是否被 JIT 编译，与牌组大小无关：一条很少执行的分支第一次运行就可能让整个方法报 `InvalidProgramException`。测试版 Mod 启动时由 `JitChecks` 对 Mod/Core 程序集（测试构建里是同一个 `Sts2Solver.Runtime.dll`）的所有非泛型方法调用 `RuntimeHelpers.PrepareMethod`，包括 async 状态机的 `MoveNext`；泛型方法因缺少闭合类型参数跳过。任何 `InvalidProgramException` 或 `TypeLoadException` 都会列出方法名并让启动检查失败。
 
@@ -400,6 +400,6 @@ CLR 还限制单次调用的参数总尺寸。一个满容量 `Battle` 加上其
 
 模式、楼层和领域规则属于根常量：`Rules.Mode` 冻结标准、恐惧或极速；`TotalFloor` 提供塔罗牌的楼层数；`Dominion` 冻结领域类型及召唤后施加的能力。它们均进入规则编码，不能从搜索线程读取原生全局游戏模式。
 
-BATL v15 直接保存当前运行时打包前缀：头部 2936 字节，加每张活动牌 46 字节；最大前缀为 32376 字节。卡牌指纹直接读取当前 Card 字节。
+BATL v19 直接保存当前运行时打包前缀：头部 3192 字节，加每张活动牌 46 字节；最大前缀为 32632 字节。卡牌指纹直接读取当前 Card 字节。
 
 前缀后保存 `ushort` 遗物件数和完整的固定清单，每行 12 字节；动态状态只在 Battle 的 24 槽里保存一次。清单上限为 65535 件。解码返回 Battle 和清单；SREQ 为所有根绑定同一个等价清单。RULE 只编码内容规则表，清单由 BATL 携带，不在 RULE 中重复保存。只接受当前格式，旧布局不提供兼容读取。

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "ec-d-quest-token",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ec-d-quest-token.json\u0022}",
-  "rulesSha256": "0d3b9cfd0f42ef0e266e784c0a3a4fcd6959c1b6f0631b9675c4a256d1e13a09",
+  "rulesSha256": "3b771397c1f4b2be52a6eda7e8a9b2e4485ac618fdaabec3289fcbda1742780c",
   "counts": {
     "roots": 1,
     "k1": 3,

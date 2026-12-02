@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "a3-queen-chains",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-queen-chains.json\u0022}",
-  "rulesSha256": "42f3908c160f300678c3a3ba77376b1d90dcda75bebadd268d44cbbe6fa06a0a",
+  "rulesSha256": "181a2ea54f30fcb0182e73b089d7688bc4479802dfead68b24c269c569ca9e5f",
   "counts": {
     "roots": 1,
     "k1": 12,

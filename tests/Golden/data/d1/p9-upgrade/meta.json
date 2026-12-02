@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p9-upgrade",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-upgrade.json\u0022}",
-  "rulesSha256": "d1edfcf9372bcc82ee9e4d12daffca556a6ec4165782616befbeaa460677a37f",
+  "rulesSha256": "cc051fb5f10b4d72425b2744d63d5421fea21673cc145d36cc96d69542de5c5f",
   "counts": {
     "roots": 1,
     "k1": 81,

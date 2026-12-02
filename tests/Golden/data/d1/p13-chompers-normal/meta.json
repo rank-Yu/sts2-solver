@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p13-chompers-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-chompers-normal.json\u0022}",
-  "rulesSha256": "a67ed5033f48983270274b196dbd3006c92c8fdea7a840fb2a58a54c601d4842",
+  "rulesSha256": "05cb128d0b3caf0b4645eb9131c66914df60adef394f488a04dedc30890e0838",
   "counts": {
     "roots": 1,
     "k1": 11,

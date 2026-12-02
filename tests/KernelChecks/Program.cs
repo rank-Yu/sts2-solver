@@ -38,9 +38,9 @@ Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.HistoryCourseCard))
         + Unsafe.SizeOf<Card>() == Battle.HeaderSize,
     "HistoryCourseCard 应紧挨在 Cards 之前");
-Check(Battle.HeaderSize + Limits.Cards * Unsafe.SizeOf<Card>() == 32376,
-    "满牌打包前缀应为 32376 字节");
-Check(Battle.ExpectedSize == 32376, $"Battle 满容量大小应为 32376，实际 {Battle.ExpectedSize}");
+Check(Battle.HeaderSize + Limits.Cards * Unsafe.SizeOf<Card>() == 32632,
+    "满牌打包前缀应为 32632 字节");
+Check(Battle.ExpectedSize == 32632, $"Battle 满容量大小应为 32632，实际 {Battle.ExpectedSize}");
 Check(Battle.ExpectedSize <= 65535, "Battle 结构体应不超过 .NET 数组元素上限");
 // Header anchors: every field starts where the preceding explicit field size ends, so the widened
 // pile counts and the alignment byte introduce no compiler-inserted padding.
@@ -54,7 +54,7 @@ Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle
     "DecimalVars 偏移");
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Roster)) == 256,
     "Roster 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Potions)) == 268,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Potions)) == 272,
     "Potions 偏移");
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Player)) == 296,
     "Player 偏移");
@@ -64,22 +64,29 @@ Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle
     "Rng 偏移");
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Enemies)) == 920,
     "Enemies 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Powers)) == 1688,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Powers)) == 1944,
     "Powers 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.RelicStates)) == 2456,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.RelicStates)) == 2712,
     "RelicStates 偏移");
 Check(Unsafe.SizeOf<RelicState>() == 8 && Unsafe.SizeOf<RelicStateArray>() == 192
     && Unsafe.SizeOf<RelicStateFlagsArray>() == 24, "遗物动态状态大小");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.RelicStateFlags)) == 2648,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.RelicStateFlags)) == 2904,
     "RelicStateFlags 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Orbs)) == 2672,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Orbs)) == 2928,
     "Orbs 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.ShowOffRewards)) == 2888,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.ShowOffRewards)) == 3144,
     "ShowOffRewards 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.HistoryCourseCard)) == 2890,
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.HistoryCourseCard)) == 3146,
     "HistoryCourseCard 偏移");
-Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Wuppy)) == 2872
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.Wuppy)) == 3128
     && Unsafe.SizeOf<Creature>() == 16, "Wuppy 应占用历史牌前的 16 字节");
+for (byte owner = Limits.FirstEnemyOwner; owner < Limits.WuppyOwner; owner++)
+{
+    uint mask = Kernel.ParticipantMask(owner);
+    Check(Kernel.Participates(mask, owner) && !Kernel.Participates(mask, Limits.PlayerOwner)
+        && !Kernel.Participates(mask, Limits.WuppyOwner),
+        $"敌人 {owner} 的回合参与位必须独立");
+}
 string? execCoverageError = ExecCoverage.Validate();
 Check(execCoverageError == null, $"Exec 字段覆盖合同失败：{execCoverageError}");
 
@@ -3314,8 +3321,31 @@ static Battle NewBattle()
     return battle;
 }
 
+static void CheckEnemyCapacity(Rules rules)
+{
+    Battle battle = SpawnBattle();
+    Exec exec = new(ref battle, rules, default);
+    for (int index = battle.EnemyCount; index < Limits.Enemies; index++)
+    {
+        byte owner = Kernel.SpawnMonster(ref exec, Limits.FirstEnemyOwner, 1, Kernel.NoSlot, false);
+        Check(owner == Kernel.EnemyOwner(index), $"生成第 {index + 1} 个敌人的 owner 不符");
+    }
+    Check(battle.EnemyCount == 16 && battle.RosterCount == 16, "敌人和名单应能占满 16 槽");
+    ulong hash = Codec.BattleHash(battle);
+    try
+    {
+        Kernel.SpawnMonster(ref exec, Limits.FirstEnemyOwner, 1, Kernel.NoSlot, false);
+        throw new InvalidOperationException("第 17 个敌人应超出容量");
+    }
+    catch (CapacityException error) when (error.Region == "Enemies" && error.Capacity == 16)
+    {
+        Check(hash == Codec.BattleHash(battle), "超容量生成不应改变战斗状态");
+    }
+}
+
 static void CheckMonsterSpawn(Rules rules)
 {
+    CheckEnemyCapacity(rules);
     // HashSet<int> enumeration order is the ascending insertion order the native NextItem sees.
     for (int trial = 1; trial <= 40; trial++)
     {

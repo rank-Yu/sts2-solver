@@ -77,7 +77,7 @@ public sealed class ScreamingFlagon : RelicDef
     // ScreamingFlagon.cs: DamageVar(20m, ValueProp.Unpowered).
     public override IReadOnlyList<string> VarNames => ["Damage"];
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner) || x.B.HandCount != 0)
             return;

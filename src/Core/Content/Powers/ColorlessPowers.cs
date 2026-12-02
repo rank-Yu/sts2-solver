@@ -258,7 +258,7 @@ public sealed class TheBombPower : PowerDef
 
     public override bool IsInstanced => true;
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner))
             return;

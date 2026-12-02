@@ -778,15 +778,15 @@ public abstract class ListenerDef : ContentDef
     // VeryEarly, Early and normal passes over the combat listeners, each gated by combat ending.
     // participants is a bit set over owner indexes (Kernel.Participates).
 
-    public virtual void BeforeSideTurnEndVeryEarly(ref Exec x, Listener self, Side side, ushort participants)
+    public virtual void BeforeSideTurnEndVeryEarly(ref Exec x, Listener self, Side side, uint participants)
     {
     }
 
-    public virtual void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, ushort participants)
+    public virtual void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, uint participants)
     {
     }
 
-    public virtual void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public virtual void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
     }
 

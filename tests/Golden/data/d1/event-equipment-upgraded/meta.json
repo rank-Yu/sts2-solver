@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "event-equipment-upgraded",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-event-equipment-upgraded.json\u0022}",
-  "rulesSha256": "9cbfa1877ca61096ffa201887150b5a469cbbaff94793f57f54927af0ecbb9de",
+  "rulesSha256": "ffa5f3a6f064686ec6648c493edb461d7360b896350317e4d91bed0b223cb1f5",
   "counts": {
     "roots": 1,
     "k1": 5,

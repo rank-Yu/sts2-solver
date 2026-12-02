@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p9-utility-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-utility-powers.json\u0022}",
-  "rulesSha256": "c71b72cb2736f58a80f3270648d892bd2710b9bb301689ab4dbf4ed79b2e5af6",
+  "rulesSha256": "fbfeea00a08c806f580b177137c934b967797fc01b2818c1463cda4718d3574d",
   "counts": {
     "roots": 1,
     "k1": 13,

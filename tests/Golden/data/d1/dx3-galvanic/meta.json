@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "dx3-galvanic",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-galvanic.json\u0022}",
-  "rulesSha256": "44e2e7bc571c7daecc68e743a252d332beedb012ad9c24386d28ed1cece5ca5b",
+  "rulesSha256": "6c9dc9b7f676be426cc066d957cff65a5230998dd20c9bbfacfd4625dbc0643c",
   "counts": {
     "roots": 1,
     "k1": 9,

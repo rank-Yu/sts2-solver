@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "a3-scrolls-of-biting-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-scrolls-of-biting-weak.json\u0022}",
-  "rulesSha256": "b38af4797ebc4b9f7b21c1078efa5bfc03fca07653523ffc0bb76041e46a0d9f",
+  "rulesSha256": "c8f431215c91fb69eccfa9038046a21ed72595295c4aebb3d6d57118e1bca252",
   "counts": {
     "roots": 1,
     "k1": 15,

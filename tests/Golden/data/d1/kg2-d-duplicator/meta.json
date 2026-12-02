@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "kg2-d-duplicator",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-d-duplicator.json\u0022}",
-  "rulesSha256": "78faae3c706779e841b7dc6cf0a5df420d1ac63fb6f4db86197b67af3b09a6d1",
+  "rulesSha256": "bc3bc03850d266532328e366652bded40ee16fcf6cca7b3b9bfb6b3f11ecd108",
   "counts": {
     "roots": 1,
     "k1": 10,

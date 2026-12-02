@@ -19,7 +19,7 @@ public sealed class Storyteller : RelicDef
     public override IReadOnlyList<string> VarNames => ["EndOfTurnAim"];
     public override IReadOnlyList<string> AppliedPowers => ["AIM_POWER"];
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner))
             return;

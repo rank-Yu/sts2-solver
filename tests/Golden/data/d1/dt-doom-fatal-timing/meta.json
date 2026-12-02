@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "dt-doom-fatal-timing",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dt-doom-fatal-timing.json\u0022}",
-  "rulesSha256": "53152323ba31dbf38e97668017ce84eccd04fdbe9dc6e5407d8e6e456160fce3",
+  "rulesSha256": "711d2b33cb0b8b835ada8533498b0ab06c601c6edc23259d6e3194b15ddc2fd8",
   "counts": {
     "roots": 1,
     "k1": 1,

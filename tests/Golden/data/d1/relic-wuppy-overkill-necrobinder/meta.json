@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "relic-wuppy-overkill-necrobinder",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-relic-wuppy-overkill-necrobinder.json\u0022}",
-  "rulesSha256": "bcb2bded3cc111eb3859fcee86ce25d8c0116ecd16debc47461eae3cca20a51a",
+  "rulesSha256": "678f1bd01355430573d13939332c2f51ebe1c19751b7b10a847e9de9c0a80772",
   "counts": {
     "roots": 1,
     "k1": 4,

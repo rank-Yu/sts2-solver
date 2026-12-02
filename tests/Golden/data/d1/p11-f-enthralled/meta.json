@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p11-f-enthralled",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p11-f-enthralled.json\u0022}",
-  "rulesSha256": "7f68816a27b8dd10a17a0ff2cbf7d216e1f4ead3566cccaa2e7989f43a4cdc8f",
+  "rulesSha256": "a7ac1296a4fd1e0604e857eaae5a13c844388ecf7de0b6829b39a16d7d339e17",
   "counts": {
     "roots": 1,
     "k1": 2,

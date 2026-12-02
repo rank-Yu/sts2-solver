@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "dread-queen",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dread-queen.json\u0022}",
-  "rulesSha256": "4e173a115ed505611392e2830fbc13f83d049432db4bd36a4a5d78e9ae592323",
+  "rulesSha256": "fbe0e9872f5af94761faa4d953d1a3061e0396683d1aaa1a1339e1f9d921ab93",
   "counts": {
     "roots": 1,
     "k1": 9,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "quality-IRONCLAD-006",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/IRONCLAD-006/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/IRONCLAD-006/request.json\u0022}",
-  "rulesSha256": "6a45d1ff24f73c0e9abadfb02d58a19ec6080a846146eb9f07ed3de66e16b695",
+  "rulesSha256": "07a2facac32013c3fd739a7e8e38ae2427c3cda9bef15d0a61729347225e72bd",
   "counts": {
     "roots": 1,
     "k1": 11,

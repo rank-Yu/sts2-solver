@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p16-d-entropy",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-d-entropy.json\u0022}",
-  "rulesSha256": "4e911b324be86caa8a35d28a69af98dd4ec14a80097c93e6b9135036a12a0d85",
+  "rulesSha256": "fc5598a2891db7d2b148b464b273a6ce56481698e227ed4a81354635e0a27f89",
   "counts": {
     "roots": 1,
     "k1": 11,

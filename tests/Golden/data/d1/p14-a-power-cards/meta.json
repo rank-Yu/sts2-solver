@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "p14-a-power-cards",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p14-a-power-cards.json\u0022}",
-  "rulesSha256": "1cc0c33d3188d34794ad0b4860a2b4c588b752bb57a50e4e08f9c301900d14a5",
+  "rulesSha256": "736527b979159cc53aab3198c740d1703866f331e0f55fe41e7e80fd977fb410",
   "counts": {
     "roots": 1,
     "k1": 9,

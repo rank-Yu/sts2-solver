@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "ls-h-reptile",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-h-reptile.json\u0022}",
-  "rulesSha256": "f760cdd5e3acb5681928e2b1bb97c7660e445d63d7a7bf154a008b6f683aff59",
+  "rulesSha256": "719d45aac15de22f8f967c0be6c0913d5faee1639a62b7c11a5d70cc904264bc",
   "counts": {
     "roots": 1,
     "k1": 3,

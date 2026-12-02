@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "kg2-k-tear-asunder",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-k-tear-asunder.json\u0022}",
-  "rulesSha256": "ba3be4468ef0cd22d04cecb9faf7d169ee749bc415df9bd94f82a68a987e8c45",
+  "rulesSha256": "c2ee02c4dbcaa8c368e0379ba67da46231240cdc7ee947fc4d36023814286aae",
   "counts": {
     "roots": 1,
     "k1": 8,

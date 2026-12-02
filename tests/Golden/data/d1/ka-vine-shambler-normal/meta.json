@@ -1,9 +1,9 @@
 {
-  "formatVersion": 17,
-  "battleSize": 32376,
+  "formatVersion": 19,
+  "battleSize": 32632,
   "root": "ka-vine-shambler-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ka-vine-shambler-normal.json\u0022}",
-  "rulesSha256": "73d3d71059f936cd625896a68cee326c691ee88d620d79200d5985e68a9d722b",
+  "rulesSha256": "3943349597e105e92219c77ad5fa7338beace9b112f9a2bdf083e159e0e4185d",
   "counts": {
     "roots": 1,
     "k1": 7,

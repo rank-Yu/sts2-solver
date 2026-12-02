@@ -474,6 +474,11 @@ internal static class UiPanelChecks
         feed.ReleaseFocus();
         CheckRows("growth_budget_value", Strategy().GrowthBudgets.Feed == 7
             && page.StatusTextForTest == saved);
+        await HpInputTypingAsync(host, feed, check, action);
+        CheckRows("growth_typed_value", Strategy().GrowthBudgets.Feed == 2
+            && page.StatusTextForTest == saved);
+        await Submit(host, feed, "7");
+        feed.ReleaseFocus();
         await Submit(host, feed, "abc");
         action("submit:growth:feed:abc");
         check("growth_budget_invalid", Strategy().GrowthBudgets.Feed == 7
@@ -984,6 +989,75 @@ internal static class UiPanelChecks
             throw new InvalidDataException("panel_button_missing");
         button.EmitSignal(BaseButton.SignalName.Pressed);
         await Frames(host, 3);
+    }
+
+    /// <summary>
+    /// Real mouse and key events through the game's input pipeline: a click on the HP box's padding or
+    /// suffix selects the number, so typing replaces it.
+    /// </summary>
+    private static async Task HpInputTypingAsync(NGame host, LineEdit input,
+        CombatControllerChecks.Check check, CombatControllerChecks.Action action)
+    {
+        Control box = SolverSettingsControls.EditingArea(input);
+        Vector2 local = new(box.Size.X - 6f, box.Size.Y / 2f);
+        Vector2 global = box.GlobalPosition + local;
+        bool padding = box != input && box.GetGlobalRect().HasPoint(global)
+            && !input.GetGlobalRect().HasPoint(global);
+        Vector2 screen = box.GetViewport().GetScreenTransform() * (box.GetGlobalTransformWithCanvas() * local);
+        try
+        {
+            await ClickAsync(host, screen);
+            action("click:hp_box_padding");
+            check("hp_input_click_selects", padding && input.HasFocus() && input.IsEditing()
+                    && input.Text.Length > 0 && input.GetSelectedText() == input.Text,
+                $"text={input.Text} selected={input.GetSelectedText()} caret={input.CaretColumn} " +
+                $"focus={input.HasFocus()} editing={input.IsEditing()} padding={padding} point={screen}");
+            await KeyAsync(host, Key.Key2, '2');
+            check("hp_input_typing_replaces", input.Text == "2", input.Text);
+            await KeyAsync(host, Key.Enter);
+            action("type:hp_box:2");
+        }
+        finally
+        {
+            input.ReleaseFocus();
+            await Frames(host, 2);
+        }
+    }
+
+    private static async Task ClickAsync(NGame host, Vector2 screen)
+    {
+        Input.ParseInputEvent(new InputEventMouseButton
+        {
+            ButtonIndex = MouseButton.Left,
+            ButtonMask = MouseButtonMask.Left,
+            Pressed = true,
+            Position = screen,
+            GlobalPosition = screen,
+        });
+        await Frames(host, 2);
+        Input.ParseInputEvent(new InputEventMouseButton
+        {
+            ButtonIndex = MouseButton.Left,
+            Pressed = false,
+            Position = screen,
+            GlobalPosition = screen,
+        });
+        await Frames(host, 2);
+    }
+
+    private static async Task KeyAsync(NGame host, Key key, char text = default)
+    {
+        foreach (bool pressed in new[] { true, false })
+        {
+            Input.ParseInputEvent(new InputEventKey
+            {
+                Keycode = key,
+                PhysicalKeycode = key,
+                Unicode = text,
+                Pressed = pressed,
+            });
+        }
+        await Frames(host, 2);
     }
 
     private static async Task Submit(NGame host, LineEdit input, string text)

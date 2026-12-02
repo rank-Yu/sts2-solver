@@ -315,7 +315,7 @@ internal sealed partial class SolverSettingsPage : PanelContainer
             && inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } click
             && GetViewport().GuiGetFocusOwner() is LineEdit focused
             && IsAncestorOf(focused)
-            && !focused.GetGlobalRect().HasPoint(click.Position))
+            && !SolverSettingsControls.EditingArea(focused).GetGlobalRect().HasPoint(click.Position))
         {
             focused.ReleaseFocus();
         }
@@ -592,7 +592,11 @@ internal sealed partial class SolverSettingsPage : PanelContainer
     {
         shown = text;
         if (input.Text != text)
+        {
             input.Text = text;
+            // Setting the text puts the caret at the start; typing then would go in front of it.
+            input.CaretColumn = text.Length;
+        }
     }
 
     private void SetStatus(string text, Color color)

@@ -22,7 +22,7 @@ internal sealed class OfflineCombatWaiter(MainLoopContext loop) : ICombatHost
         RunState runState = RunState.CreateForNewRun(
             [Player.CreateForNewRun(character, unlockState, 1uL)],
             ActModel.GetDefaultList().Select(act => act.ToMutable()).ToList(),
-            [],
+            DailyChallengeSetup.Modifiers(gameMode, character, seed),
             gameMode,
             ascension,
             seed);

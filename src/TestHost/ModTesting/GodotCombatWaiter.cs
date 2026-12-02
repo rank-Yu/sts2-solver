@@ -22,7 +22,7 @@ internal sealed class GodotCombatWaiter(NGame host) : ICombatHost
             character,
             shouldSave: false,
             ActModel.GetDefaultList(),
-            [],
+            DailyChallengeSetup.Modifiers(gameMode, character, seed),
             seed,
             gameMode,
             ascension);

@@ -121,6 +121,15 @@ internal static class NativeEffectChecks
                 if (names != bottles)
                     throw new InvalidDataException($"Winning potions: {names}, expected {bottles}.");
             }
+            else if (fields is ["daily", var modifier])
+            {
+                Rules afterPrefix = RulesCompiler.CompileAfterPrefix(state, player, (RunState)state.RunState, current);
+                Rules decoded = RulesCodec.Decode(RulesCodec.Encode(afterPrefix));
+                if (rules.Mode != CombatMode.Daily || afterPrefix.Mode != rules.Mode || decoded.Mode != rules.Mode
+                    || !state.Modifiers.Any(m => m.Id.Entry == modifier)
+                    || afterPrefix.Environment != rules.Environment || decoded.Environment != rules.Environment)
+                    throw new InvalidDataException($"Daily rules differ at capture, prefix or decode: {modifier}.");
+            }
             else if (fields is ["recapture"])
             {
                 rules = RulesCompiler.Compile(state, player, (RunState)state.RunState);

@@ -169,7 +169,7 @@ public static partial class Kernel
         HookDispatch.AfterCreatureAddedToCombat(ref x, owner);
         if (x.NeedsChoice)
             return owner;
-        DominionAfterCreatureAdded(ref x, owner);
+        ApplyEnemySpawnPower(ref x, owner);
         if (x.NeedsChoice)
             return owner;
         if (minion && Registry.TryPower("MINION_POWER", out ushort minionPower)

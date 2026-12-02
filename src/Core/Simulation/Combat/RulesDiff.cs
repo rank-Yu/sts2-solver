@@ -57,6 +57,8 @@ public static class RulesDiff
         Scalar("hasPaelsLegion", expected.HasPaelsLegion, actual.HasPaelsLegion, Add);
         Scalar("furCoatSpawnHpOne", expected.FurCoatSpawnHpOne, actual.FurCoatSpawnHpOne, Add);
         Scalar("hasHistoryCourse", expected.HasHistoryCourse, actual.HasHistoryCourse, Add);
+        Scalar("mode", expected.Mode, actual.Mode, Add);
+        Scalar("environment", expected.Environment, actual.Environment, Add);
         return differences;
     }
 

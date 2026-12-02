@@ -346,7 +346,7 @@ public sealed class Rules
         bool hasPaelsLegion,
         bool furCoatSpawnHpOne,
         bool hasHistoryCourse,
-        int totalFloor = 0, DominionRules dominion = default, CombatMode mode = CombatMode.Standard)
+        int totalFloor = 0, CombatEnvironmentRules environment = default, CombatMode mode = CombatMode.Standard)
     {
         _cards = cards;
         // Show Off can retain a card reference even in a root with no arrows or melodies.
@@ -397,7 +397,7 @@ public sealed class Rules
         FurCoatSpawnHpOne = furCoatSpawnHpOne;
         HasHistoryCourse = hasHistoryCourse;
         TotalFloor = totalFloor;
-        Dominion = dominion;
+        Environment = environment;
         Mode = mode;
     }
 
@@ -507,7 +507,7 @@ public sealed class Rules
     /// <summary>Root-cached active relic listeners; ordinary roots skip the hit-count query.</summary>
     public bool HasAttackHitCountRelics => !Relics.Listeners(HookMaskExt.ModifyAttackHitCount).IsEmpty;
     public int TotalFloor { get; }
-    public DominionRules Dominion { get; }
+    public CombatEnvironmentRules Environment { get; }
     public CombatMode Mode { get; }
 
     /// <summary>Native <c>CharacterModel.BaseOrbSlotCount</c>: a channel adds the first slot when both are zero.</summary>
@@ -666,7 +666,7 @@ public sealed class RulesDraft
     public bool HasHistoryCourse { get; set; }
 
     public int TotalFloor { get; set; }
-    public DominionRules Dominion { get; set; }
+    public CombatEnvironmentRules Environment { get; set; }
     public CombatMode Mode { get; set; }
 
     public void SetCard(ushort id, int upgrade, CardStats stats)
@@ -763,7 +763,7 @@ public sealed class RulesDraft
             HasEncounter, EncounterSlots, RootEnemyCount, BaseMaxEnergy, PlayerSlotIndex, BaseOrbSlotCount,
             RootSwordSageAmount, UnsettlingLampRelicId, HasIdentityContent, HasShuffleOrderEnchantment,
             HasBeforeFlushEnchantment, HasTheftContent, HasDecimalCardVars, HasInfiniteHpDisplayMonster,
-            HasPaelsLegion, FurCoatSpawnHpOne, HasHistoryCourse, TotalFloor, Dominion, Mode);
+            HasPaelsLegion, FurCoatSpawnHpOne, HasHistoryCourse, TotalFloor, Environment, Mode);
     }
 
     private static bool SameStats(CardStats left, CardStats right)

@@ -163,6 +163,7 @@ public static partial class RulesCompiler
             if (card.IsDetachedCardPresent)
                 detachedCards.Add((Registry.Card(card.Id).NativeId, card.Upgrade));
         }
+        CompileEnvironment(builder, state);
         AddGeneratedCardClosure(builder, root, player, spawnClosure, detachedCards);
         builder.HasInfiniteHpDisplayMonster = HasInfiniteHpDisplayMonster(root, spawnClosure);
         builder.RootEnemyCount = root.EnemyCount;

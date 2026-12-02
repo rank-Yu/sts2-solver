@@ -233,15 +233,10 @@ public static partial class RulesCompiler
                 detachedCards.Add((stolen.Id.Entry, stolen.CurrentUpgradeLevel));
             }
         }
+        CompileEnvironment(builder, state);
         AddGeneratedCardClosure(builder, state, player, playerState, known, spawnClosure, detachedCards);
         builder.HasInfiniteHpDisplayMonster = HasInfiniteHpDisplayMonster(known, spawnClosure);
         builder.RootEnemyCount = known.Count;
-        builder.TotalFloor = player.RunState.TotalFloor;
-        builder.Mode = player.RunState.GameMode switch
-        {
-            GameMode.Standard => CombatMode.Standard,
-            _ => throw new UnsupportedException($"未知游戏模式 {player.RunState.GameMode}。"),
-        };
         builder.HasEncounter = state.Encounter != null;
         builder.EncounterSlots = state.Encounter?.Slots.ToArray() ?? [];
 
@@ -581,12 +576,12 @@ public static partial class RulesCompiler
         foreach (ushort monsterId in spawnClosure)
             Declare(Registry.Monster(monsterId));
 
-        if (builder.Dominion.SpawnAmount != 0)
-            pendingPowers.Enqueue(Registry.Power(builder.Dominion.SpawnPower).NativeId);
+        if (builder.Environment.SpawnAmount != 0)
+            pendingPowers.Enqueue(Registry.Power(builder.Environment.SpawnPower).NativeId);
         // CombatStarting compiles before SoulFyshDominion.AfterPlayersEnteredCombat adds Beckon.
-        if (builder.Dominion.Kind == DominionKind.SoulFysh && seenCards.Add(("BECKON", 0)))
+        if (builder.Environment.Dominion == DominionKind.SoulFysh && seenCards.Add(("BECKON", 0)))
             pendingCards.Enqueue(("BECKON", 0));
-        if (builder.Dominion.Kind == DominionKind.KnowledgeDemon)
+        if (builder.Environment.Dominion == DominionKind.KnowledgeDemon)
         {
             foreach (string card in new[] { "SLOTH", "AMNESIA" })
                 if (seenCards.Add((card, 0))) pendingCards.Enqueue((card, 0));

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p1-fuzzy-wurm-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p1-fuzzy-wurm-weak.json\u0022}",
-  "rulesSha256": "517f5ec48d57c063f9129b7642b8972567c443d2b87d74f4721e33eaf24ed2d7",
+  "rulesSha256": "cb3d3bfaad7d0d626ca444f3e3b0d00e80da518e3b24ff70bed0929f2e5ccedf",
   "counts": {
     "roots": 1,
     "k1": 7,

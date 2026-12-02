@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "sk-f-xcalc",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-f-xcalc.json\u0022}",
-  "rulesSha256": "719c26f9e7d0bfc459c43db3f1a3e4c35acadf8eda95ed7f76366cad97d35d5d",
+  "rulesSha256": "0d75dfd35c688b42e32282864e81d7ea997b97d2dbdec38ed6033cb04d9be1cd",
   "counts": {
     "roots": 1,
     "k1": 16,

@@ -141,7 +141,7 @@ public sealed class RegenPower : PowerDef
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner) || x.B.Creature(self.Owner).IsDead)
             return;

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "df-f-starters",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-f-starters.json\u0022}",
-  "rulesSha256": "f96526144935fe3abead7304c4a81d670318a31f9c19bf6dfc0f7c431c18ceb1",
+  "rulesSha256": "91588587a4cfd1ddbe88bfd73084cc7388f019f5917f1f4e140d40fb834c7f84",
   "counts": {
     "roots": 1,
     "k1": 7,

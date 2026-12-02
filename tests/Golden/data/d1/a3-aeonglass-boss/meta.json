@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "a3-aeonglass-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-aeonglass-boss.json\u0022}",
-  "rulesSha256": "354ce0ad13b103fdff12994223dd89f4b1dd684f17a1fa8d7923388d49c57cff",
+  "rulesSha256": "32ef7e182bd005be7dcefd91cd80274cf6f954179695057191f722b4ce2254e9",
   "counts": {
     "roots": 1,
     "k1": 7,

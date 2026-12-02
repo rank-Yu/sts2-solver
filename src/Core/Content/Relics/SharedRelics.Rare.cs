@@ -180,7 +180,7 @@ public sealed class CloakClasp : RelicDef
     // CloakClasp.cs: BlockVar(1m, ValueProp.Unpowered), multiplied by the hand count.
     public override IReadOnlyList<string> VarNames => ["Block"];
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner) || x.B.HandCount == 0)
             return;
@@ -200,7 +200,7 @@ public sealed class StoneCalendar : RelicDef
     // StoneCalendar.cs: DamageVar(52m, ValueProp.Unpowered), DynamicVar("DamageTurn", 7m).
     public override IReadOnlyList<string> VarNames => ["Damage", "DamageTurn"];
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner)
             || x.B.PlayerTurn != (int)x.R.RelicVar(Id, 1))

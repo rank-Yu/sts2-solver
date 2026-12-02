@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "hs3-calamity-nested",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs3-calamity-nested.json\u0022}",
-  "rulesSha256": "61d3ce458a4977af5d393da30e8499ecf86154cbeee1019645a204086f684768",
+  "rulesSha256": "edc81089f9d986569e6ceebd8c8e7919bf8525dfbbbcb90e7b7834e89fef679c",
   "counts": {
     "roots": 1,
     "k1": 2,

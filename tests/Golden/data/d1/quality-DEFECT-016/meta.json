@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "quality-DEFECT-016",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/DEFECT-016/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/DEFECT-016/request.json\u0022}",
-  "rulesSha256": "d610984e68bd729dc769310d2e2235b2a18b021fdb6aec6b97850f0afd294019",
+  "rulesSha256": "c55c583db9cf1d6ae6b1d9bcefcba318deae83740f531ad2deb0f2dfa9798a0f",
   "counts": {
     "roots": 1,
     "k1": 8,

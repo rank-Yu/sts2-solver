@@ -142,7 +142,7 @@ public sealed class SkittishPower : PowerDef
 
     // SkittishPower.AfterSideTurnEnd resets HasGainedBlockThisTurn when the ending side is not the
     // owner's side; the owner is an enemy, so that is the player side end.
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (side == Side.Player)
             x.B.Powers[self.Index].Aux0 = 0;

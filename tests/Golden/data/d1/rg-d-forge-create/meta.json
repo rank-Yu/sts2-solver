@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "rg-d-forge-create",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-rg-d-forge-create.json\u0022}",
-  "rulesSha256": "de9fd6a23f2899ce392a509d4035da292188668d3d084766aa176a04c6cbc86c",
+  "rulesSha256": "0dba7817a3c79cfc50b6e56a02642c3ea30cd380391ca41dbc5f94a8ecc8646c",
   "counts": {
     "roots": 1,
     "k1": 7,

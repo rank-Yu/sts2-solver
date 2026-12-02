@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "km2-kaiser-crab",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-kaiser-crab.json\u0022}",
-  "rulesSha256": "6b9c5c73742d288ad72c8a41b3d5fccad12488810df1b0fbfd1ff4ab314d2947",
+  "rulesSha256": "2fdee644fe694a67a9a83a476d83b37e9dde6f21462feff139c8f156a552cbaf",
   "counts": {
     "roots": 1,
     "k1": 11,

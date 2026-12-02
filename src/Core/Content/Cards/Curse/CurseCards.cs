@@ -253,7 +253,7 @@ public sealed class Regret : CardDef
     {
     }
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner) || self.Index >= x.B.HandCount)
             return;

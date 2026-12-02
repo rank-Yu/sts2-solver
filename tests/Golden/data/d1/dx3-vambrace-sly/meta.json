@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "dx3-vambrace-sly",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-vambrace-sly.json\u0022}",
-  "rulesSha256": "c23a8de492156fb1ab84d585052eb46d2fc39714ba854ae5e04a80c781c866aa",
+  "rulesSha256": "3fc4d6dece4944f98bddf5919a12148183ea24300b6240350ac1d96275797600",
   "counts": {
     "roots": 1,
     "k1": 24,

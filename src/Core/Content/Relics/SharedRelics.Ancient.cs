@@ -135,7 +135,7 @@ public sealed class PaelsTears : RelicDef
     // PaelsTears.cs: EnergyVar(2).
     public override IReadOnlyList<string> VarNames => ["Energy"];
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner))
             return;
@@ -458,7 +458,7 @@ public sealed class PaelsEye : RelicDef
         x.B.RelicState(x.R, self.Index).Aux = 1;
     }
 
-    public override void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, uint participants)
     {
         if (side != Side.Player
             || !Kernel.Participates(participants, Limits.PlayerOwner)

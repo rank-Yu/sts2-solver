@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "dx3-rampage-dampen",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-rampage-dampen.json\u0022}",
-  "rulesSha256": "d4800673bee03247e705852941a7003bd3ec47e96ced9037d0f3d693abeb39ff",
+  "rulesSha256": "6e6847fa726281f771efb6d9c7f3cc15999640a5382c5099eba1922293a21f90",
   "counts": {
     "roots": 1,
     "k1": 18,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "a3-slimed-berserker-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-slimed-berserker-normal.json\u0022}",
-  "rulesSha256": "f23a00226c686ddc739fbff403a3182d1348689a2d69d09078aa51cac127d644",
+  "rulesSha256": "d0e369388552cfdbabe1ea59f744fcc1b790d819a6ce9202047ffbcbfb4b2613",
   "counts": {
     "roots": 1,
     "k1": 7,

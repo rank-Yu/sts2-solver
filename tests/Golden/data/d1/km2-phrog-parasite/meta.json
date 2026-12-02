@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "km2-phrog-parasite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-phrog-parasite.json\u0022}",
-  "rulesSha256": "4bb7da73a0ac2dd2a3163df072c83953d8ceb70fe9f2751adb5f7559b51e8361",
+  "rulesSha256": "35cce108eaae8d0057275c1d668960ffa5280e5f017bd00b8a398ad49d079571",
   "counts": {
     "roots": 1,
     "k1": 7,

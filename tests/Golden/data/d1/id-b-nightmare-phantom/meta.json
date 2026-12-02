@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "id-b-nightmare-phantom",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-id-b-nightmare-phantom.json\u0022}",
-  "rulesSha256": "d4053ebee585b2393a282fae3228d79eeab901e360953a4b759b86d13ccae663",
+  "rulesSha256": "fcf877676916beb0884bb8c6f13ef5cd8cfd43dbda45c0a676d6784ce537f766",
   "counts": {
     "roots": 1,
     "k1": 18,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "tw-thieving-hopper-recover",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-tw-thieving-hopper-recover.json\u0022}",
-  "rulesSha256": "f53fc431411d02f4a8fea92f4e4bc84b09e1855f0cd2b8ce6e23218148b4ce5a",
+  "rulesSha256": "f5b391bd41a4b3e78f95033d17168433326fa28502f29d151768198dae63f8d0",
   "counts": {
     "roots": 1,
     "k1": 7,

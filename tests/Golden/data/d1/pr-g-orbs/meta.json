@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "pr-g-orbs",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-pr-g-orbs.json\u0022}",
-  "rulesSha256": "99753627c0c0fcf6d6f44dfbb148f1321e994501d455dca18cccc7d5dc252225",
+  "rulesSha256": "cd2351f06f958d54a3dcb60f9cf570e416980a22e78ec0a9de19dcb7c722f48b",
   "counts": {
     "roots": 1,
     "k1": 11,

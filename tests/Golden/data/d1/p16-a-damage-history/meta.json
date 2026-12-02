@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p16-a-damage-history",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-a-damage-history.json\u0022}",
-  "rulesSha256": "691c3773c433379529e58822e236fa04961f1b6cafdc335ae9e86faca7c31c40",
+  "rulesSha256": "05e6452dbf3d1eb282eb97dc409e5b7a754490256bd18e9cf43909567068bb0b",
   "counts": {
     "roots": 1,
     "k1": 17,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "qp1-gamblers-brew",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qp1-gamblers-brew.json\u0022}",
-  "rulesSha256": "bbd19a70d4a2fe9cfe386d0397bdb88897dcc2b43b2193d3ed976c9badfc1177",
+  "rulesSha256": "f4098f321e530bab17cb975a7060d480385e692143341bd46ba0d73bdc9f1faa",
   "counts": {
     "roots": 1,
     "k1": 40,

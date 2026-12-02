@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "sk-g-starters-upgraded",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-g-starters-upgraded.json\u0022}",
-  "rulesSha256": "2589090cdb06adb113191c899183dcc49bf385de2554326dc4b7fd62ddcae017",
+  "rulesSha256": "f07e22b30d8874d389ede0a7ebb1466f64758ffe8d3e1dc5035bc42dbd67b4fa",
   "counts": {
     "roots": 1,
     "k1": 9,

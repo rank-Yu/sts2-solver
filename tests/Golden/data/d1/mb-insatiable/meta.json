@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "mb-insatiable",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-mb-insatiable.json\u0022}",
-  "rulesSha256": "ee2db9ba259ecce2013a1cb77c8e1a4730f703e91d8546f5473b6036684e857b",
+  "rulesSha256": "1ce55ea00b62a21c23d19beede7c515d742e6691a95de495f1011af1963cd734",
   "counts": {
     "roots": 1,
     "k1": 7,

@@ -527,7 +527,7 @@ public struct AfterAutoPostPlayPhaseEnteredHook : IActionHook
 public struct BeforeSideTurnEndVeryEarlyHook : IActionHook
 {
     public Side Side;
-    public ushort Participants;
+    public uint Participants;
 
     public static HookMask Mask => HookMask.BeforeSideTurnEndVeryEarly;
 
@@ -538,7 +538,7 @@ public struct BeforeSideTurnEndVeryEarlyHook : IActionHook
 public struct BeforeSideTurnEndEarlyHook : IActionHook
 {
     public Side Side;
-    public ushort Participants;
+    public uint Participants;
 
     public static HookMask Mask => HookMask.BeforeSideTurnEndEarly;
 
@@ -549,7 +549,7 @@ public struct BeforeSideTurnEndEarlyHook : IActionHook
 public struct BeforeSideTurnEndHook : IActionHook
 {
     public Side Side;
-    public ushort Participants;
+    public uint Participants;
 
     public static HookMask Mask => HookMask.BeforeSideTurnEnd;
 

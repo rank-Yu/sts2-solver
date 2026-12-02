@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p13-mytes-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-mytes-normal.json\u0022}",
-  "rulesSha256": "3776cd3dab7a4e82dc4bd46344285c5494dd00914ffd8e3ae95c00463b034c5e",
+  "rulesSha256": "dd7414656c0647baebc992bf8e8439e6ca68384afca33c181dd3f443798e8693",
   "counts": {
     "roots": 1,
     "k1": 12,

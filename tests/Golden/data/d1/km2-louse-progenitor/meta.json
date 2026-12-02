@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "km2-louse-progenitor",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-louse-progenitor.json\u0022}",
-  "rulesSha256": "2d35749292730876add91df75372a0565c52b2b7af6524d3c6a3216b3d627c27",
+  "rulesSha256": "998ed9d6103000e248995d872315e47347a7fa6c8bd4834fb2ad92cb3399c6f6",
   "counts": {
     "roots": 1,
     "k1": 7,

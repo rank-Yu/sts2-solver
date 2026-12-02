@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "ka-ceremonial-beast-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ka-ceremonial-beast-boss.json\u0022}",
-  "rulesSha256": "bfd1cb681ac76004c4aa50a5ee28e62d3a720b709be22f368c59c02b8044d456",
+  "rulesSha256": "aace0bd429d2daa320cda18ed5ceb4ed8e40179ae651e6461d93369261b62260",
   "counts": {
     "roots": 1,
     "k1": 7,

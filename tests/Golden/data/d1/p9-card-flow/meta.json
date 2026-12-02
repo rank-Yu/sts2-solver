@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p9-card-flow",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-card-flow.json\u0022}",
-  "rulesSha256": "4e4cdc468f069b08eb0aaa5f306aa633e5ba925273ed3e2dea91a3d4e399623f",
+  "rulesSha256": "971b065f6199e1d8505a9e6ef6afd1ea4b1031e9e06c92b71bfe976cdf2e1a21",
   "counts": {
     "roots": 1,
     "k1": 13,

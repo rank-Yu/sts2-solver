@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "ls-e-defect",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-e-defect.json\u0022}",
-  "rulesSha256": "16260aa42394074c7595d76ada5fad16a2750120f0a618f13bc2b35a3a97d8ef",
+  "rulesSha256": "90f5e12bb6794551f50885f91d169219128b510ebcb4334c8a45a2e1a66868ac",
   "counts": {
     "roots": 1,
     "k1": 9,

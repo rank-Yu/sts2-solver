@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "qf3-seeking-edge-order",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-seeking-edge-order.json\u0022}",
-  "rulesSha256": "e4143bc192ae9d9fb9bbda04683eea7fd08d4ede71d7fd7b2e72f79e631f93f2",
+  "rulesSha256": "6fe26627786a238d26a3dc25f572887639f085ca332cbd18f6a2869c55fe2b24",
   "counts": {
     "roots": 1,
     "k1": 2,

@@ -204,13 +204,13 @@ public sealed class FakeOrichalcum : RelicDef
     public override IReadOnlyList<string> VarNames => ["Block"];
 
     public override void BeforeSideTurnEndVeryEarly(ref Exec x, Listener self, Side side,
-        ushort participants)
+        uint participants)
     {
         if (Kernel.Participates(participants, self.Owner) && x.B.Creature(self.Owner).Block <= 0)
             x.B.RelicState(x.R, self.Index).Counter = 1;
     }
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         ref RelicState relic = ref x.B.RelicState(x.R, self.Index);
         if (relic.Counter == 0)
@@ -365,7 +365,7 @@ public sealed class ObsidianVice : RelicDef
 {
     public override IReadOnlyList<string> VarNames => ["Damage"];
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (!Kernel.Participates(participants, self.Owner))
             return;

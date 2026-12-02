@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "dx7-duplicate-stomp",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx7-duplicate-stomp.json\u0022}",
-  "rulesSha256": "f15eb4baa42a90b34539cb4502a0cafb0e614290ddd28c64615c4a1c25422c09",
+  "rulesSha256": "24f7d8cca2ae6a3a17c1df268342cd7ca7562bdfa3567556338b9633bed4f373",
   "counts": {
     "roots": 1,
     "k1": 5,

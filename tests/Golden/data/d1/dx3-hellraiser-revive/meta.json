@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "dx3-hellraiser-revive",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-hellraiser-revive.json\u0022}",
-  "rulesSha256": "52380ba32d211548a840d2a54db51eabdd7914d48b0680f5f1f8da0187987a3b",
+  "rulesSha256": "06cedf014cae6726baab257fca84ffc7a358c719d374147a4aa7f6d6d2aad1ba",
   "counts": {
     "roots": 1,
     "k1": 10,

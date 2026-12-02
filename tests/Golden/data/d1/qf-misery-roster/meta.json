@@ -1,14 +1,14 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "qf-misery-roster",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-misery-roster.json\u0022}",
-  "rulesSha256": "d942df94719e84b46ad445ce5d9e08ae0b2475a21c6f7a8bdc8d3f6b238cc280",
+  "rulesSha256": "c515c69fc39265b3cbeee2acaaf3ee18eef07c0f6e8e266e22aef735bcc24318",
   "counts": {
     "roots": 1,
     "k1": 11,
     "walks": 32,
-    "walkStates": 738,
-    "transitions": 706
+    "walkStates": 763,
+    "transitions": 731
   }
 }

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p4-d-exhaust-draw",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p4-d-exhaust-draw.json\u0022}",
-  "rulesSha256": "6f4908a805306760cda6adf18751c80c9ed5d997ef6ef3597ce3dea05df78ed3",
+  "rulesSha256": "72ded115242837d464c5fa5955ca75631df609510e0c4345352e2f2eef850ad1",
   "counts": {
     "roots": 1,
     "k1": 15,

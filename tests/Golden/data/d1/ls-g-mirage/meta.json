@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "ls-g-mirage",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-g-mirage.json\u0022}",
-  "rulesSha256": "c2dcd979cc19f5e6bd76e3d57b672152904abeac851bdd5619f9910fbc3a1afc",
+  "rulesSha256": "bd3f84a5e22a21c28436ffb9d9b43a2a5321029bc42cbdc9eb3e81376d968878",
   "counts": {
     "roots": 1,
     "k1": 2,

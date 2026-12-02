@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p2-c-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p2-c-powers.json\u0022}",
-  "rulesSha256": "0bfd183d35e129ace6d4671068dfee7c8d9ce355ac0988ca399acefe4199f0ea",
+  "rulesSha256": "dde46bcda766f7a8efa626b607d9a4b30b7483367bb355bfd9e9e1cdc9b214f9",
   "counts": {
     "roots": 1,
     "k1": 19,

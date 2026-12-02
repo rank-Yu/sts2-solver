@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "a3-mecha-knight-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-mecha-knight-elite.json\u0022}",
-  "rulesSha256": "54d96a4779d5247357714340f08b2c2b3737abe2a0f159b7d665947bff96161c",
+  "rulesSha256": "30362fac8d015615b0a51b50027ed119f45c0cf89b3ea67e6b4fb8f1769c56ca",
   "counts": {
     "roots": 1,
     "k1": 7,

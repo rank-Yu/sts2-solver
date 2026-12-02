@@ -147,7 +147,7 @@ public static partial class Kernel
             if (Registry.Card(card.Id).TracksFetchPlay)
                 card.Private &= ~FetchPlayedBit;
         }
-        ushort enemyOwners = 0;
+        uint enemyOwners = 0;
         for (int position = 0; position < x.B.RosterCount; position++)
             enemyOwners |= ParticipantMask(EnemyOwner(x.B.Roster[position]));
         SnapshotPowerAmountsAtTurnStart(ref x.B, enemyOwners);
@@ -249,7 +249,7 @@ public static partial class Kernel
     }
 
     /// <summary>Mirrors <c>HookMirrors.BeforeSideTurnEnd</c>: the VeryEarly, Early and normal passes.</summary>
-    private static void BeforeSideTurnEnd(ref Exec x, Side side, ushort participants)
+    private static void BeforeSideTurnEnd(ref Exec x, Side side, uint participants)
     {
         BeforeSideTurnEndVeryEarlyHook veryEarly = new() { Side = side, Participants = participants };
         HookDispatch.Dispatch(ref x, ref veryEarly, gatedByEnding: true);
@@ -263,10 +263,10 @@ public static partial class Kernel
         HookDispatch.Dispatch(ref x, ref normal, gatedByEnding: true);
     }
 
-    public static ushort ParticipantMask(byte owner) => (ushort)(1 << owner);
+    public static uint ParticipantMask(byte owner) => 1u << owner;
 
     /// <summary>Whether <paramref name="owner"/> is in a participant bit set.</summary>
-    public static bool Participates(ushort participants, byte owner) => (participants & (1 << owner)) != 0;
+    public static bool Participates(uint participants, byte owner) => (participants & ParticipantMask(owner)) != 0;
 
     /// <summary><c>SimulatedCombatState.CurrentSide</c> setter: a side change clears the lost-HP marks.</summary>
     private static void SetSide(ref Battle battle, Side side)
@@ -342,7 +342,7 @@ public static partial class Kernel
         // buckets in the original creature order. A previous creature's tick only removes powers of
         // that creature, so the surviving (owner, id) sequence seen by every later bucket is exactly
         // the sequence the per-creature rescans would produce.
-        Span<int> bucketOfOwner = stackalloc int[16];
+        Span<int> bucketOfOwner = stackalloc int[Limits.WuppyOwner + 1];
         bucketOfOwner.Fill(-1);
         for (int index = 0; index < count; index++)
             bucketOfOwner[creatures[index]] = index;
@@ -617,12 +617,12 @@ public static partial class Kernel
     /// amount, which lags a mirrored decrement by one action boundary; Sts2Solver has no such lag, so the
     /// remaining powers keep this inert field at zero instead of reproducing the stale model value.
     /// </summary>
-    private static void SnapshotPowerAmountsAtTurnStart(ref Battle battle, ushort owners)
+    private static void SnapshotPowerAmountsAtTurnStart(ref Battle battle, uint owners)
     {
         for (int index = 0; index < battle.PowerCount; index++)
         {
             ref Power power = ref battle.Powers[index];
-            if (power.Owner >= 16 || (owners & ParticipantMask(power.Owner)) == 0)
+            if (power.Owner > Limits.WuppyOwner || (owners & ParticipantMask(power.Owner)) == 0)
                 continue;
             power.AmountOnTurnStart = Registry.Power(power.Id).UsesAmountOnTurnStart
                 ? power.Amount

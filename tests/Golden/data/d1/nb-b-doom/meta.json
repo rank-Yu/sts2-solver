@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "nb-b-doom",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-b-doom.json\u0022}",
-  "rulesSha256": "f46f47b5d0f49dda405e03438cfce43b078375fb3ac59b61c90f7d0a03a24151",
+  "rulesSha256": "772338cf7649cb9d3fcb56c6226526bcea34c3fa19a2a9a61e55d5282524df07",
   "counts": {
     "roots": 1,
     "k1": 11,

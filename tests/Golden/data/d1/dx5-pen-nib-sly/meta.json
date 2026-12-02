@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "dx5-pen-nib-sly",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx5-pen-nib-sly.json\u0022}",
-  "rulesSha256": "d19b3f003bb5508d322a5aa859e316df0ac28abcda901f595676a4af0720ab9e",
+  "rulesSha256": "aecc6a59aa36df9408c292838c7b73377576b27c74ad2b8c5a7928384a084802",
   "counts": {
     "roots": 1,
     "k1": 2,

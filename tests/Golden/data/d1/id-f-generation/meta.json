@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "id-f-generation",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-id-f-generation.json\u0022}",
-  "rulesSha256": "1c08613914e4302cd4bedb723ea5145a72c332d9688dcb9f68a18e30144dd945",
+  "rulesSha256": "598c8df8fff6118c5bbf739117b7062f829d7af46a94e1d499942e3f560b46ba",
   "counts": {
     "roots": 1,
     "k1": 14,

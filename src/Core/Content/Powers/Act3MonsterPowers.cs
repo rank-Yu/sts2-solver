@@ -181,7 +181,7 @@ public sealed class ChainsOfBindingPower : PowerDef
         x.B.Powers[self.Index].Aux1 = 0;
     }
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         if (side != Side.Player
             || self.Owner != Limits.PlayerOwner

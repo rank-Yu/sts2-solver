@@ -41,7 +41,7 @@ public sealed class DoomPower : PowerDef
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEnd(ref Exec x, Listener self, Side side, uint participants)
     {
         // BeforeSideTurnEndMirrors.HandleDoomPower: enemy side only, the owner must participate and be
         // alive, and only the first doomed owner in creature order starts the shared kill.

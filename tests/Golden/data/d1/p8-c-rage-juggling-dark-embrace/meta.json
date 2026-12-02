@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p8-c-rage-juggling-dark-embrace",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p8-c-rage-juggling-dark-embrace.json\u0022}",
-  "rulesSha256": "7ff7b19c4e3c5785de2d7ab3d3ba673bb221e44689ec0b280b9f7751f7425844",
+  "rulesSha256": "b0d0540e6151b3ab6e5b4c82f7d3761bb794511d4c0806e5ad6bc25a71c1628f",
   "counts": {
     "roots": 1,
     "k1": 14,

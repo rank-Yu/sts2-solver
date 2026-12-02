@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p14-b-aggression-discard",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p14-b-aggression-discard.json\u0022}",
-  "rulesSha256": "51773ca7546dcd0fb87d9d2eacc26aa4841b3fdcb873ff8fb6f0b6af6345016b",
+  "rulesSha256": "615d8503e3db613ef757d771857e4cdc539d5d6acdf516975e7a72f6f6baa46b",
   "counts": {
     "roots": 1,
     "k1": 5,

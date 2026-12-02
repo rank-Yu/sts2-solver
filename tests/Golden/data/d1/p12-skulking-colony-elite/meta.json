@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p12-skulking-colony-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p12-skulking-colony-elite.json\u0022}",
-  "rulesSha256": "6bb07559cf1b666263df6f6cab92fc6b7ef89863e62401eef3442c17aa3c651b",
+  "rulesSha256": "59e2c642871b07ee7f2f163c8fe60cc08507a0858c8d898339e1990ebd49af6e",
   "counts": {
     "roots": 1,
     "k1": 7,

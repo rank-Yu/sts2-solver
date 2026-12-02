@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "p8-b-turn-relics",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p8-b-turn-relics.json\u0022}",
-  "rulesSha256": "6fb98c43aaeaad1336012a240f78481cfe6dc2276d2b2d966e6428afa0691a3d",
+  "rulesSha256": "ddeaba0da78ef274e0e19d4ea9fcbe0666a7dbb04ce6e085389377facd33ad25",
   "counts": {
     "roots": 1,
     "k1": 7,

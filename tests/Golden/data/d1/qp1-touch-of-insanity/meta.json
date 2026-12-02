@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "qp1-touch-of-insanity",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qp1-touch-of-insanity.json\u0022}",
-  "rulesSha256": "4c21449fc9dedcb701a523d910af5d223982555b705fa3edcc63b3c90e2e8648",
+  "rulesSha256": "7e7dff9914d71a59e4f21ab48b53ee4f8bf8231b2a86e7f00bb68f43559c4ef0",
   "counts": {
     "roots": 1,
     "k1": 16,

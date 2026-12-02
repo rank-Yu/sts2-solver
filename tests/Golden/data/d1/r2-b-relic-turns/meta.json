@@ -1,9 +1,9 @@
 {
-  "formatVersion": 16,
-  "battleSize": 32376,
+  "formatVersion": 18,
+  "battleSize": 32632,
   "root": "r2-b-relic-turns",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r2-b-relic-turns.json\u0022}",
-  "rulesSha256": "a896ef3706f0c21e9e29f385f7370db53c9173cd53a863883d76b774469ea333",
+  "rulesSha256": "e7db0ac659d003c6f538dd65366652ce247168c45cc9f9ed1f007b6b4d4c1d41",
   "counts": {
     "roots": 1,
     "k1": 16,

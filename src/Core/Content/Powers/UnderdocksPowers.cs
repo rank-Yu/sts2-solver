@@ -87,7 +87,7 @@ public sealed class PlatingPower : PowerDef
 
     // BeforeSideTurnEndMirrors.HandlePlatingPower (Early pass): a participating owner gains its amount
     // as Unpowered block — the player-side Plating at the player's turn end.
-    public override void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, ushort participants)
+    public override void BeforeSideTurnEndEarly(ref Exec x, Listener self, Side side, uint participants)
     {
         if (Kernel.Participates(participants, self.Owner))
             Kernel.GainBlock(ref x, self.Owner, x.B.Powers[self.Index].Amount, ValueProps.Unpowered, fromCard: false);

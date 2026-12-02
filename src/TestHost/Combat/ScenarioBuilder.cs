@@ -120,7 +120,9 @@ internal static class ScenarioBuilder
                 await InjectRelicAsync(player, injection);
         if (request.ClearRunDeck)
             ClearRunDeck(runState, player);
-        await PrepareAscendersBaneAsync(runState, player, generated);
+        int copiesPerAddedCard = runState.Modifiers.Any(m => m is MegaCrit.Sts2.Core.Models.Modifiers.Hoarder) ? 3 : 1;
+        int expectedBane = await PrepareAscendersBaneAsync(runState, player, generated, copiesPerAddedCard);
+        int preparedDeckCount = player.Deck.Cards.Count;
         foreach (UnattendedCardInjection injection in request.RunCards)
             await InjectRunCardAsync(runState, player, injection);
         if (request.OwnedLoadoutForTest is { } owned)
@@ -137,7 +139,7 @@ internal static class ScenarioBuilder
             foreach (UnattendedPotionInjection injection in request.Potions)
                 InjectPotionForTest(player, injection.PotionId);
         }
-        CaptureGeneratedLoadout(runState, player, request, generated);
+        CaptureGeneratedLoadout(runState, player, request, generated, preparedDeckCount, expectedBane, copiesPerAddedCard);
         return new PreparedRun(runState, player, request, encounter, setup, [.. scopes]);
     }
 
@@ -217,18 +219,19 @@ internal static class ScenarioBuilder
             throw new InvalidOperationException("未能完整清空跑局牌组。");
     }
 
-    private static async Task PrepareAscendersBaneAsync(
-        RunState runState, Player player, ResolvedGeneratedCombatScenario? generated)
+    private static async Task<int> PrepareAscendersBaneAsync(
+        RunState runState, Player player, ResolvedGeneratedCombatScenario? generated, int copiesPerAddedCard)
     {
         if (generated == null)
-            return;
+            return 0;
         CardModel[] bane = player.Deck.Cards.Where(card => card is AscendersBane).ToArray();
         if (generated.Options.IncludeAscendersBane)
         {
             if (bane.Length == 0)
                 await InjectRunCardAsync(runState, player, new() { CardId = "ASCENDERS_BANE", Count = 1 });
-            else if (bane.Length != 1)
-                throw new InvalidDataException("原生初始牌组出现多张进阶之灾。");
+            else if (bane.Length != 1 && bane.Length != copiesPerAddedCard)
+                throw new InvalidDataException("原生初始牌组出现非预期数量的进阶之灾。");
+            return bane.Length == 0 ? copiesPerAddedCard : bane.Length;
         }
         else
         {
@@ -238,6 +241,7 @@ internal static class ScenarioBuilder
                 runState.RemoveCard(card);
             }
         }
+        return 0;
     }
 
     private static void PreparePotionSlots(
@@ -256,7 +260,8 @@ internal static class ScenarioBuilder
     }
 
     private static void CaptureGeneratedLoadout(
-        RunState state, Player player, OfflineRequest request, ResolvedGeneratedCombatScenario? generated)
+        RunState state, Player player, OfflineRequest request, ResolvedGeneratedCombatScenario? generated,
+        int preparedDeckCount, int expectedBane, int copiesPerAddedCard)
     {
         if (generated == null)
             return;
@@ -270,14 +275,15 @@ internal static class ScenarioBuilder
             || player.Deck.Cards.Any(card => !GeneratedCombatScenario.IsSingleplayerCard(card))
             || player.Relics.Any(relic => !GeneratedCombatScenario.IsSingleplayerRelic(relic)))
             throw new InvalidDataException("生成场景必须为单人，且实际牌组与遗物不能包含多人专用内容。");
-        int expectedBane = generated.Options.IncludeAscendersBane ? 1 : 0;
         if (player.Deck.Cards.Count(card => card is AscendersBane) != expectedBane
             || state.AscensionLevel != generated.Options.Ascension)
             throw new InvalidDataException("生成场景的进阶之灾数量或A等级不符合配置。");
         if (!generated.Options.ApplyRelicObtainEffects)
         {
-            int expectedDeck = (generated.Options.IncludeStartingDeck ? player.Character.StartingDeck.Count() : 0)
-                + expectedBane + request.RunCards.Sum(card => card.Count);
+            // Daily modifiers may clear the starting deck or add a curse before the fixture starts.
+            int startingDeck = state.GameMode == GameMode.Daily ? preparedDeckCount
+                : (generated.Options.IncludeStartingDeck ? player.Character.StartingDeck.Count() : 0) + expectedBane;
+            int expectedDeck = startingDeck + copiesPerAddedCard * request.RunCards.Sum(card => card.Count);
             int expectedRelics = (generated.Options.IncludeStartingRelics ? player.Character.StartingRelics.Count : 0)
                 + request.Relics.Length;
             if (player.Deck.Cards.Count != expectedDeck || player.Relics.Count != expectedRelics)

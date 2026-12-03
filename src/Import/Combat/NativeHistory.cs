@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -260,6 +261,21 @@ internal sealed class NativeHistory
             && damage._playerTurnNumbers.TryGetValue(relic.Owner.NetId, out int turn)
             && turn == relic.Owner.PlayerCombatState!.TurnNumber);
         return (last, current);
+    }
+
+    // Gremlin Merc can finish Steal after Thorns kills it. Surprise has already handed off
+    // its loot at that point, so only the amount in the Heist application can be recovered.
+    public int GoldStolenAfterMercDeath()
+    {
+        int gold = 0;
+        foreach (PowerReceivedEntry entry in _powerReceived)
+        {
+            if (entry.Power is ThieveryPower theft && entry.Actor is { IsDead: true, Monster: GremlinMerc })
+                gold += theft.DynamicVars.Gold.IntValue;
+            else if (entry.Power is HeistPower && entry.Applier is { IsDead: true, Monster: GremlinMerc })
+                gold -= (int)entry.Amount;
+        }
+        return gold;
     }
 
     /// <summary><c>ChainsOfBindingPredictionState.CaptureRoot</c>.</summary>

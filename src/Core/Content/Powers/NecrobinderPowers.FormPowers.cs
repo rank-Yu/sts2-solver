@@ -57,6 +57,6 @@ public sealed class ReaperFormPower : PowerDef
         if (!Registry.TryPower("DOOM_POWER", out ushort doom))
             throw new UnsupportedException("Doom 没有 Sts2Solver 定义。");
         Kernel.ApplyPowerWithoutCardSource(ref x, result.Receiver, doom,
-            total * x.B.Powers[self.Index].Amount, self.Owner);
+            total * x.B.Powers[self.Index].Amount, self.Owner, resolveOnHit: true);
     }
 }

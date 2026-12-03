@@ -160,7 +160,7 @@ public static partial class BattleImporter
         Creature? wuppy = playerState.Pets.FirstOrDefault(p => p.Monster is MegaCrit.Sts2.Core.Models.Monsters.Wuppy);
         if (wuppy != null)
             battle.Wuppy = Vitals(wuppy, history.HasLostHpThisTurn(wuppy));
-        ImportCounters(ref battle, state, player, known, retainedOsty, history, options);
+        ImportCounters(ref battle, state, player, known, retainedOsty, history, options, rules.HasTheftContent);
         ImportRng(ref battle, state.RunState.Rng, player);
         ImportEnemies(ref battle, state, player, known, rules, history, projections, options);
         ImportPowers(ref battle, player, known, osty, rules, history, projections);
@@ -187,7 +187,7 @@ public static partial class BattleImporter
     };
 
     private static void ImportCounters(ref Battle battle, CombatState state, Player player,
-        IReadOnlyList<Creature> known, Creature? osty, NativeHistory history, ImportOptions options)
+        IReadOnlyList<Creature> known, Creature? osty, NativeHistory history, ImportOptions options, bool hasTheftContent)
     {
         Creature owner = player.Creature;
         battle.SetCounter(Counter.DampenCasterMask, DampenCasterMask(player, known));
@@ -243,6 +243,8 @@ public static partial class BattleImporter
         battle.SetCounter(Counter.OrbChannels,
             options.Reconciliation ? history.OrbChannels(player) : 0);
         (int stolenGold, int stolenCards) = ScanHeldLoot(known, state);
+        if (hasTheftContent)
+            stolenGold += history.GoldStolenAfterMercDeath();
         battle.SetCounter(Counter.OutstandingStolenGold, stolenGold);
         battle.SetCounter(Counter.OutstandingStolenCards, stolenCards);
         battle.SetCounter(Counter.EntropicFreePotionMask, 0);

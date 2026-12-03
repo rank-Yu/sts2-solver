@@ -38,35 +38,36 @@ public static partial class Kernel
     /// Mirrors <c>CombatPredictionSimulator.Afflict</c> / <c>CardCmd.Afflict</c>: the
     /// <c>ShouldAfflict</c>/<c>CanAfflict</c> checks, the first application, and the same-type stack.
     /// </summary>
-    public static void ApplyAffliction(ref Exec x, int position, ushort afflictionId, int amount)
+    public static bool ApplyAffliction(ref Exec x, int position, ushort afflictionId, int amount)
     {
         if (amount == 0 || IsOverOrEnding(x.B))
-            return;
+            return false;
         if ((uint)position >= (uint)x.B.CardCount)
             throw new ArgumentOutOfRangeException(nameof(position), position, "卡牌位置越界。");
         ref Card card = ref x.B.Cards[position];
         AfflictionDef def = Registry.Affliction(afflictionId);
         CardStats stats = x.R.Card(card.Id, card.Upgrade);
         if (!def.CanAfflictCardType(Registry.Card(card.Id).ResolveCardType(x.B, x.R, card)))
-            return;
+            return false;
         if (HasKeyword(x.B, card, Keywords.Unplayable) && !def.CanAfflictUnplayableCards)
-            return;
+            return false;
         if (card.AfflictionId != 0)
         {
             // AfflictionModel.CanAfflict: a different type needs stacking; the same type is accepted
             // only when the affliction stacks, and then its amount is added.
             if (!def.IsStackable || card.AfflictionId != afflictionId + 1)
-                return;
+                return false;
             long stacked = (long)card.AfflictionAmount + amount;
             if (stacked is < short.MinValue or > short.MaxValue)
                 throw new UnsupportedException($"苦难 {def.NativeId} 层数 {stacked} 超出 Sts2Solver 的短整型表示。");
             card.AfflictionAmount = (short)stacked;
-            return;
+            return true;
         }
         if (amount is < short.MinValue or > short.MaxValue)
             throw new UnsupportedException($"苦难 {def.NativeId} 层数 {amount} 超出 Sts2Solver 的短整型表示。");
         card.AfflictionId = checked((byte)(afflictionId + 1));
         card.AfflictionAmount = (short)amount;
+        return true;
     }
 
     /// <summary>Mirrors <c>CombatPredictedCardExtensions.ClearAffliction</c>.</summary>

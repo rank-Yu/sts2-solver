@@ -159,10 +159,8 @@ public sealed class ChainsOfBindingPower : PowerDef
         {
             return;
         }
-        ref readonly Card card = ref x.B.Cards[drawnPosition];
         ushort bound = Registry.AfflictionId<Afflictions.BoundAffliction>();
-        Kernel.ApplyAffliction(ref x, drawnPosition, bound, x.B.Powers[self.Index].Amount);
-        if (x.B.Cards[drawnPosition].AfflictionId == bound + 1)
+        if (Kernel.ApplyAffliction(ref x, drawnPosition, bound, x.B.Powers[self.Index].Amount))
         {
             x.B.Powers[self.Index].Aux1++;
         }

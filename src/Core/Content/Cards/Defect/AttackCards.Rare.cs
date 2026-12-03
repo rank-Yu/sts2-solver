@@ -151,7 +151,7 @@ public sealed class AllForOne : CardDef
             int position = FindDiscard(x.B, chosen[item]);
             if (position < 0)
                 throw new UnsupportedException("AllForOne 选中的弃牌在结算前离开了弃牌堆。");
-            if (!Kernel.MoveCard(ref x.B, Pile.Discard, position, Pile.Hand))
+            if (!Kernel.MoveCard(ref x.B, x.R, Pile.Discard, position, Pile.Hand))
                 return;
         }
     }

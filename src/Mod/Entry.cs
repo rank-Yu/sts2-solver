@@ -54,6 +54,7 @@ public static class ModEntry
         patcher.RegisterPatch<PlayerTurnSetupPatch>();
         patcher.RegisterPatch<PlayerTurnAutoPrePlayPatch>();
         patcher.RegisterPatch<PlayerTurnSetupSceneExitPatch>();
+        patcher.RegisterPatch<CombatActionQueueResetPatch>();
         patcher.RegisterPatch<ChooseCardObservationPatch>();
         patcher.RegisterPatch<SimpleGridObservationPatch>();
         patcher.RegisterPatch<RewardGridObservationPatch>();

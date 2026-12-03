@@ -407,7 +407,7 @@ public sealed class AggressionPower : PowerDef
                     current--;
             }
             Pile destination = x.B.HandCount < x.B.MaxHandSize ? Pile.Hand : Pile.Discard;
-            if (!Kernel.MoveCard(ref x.B, Pile.Discard, current, destination))
+            if (!Kernel.MoveCard(ref x.B, x.R, Pile.Discard, current, destination))
                 return;
             // AddToPile inserts at the bottom (Hand, or Discard when the hand is full).
             int inserted = destination == Pile.Hand ? x.B.HandCount - 1 : x.B.DiscardCount - 1;

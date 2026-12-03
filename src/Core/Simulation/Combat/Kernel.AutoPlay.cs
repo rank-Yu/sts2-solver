@@ -71,7 +71,7 @@ public static partial class Kernel
         if (!skipXCapture && (card.Flags & CardFlags.CostsX) != 0)
             Piles.At(ref x.B, pile, index).CapturedEnergy = checked((short)energyValue);
         Card moved = Piles.At(ref x.B, pile, index);
-        int playPosition = Piles.MoveToEnd(ref x.B, pile, index, Pile.Play);
+        int playPosition = MoveToPlay(ref x, pile, index);
         x.Card = moved;
         x.Stats = stats;
         x.Target = target;
@@ -167,7 +167,7 @@ public static partial class Kernel
         if (!skipXCapture && (card.Flags & CardFlags.CostsX) != 0)
             Piles.At(ref x.B, Pile.Play, index).CapturedEnergy = checked((short)energyValue);
         Card moved = Piles.At(ref x.B, Pile.Play, index);
-        int playPosition = Piles.MoveToEnd(ref x.B, Pile.Play, index, Pile.Play);
+        int playPosition = MoveToPlay(ref x, Pile.Play, index);
         x.Card = moved;
         x.Stats = stats;
         x.Target = target;
@@ -235,7 +235,7 @@ public static partial class Kernel
                 if (x.B.DrawCount == 0)
                     break;
                 Card card = Piles.At(ref x.B, Pile.Draw, 0);
-                Piles.MoveToEnd(ref x.B, Pile.Draw, 0, Pile.Play);
+                MoveToPlay(ref x, Pile.Draw, 0);
                 int position = x.B.PlayCount - 1;
                 ref Card queued = ref Piles.At(ref x.B, Pile.Play, position);
                 marks[moved] = checked((byte)(markStart + moved));
@@ -312,7 +312,7 @@ public static partial class Kernel
         int position;
         if (inPile)
         {
-            position = Piles.MoveToEnd(ref x.B, pile, index, Pile.Play);
+            position = MoveToPlay(ref x, pile, index);
         }
         else
         {
@@ -326,7 +326,7 @@ public static partial class Kernel
         if ((stored.Flags & CardFlags.ExhaustOnNextPlay) != 0 || HasKeyword(x.B, stored, Keywords.Exhaust))
             Exhaust(ref x, Pile.Play, position);
         else
-            MoveCard(ref x.B, Pile.Play, position, Pile.Discard);
+            MoveCard(ref x.B, x.R, Pile.Play, position, Pile.Discard);
     }
 
     /// <summary>

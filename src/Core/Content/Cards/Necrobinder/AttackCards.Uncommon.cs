@@ -147,7 +147,7 @@ public sealed class RightHandHand : CardDef
         int count = Piles.Count(x.B, Pile.Discard);
         if (self.Index < start || self.Index >= start + count)
             return;
-        Kernel.MoveCard(ref x.B, Pile.Discard, self.Index - start, Pile.Hand,
+        Kernel.MoveCard(ref x.B, x.R, Pile.Discard, self.Index - start, Pile.Hand,
             PilePosition.Bottom);
     }
 }

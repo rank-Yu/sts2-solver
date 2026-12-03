@@ -206,7 +206,7 @@ public static partial class Kernel
         // OnPlayWrapper: AddDuringManualCardPlay.
         if (IsOverOrEnding(battle))
             return;
-        int playPosition = Piles.MoveToEnd(ref battle, Pile.Hand, handIndex, Pile.Play);
+        int playPosition = MoveToPlay(ref x, Pile.Hand, handIndex);
 
         x.Card = card;
         x.Stats = stats;
@@ -583,7 +583,7 @@ public static partial class Kernel
                         resultPile = Pile.Exhaust;
                         resultIndex = exhaustCount;
                     }
-                    else if (MoveCard(ref x.B, Pile.Play, resultSlot, result, resultPosition,
+                    else if (MoveCard(ref x.B, x.R, Pile.Play, resultSlot, result, resultPosition,
                                  out Pile movedPile, out int movedIndex))
                     {
                         resultPile = movedPile;

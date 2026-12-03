@@ -186,7 +186,7 @@ public sealed class SecretTechnique : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Draw, selected[..chosen], Pile.Hand, PilePosition.Bottom);
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, selected[..chosen], Pile.Hand, PilePosition.Bottom);
     }
 }
 
@@ -215,7 +215,7 @@ public sealed class SecretWeapon : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Draw, selected[..chosen], Pile.Hand, PilePosition.Bottom);
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, selected[..chosen], Pile.Hand, PilePosition.Bottom);
     }
 }
 
@@ -274,7 +274,7 @@ public sealed class ThinkingAhead : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Hand, selected[..chosen], Pile.Draw, PilePosition.Top);
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Hand, selected[..chosen], Pile.Draw, PilePosition.Top);
     }
 }
 
@@ -312,7 +312,7 @@ public sealed class Anointed : CardDef
             (rares[k], rares[n]) = (rares[n], rares[k]);
         }
         int take = Math.Min(space, rares.Length);
-        Kernel.MoveSelected(ref x.B, Pile.Draw, rares[..take], Pile.Hand, PilePosition.Bottom);
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, rares[..take], Pile.Hand, PilePosition.Bottom);
     }
 }
 

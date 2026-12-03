@@ -258,13 +258,7 @@ public static partial class Kernel
     /// </summary>
     private static void EnteredCombat(ref Exec x, in Card card, Pile pile, int index)
     {
-        // Native 0.113 CardPile.AddInternal / PlayerCombatState constructor; also fixed by
-        // CombatSolver bb0544d2, CombatPredictionSimulator.CardPile.cs (MIT, Copyright (c) 2026 Torch1230 and contributors).
-        // Base slots exist before the first root, and destroyed arrows stay in the array.
-        // Thus a reachable zero-slot state belongs to a character with no base arrow slots.
-        if (IsInProgress(x.B) && x.B.Fool.ArrowCount == 0
-            && (x.R.Card(card.Id, card.Upgrade).Tags & CardTag.Shoot) != 0)
-            GainArrow(ref x.B);
+        GrantFirstArrowSlot(ref x.B, x.R, card);
         AfterCardEnteredCombatHook entered = new() { Pile = pile, Index = index, Card = card };
         HookDispatch.Dispatch(ref x, ref entered, gatedByEnding: false);
         if (x.NeedsChoice)

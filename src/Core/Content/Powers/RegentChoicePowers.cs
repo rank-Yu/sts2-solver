@@ -81,7 +81,7 @@ public sealed class ForegoneConclusionPower : PowerDef
             {
                 return;
             }
-            Kernel.MoveSelected(ref x.B, Pile.Draw, selected[..chosen], Pile.Hand,
+            Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, selected[..chosen], Pile.Hand,
                 PilePosition.Bottom);
             if (x.NeedsChoice)
                 return;

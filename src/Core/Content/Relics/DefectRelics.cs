@@ -88,7 +88,7 @@ public sealed class PowerCell : RelicDef
         for (int i = 0; i < take; i++)
         {
             int index = picks[i];
-            Kernel.MoveCard(ref x.B, Pile.Draw, index, Pile.Hand, PilePosition.Bottom);
+            Kernel.MoveCard(ref x.B, x.R, Pile.Draw, index, Pile.Hand, PilePosition.Bottom);
             for (int j = i + 1; j < take; j++)
                 if (picks[j] > index) picks[j]--;
         }

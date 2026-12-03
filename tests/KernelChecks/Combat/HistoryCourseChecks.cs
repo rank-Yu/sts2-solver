@@ -197,7 +197,7 @@ internal static class HistoryCourseChecks
             "适应打击从复制品生成的克隆应保留 IsDupe 和整场零费");
         Check((battle.Flags & BattleFlags.HistoryCourseCardPresent) == 0,
             "打出复制品不能成为历史课的下一次来源");
-        Kernel.MoveCard(ref battle, Pile.Discard, 0, Pile.Hand);
+        Kernel.MoveCard(ref battle, rules, Pile.Discard, 0, Pile.Hand);
         Kernel.Step(ref battle, PlayerAction.PlayCard(0, Limits.FirstEnemyOwner), rules, out _);
         Check(battle.CardCount == 1 && battle.Energy == 1,
             "再次打出零费复制品仍应移出战斗，且不消耗能量");

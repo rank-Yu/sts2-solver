@@ -14,15 +14,15 @@ public static partial class Kernel
     /// Mirrors <c>CombatPredictionSimulator.AddToPile</c> for a card already in a combat pile.
     /// Returns false when the move is refused (combat ending or owner dead).
     /// </summary>
-    public static bool MoveCard(ref Battle battle, Pile from, int index, Pile to,
+    public static bool MoveCard(ref Battle battle, Rules rules, Pile from, int index, Pile to,
         PilePosition position = PilePosition.Bottom)
-        => MoveCard(ref battle, from, index, to, position, out _, out _);
+        => MoveCard(ref battle, rules, from, index, to, position, out _, out _);
 
     /// <summary>
     /// The same move, also reporting the final pile (a full hand diverts to the discard pile) and the
     /// inserted pile-local index. <paramref name="toIndex"/> is -1 when the move is refused.
     /// </summary>
-    public static bool MoveCard(ref Battle battle, Pile from, int index, Pile to,
+    public static bool MoveCard(ref Battle battle, Rules rules, Pile from, int index, Pile to,
         PilePosition position, out Pile toPile, out int toIndex)
     {
         toPile = to;
@@ -44,15 +44,32 @@ public static partial class Kernel
             _ => throw new ArgumentOutOfRangeException(nameof(position), position, null),
         };
         Piles.Move(ref battle, from, index, target, insert);
+        GrantFirstArrowSlot(ref battle, rules, Piles.At(ref battle, target, insert));
         toPile = target;
         toIndex = insert;
         return true;
     }
 
+    private static int MoveToPlay(ref Exec x, Pile from, int index)
+    {
+        int slot = Piles.MoveToEnd(ref x.B, from, index, Pile.Play);
+        GrantFirstArrowSlot(ref x.B, x.R, Piles.At(ref x.B, Pile.Play, slot));
+        return slot;
+    }
+
+    // CardPile.AddInternal grants the first slot on every combat pile insertion, including
+    // drawing a Shoot card from the starting deck. Base arrow slots exist before the root.
+    private static void GrantFirstArrowSlot(ref Battle battle, Rules rules, in Card card)
+    {
+        if (rules.HasFoolMechanics && battle.Fool.ArrowCount == 0 && IsInProgress(battle)
+            && (rules.Card(card.Id, card.Upgrade).Tags & CardTag.Shoot) != 0)
+            GainArrow(ref battle);
+    }
+
     /// <summary>A card effect can pull an earlier queued card out of Play while another card is resolving.</summary>
     public static bool MoveCardToHand(ref Exec x, Pile from, int index)
     {
-        if (!MoveCard(ref x.B, from, index, Pile.Hand))
+        if (!MoveCard(ref x.B, x.R, from, index, Pile.Hand))
             return false;
         if (from == Pile.Play && index < x.PlayPosition)
             x.PlayPosition--;
@@ -168,6 +185,7 @@ public static partial class Kernel
         Piles.DrawTopToHand(ref x.B);
         position = x.B.HandCount - 1;
         card = x.B.Cards[position];
+        GrantFirstArrowSlot(ref x.B, x.R, card);
         return true;
     }
 
@@ -327,6 +345,11 @@ public static partial class Kernel
             ShuffleOrder(list, ref rng);
         }
 
+        // The native shuffle adds every card back to the draw pile.
+        if (x.R.HasFoolMechanics && x.B.Fool.ArrowCount == 0)
+            for (int i = 0; i < list.Length && x.B.Fool.ArrowCount == 0; i++)
+                GrantFirstArrowSlot(ref x.B, x.R, list[i]);
+
         // Draw and discard are adjacent segments: the region becomes the new draw pile.
         list.CopyTo(System.Runtime.InteropServices.MemoryMarshal.CreateSpan(ref x.B.Cards[x.B.HandCount], total));
         x.B.DrawCount = checked((ushort)total);
@@ -363,7 +386,7 @@ public static partial class Kernel
         if (IsOverOrEnding(x.B))
             return;
         Card card = Piles.At(ref x.B, from, index);
-        MoveCard(ref x.B, from, index, Pile.Exhaust);
+        MoveCard(ref x.B, x.R, from, index, Pile.Exhaust);
         x.B.AddCounter(Counter.CardsExhaustedThisTurn, 1);
         AfterCardExhaustedHook after = new() { Card = card, CausedByEthereal = causedByEthereal };
         HookDispatch.Dispatch(ref x, ref after, gatedByEnding: true);

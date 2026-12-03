@@ -47,6 +47,9 @@ dotnet artifacts/bin/Differential/release/Differential.dll --import-negative
 胖地精用例比较原版金币比例与求解器的保钱目标，同时检验从逃跑后的状态重新开始搜索。两组用药用例都要求本回合击杀，并用禁药搜索验证药水是胜利所必需的。
 
 ```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/draw-offclass-shoot.json end
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/juggling-sown-bash.json play:0:255 play:0:2 play:0:2 play:0:2
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/accelerant-steam-eruption.json end
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/potion-same-slot-refill.json potion-ledger:0:0 potion:0:255 potion-ledger:1:8 potion:1:255 bottle:0:FLEX_POTION potion-ledger:2:16 potion:0:255 potion-ledger:3:16
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/deathbringer-gremlin-reinforcements.json play:0:255
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/daily-murderous-reinforcements.json daily:MURDEROUS play:0:2 recapture end

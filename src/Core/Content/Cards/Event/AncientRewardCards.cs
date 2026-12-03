@@ -178,7 +178,7 @@ public sealed class NeowsFury : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Discard, selected[..selectedCount], Pile.Hand,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Discard, selected[..selectedCount], Pile.Hand,
             PilePosition.Bottom);
     }
 }
@@ -261,7 +261,7 @@ public sealed class Wish : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Draw, selected[..chosen], Pile.Hand,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, selected[..chosen], Pile.Hand,
             PilePosition.Bottom);
     }
 }

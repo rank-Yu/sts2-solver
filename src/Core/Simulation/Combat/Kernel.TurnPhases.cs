@@ -772,7 +772,7 @@ public static partial class Kernel
                 break;
             }
             x.B.Cards[position].ReturnToHandNextTurn = false;
-            MoveCard(ref x.B, pile, index, Pile.Hand, PilePosition.Bottom);
+            MoveCard(ref x.B, x.R, pile, index, Pile.Hand, PilePosition.Bottom);
         }
     }
 

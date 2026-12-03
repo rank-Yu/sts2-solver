@@ -441,7 +441,7 @@ public static partial class Kernel
                 if (!TryFindUniqueTransientMark(x.B, marks[markIndex], out Pile pile, out int index))
                     throw new UnsupportedException("回合末在手牌在结算前离开了战斗牌堆。");
                 Card card = Piles.At(ref x.B, pile, index);
-                MoveCard(ref x.B, pile, index, Pile.Play);
+                MoveCard(ref x.B, x.R, pile, index, Pile.Play);
                 x.Card = card;
                 x.Stats = x.R.Card(card.Id, card.Upgrade);
                 x.Target = Limits.NoOwner;
@@ -465,7 +465,7 @@ public static partial class Kernel
                 }
                 else
                 {
-                    MoveCard(ref x.B, pile, index, Pile.Discard);
+                    MoveCard(ref x.B, x.R, pile, index, Pile.Discard);
                 }
             }
         }

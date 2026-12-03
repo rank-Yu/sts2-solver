@@ -205,12 +205,14 @@ public sealed class Sown : EnchantmentDef
 {
     public override void OnPlay(ref Exec x, in Card card, byte target)
     {
-        if (card.EnchantmentStatus != 0)
-            return;
-        ref Card played = ref Kernel.CurrentPlayCard(ref x);
-        played.EnchantmentStatus = 1;
-        Kernel.SyncCurrentPlayCard(ref x);
-        Kernel.GainEnergy(ref x, played.EnchantmentAmount);
+        if (card.EnchantmentStatus == 0)
+            Kernel.GainEnergy(ref x, card.EnchantmentAmount);
+    }
+
+    public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
+    {
+        if (play.Position == self.Index)
+            x.B.Cards[self.Index].EnchantmentStatus = 1;
     }
 }
 
@@ -220,12 +222,14 @@ public sealed class Swift : EnchantmentDef
 {
     public override void OnPlay(ref Exec x, in Card card, byte target)
     {
-        if (card.EnchantmentStatus != 0)
-            return;
-        ref Card played = ref Kernel.CurrentPlayCard(ref x);
-        played.EnchantmentStatus = 1;
-        Kernel.SyncCurrentPlayCard(ref x);
-        Kernel.Draw(ref x, played.EnchantmentAmount, fromHandDraw: false);
+        if (card.EnchantmentStatus == 0)
+            Kernel.Draw(ref x, card.EnchantmentAmount, fromHandDraw: false);
+    }
+
+    public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
+    {
+        if (play.Position == self.Index)
+            x.B.Cards[self.Index].EnchantmentStatus = 1;
     }
 }
 

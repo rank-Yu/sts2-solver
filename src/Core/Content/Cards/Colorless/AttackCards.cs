@@ -304,7 +304,7 @@ public sealed class SeekerStrike : CardDef
         if (!Kernel.ChooseCardsInRange(ref x, ChoiceEffect.MoveToHand, Pile.Draw,
                 options[..optionCount], 1, 1, selected, out int selectedCount))
             return;
-        Kernel.MoveSelected(ref x.B, Pile.Draw, selected[..selectedCount], Pile.Hand,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, selected[..selectedCount], Pile.Hand,
             PilePosition.Bottom);
     }
 }

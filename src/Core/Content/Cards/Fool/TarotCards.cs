@@ -196,7 +196,7 @@ public sealed class TheWorld : CardDef
             (order[i], order[pick]) = (order[pick], order[i]);
         }
         int take = Math.Max(0, Math.Min(count, Math.Min(FoolEffects.Int(ref x, 0), x.B.MaxHandSize - x.B.HandCount)));
-        Kernel.MoveSelected(ref x.B, Pile.Discard, order[..take], Pile.Hand, PilePosition.Bottom);
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Discard, order[..take], Pile.Hand, PilePosition.Bottom);
     }
 }
 

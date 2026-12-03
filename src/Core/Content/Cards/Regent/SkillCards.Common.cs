@@ -108,7 +108,7 @@ public sealed class CosmicIndifference : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Discard, selected[..chosen], Pile.Draw,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Discard, selected[..chosen], Pile.Draw,
             PilePosition.Top);
     }
 }

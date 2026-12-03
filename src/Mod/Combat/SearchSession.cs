@@ -283,6 +283,7 @@ internal static class SearchSession
                         beam.ExpandedNodes, beam.Transitions, managedPeak, workingSetPeak, allocated,
                         workerExited, pacer?.YieldCount ?? 0, "stopped") with
                     {
+                        Beam = beam,
                         SearchThreads = searchCase.Options.SearchThreads,
                         PacerFrameRecoveryWaits = frameWaits,
                         PacerFrameRecoveryWaitMilliseconds = frameWaitMilliseconds,

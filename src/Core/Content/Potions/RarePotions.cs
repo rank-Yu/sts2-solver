@@ -260,7 +260,7 @@ public sealed class BottledPotential : PotionDef
     {
         while (x.B.HandCount > 0)
         {
-            if (!Kernel.MoveCard(ref x.B, Pile.Hand, 0, Pile.Draw, PilePosition.Bottom))
+            if (!Kernel.MoveCard(ref x.B, x.R, Pile.Hand, 0, Pile.Draw, PilePosition.Bottom))
                 break;
         }
         Kernel.Shuffle(ref x);
@@ -287,7 +287,7 @@ public sealed class DropletOfPrecognition : PotionDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Draw, selected[..chosen], Pile.Hand,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Draw, selected[..chosen], Pile.Hand,
             PilePosition.Bottom);
     }
 }
@@ -325,7 +325,7 @@ public sealed class LiquidMemories : PotionDef
             ref Card card = ref x.B.Cards[discardStart + selected[index]];
             Kernel.MakeFreeThisTurn(x.R, ref card);
         }
-        Kernel.MoveSelected(ref x.B, Pile.Discard, selected[..chosen], Pile.Hand,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Discard, selected[..chosen], Pile.Hand,
             PilePosition.Bottom);
     }
 }

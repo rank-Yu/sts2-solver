@@ -25,7 +25,7 @@ public sealed class KiChant : CardDef
                 for (int i = original - 1; i >= 0; i--)
                     if (Kernel.TryFindUniqueTransientMark(x.B, oldMarks[i], out Pile pile, out int index)
                         && pile == Pile.Draw)
-                        Kernel.MoveCard(ref x.B, pile, index, Pile.Draw, PilePosition.Top);
+                        Kernel.MoveCard(ref x.B, x.R, pile, index, Pile.Draw, PilePosition.Top);
             }
             finally
             {
@@ -45,7 +45,7 @@ public sealed class KiChant : CardDef
         Kernel.MarkPileCards(ref x.B, Pile.Draw, options, marks, outer, markFirst);
         try
         {
-            if (take > 0) Kernel.MoveCard(ref x.B, Pile.Draw, chosen[0], Pile.Hand);
+            if (take > 0) Kernel.MoveCard(ref x.B, x.R, Pile.Draw, chosen[0], Pile.Hand);
             // The native selection remains excluded even if a full hand prevents the move.
             for (int i = 0; i < count; i++)
             {

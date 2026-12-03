@@ -229,6 +229,6 @@ public sealed class Headbutt : CardDef
         Span<int> selected = stackalloc int[1];
         if (!Kernel.ChooseCards(ref x, ChoiceEffect.MoveToDrawTop, Pile.Discard, options, 1, selected, out int chosen))
             return;
-        Kernel.MoveSelected(ref x.B, Pile.Discard, selected[..chosen], Pile.Draw, PilePosition.Top);
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Discard, selected[..chosen], Pile.Draw, PilePosition.Top);
     }
 }

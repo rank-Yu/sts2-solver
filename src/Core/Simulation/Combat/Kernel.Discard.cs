@@ -35,7 +35,7 @@ public static partial class Kernel
     {
         card = Piles.At(ref x.B, pile, index);
         sly = IsSlyThisTurn(x.B, card);
-        bool moved = MoveCard(ref x.B, pile, index, Pile.Discard);
+        bool moved = MoveCard(ref x.B, x.R, pile, index, Pile.Discard);
         x.B.AddCounter(Counter.CardsDiscardedThisTurn, 1);
         AfterCardDiscardedHook hook = new() { Card = card };
         HookDispatch.Dispatch(ref x, ref hook, gatedByEnding: true);

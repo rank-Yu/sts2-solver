@@ -129,6 +129,12 @@ internal static class CombatSearchRunner
         }
 
         SearchProgressSnapshot? finalProgress = SearchSession.LatestProgress;
+        if (outcome.Completion == SearchCompletionKind.Cancelled)
+        {
+            return new CombatSearchRun(in session.Root, searchCase, outcome, null, null, null,
+                finalProgress, Environment.TickCount64, tier, profile, threads, [.. memberRuns],
+                null, null) { RequestPlan = plan };
+        }
         if (outcome.Beam is not { } beam)
         {
             string status = outcome.FailureStatus.Length > 0 ? outcome.FailureStatus : "failed";
@@ -307,6 +313,12 @@ internal static class CombatSearchRunner
         }
 
         SearchProgressSnapshot? finalProgress = SearchSession.LatestProgress;
+        if (outcome.Completion == SearchCompletionKind.Cancelled)
+        {
+            return new CombatSearchRun(in startRoot, searchCase, outcome, null, null, null,
+                finalProgress, Environment.TickCount64, tier, profile, threads, [.. memberRuns],
+                null, null) { RequestPlan = plan };
+        }
         if (outcome.Beam is not { } beam)
         {
             string status = outcome.FailureStatus.Length > 0 ? outcome.FailureStatus : "failed";

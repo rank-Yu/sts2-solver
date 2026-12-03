@@ -267,7 +267,7 @@ public static partial class Kernel
     /// pile (<c>MoveToHand</c>, <c>MoveToDrawTop</c>): each card moves in selection order, with no hook
     /// in between; a Top insertion leaves the last selected card on top.
     /// </summary>
-    public static void MoveSelected(ref Battle battle, Pile from, scoped ReadOnlySpan<int> selected, Pile to,
+    public static void MoveSelected(ref Battle battle, Rules rules, Pile from, scoped ReadOnlySpan<int> selected, Pile to,
         PilePosition position)
     {
         if (selected.IsEmpty || IsEnding(battle) || battle.Player.IsDead)
@@ -275,7 +275,7 @@ public static partial class Kernel
         Span<SelectedCard> cards = stackalloc SelectedCard[selected.Length];
         SnapshotSelected(battle, from, selected, cards);
         for (int index = 0; index < cards.Length; index++)
-            MoveCard(ref battle, from, LocateSelected(battle, from, cards, index), to, position);
+            MoveCard(ref battle, rules, from, LocateSelected(battle, from, cards, index), to, position);
     }
 
     /// <summary>

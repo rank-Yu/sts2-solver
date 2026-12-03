@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "draw-offclass-shoot",
+  "characterId": "DEFECT",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "ARROWSLOT3",
+  "preserveNativeCombatStateForTest": true,
+  "clearRunDeck": true,
+  "ownedLoadoutForTest": {
+    "hp": 90,
+    "maxHp": 90,
+    "gold": 0
+  },
+  "runCards": [
+    {
+      "cardId": "DEFEND_DEFECT",
+      "count": 10
+    },
+    {
+      "cardId": "HOBBLING_SHOT"
+    }
+  ],
+  "cards": []
+}

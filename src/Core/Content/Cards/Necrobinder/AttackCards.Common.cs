@@ -173,7 +173,7 @@ public sealed class Graveblast : CardDef
             return;
         }
         if (chosen > 0)
-            Kernel.MoveSelected(ref x.B, Pile.Discard, selected[..chosen], Pile.Hand,
+            Kernel.MoveSelected(ref x.B, x.R, Pile.Discard, selected[..chosen], Pile.Hand,
                 PilePosition.Bottom);
     }
 }

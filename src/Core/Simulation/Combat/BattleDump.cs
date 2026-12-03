@@ -188,6 +188,9 @@ public static class BattleDump
             Add(records, prefix + ".Aux1", power.Aux1, offset + FieldOffset<Power>(nameof(Power.Aux1)));
         }
 
+        Add(records, "Fool.ArrowCount", battle.Fool.ArrowCount,
+            FieldOffset(nameof(Battle.Fool)) + FieldOffset<FoolState>(nameof(FoolState.ArrowCount)));
+
         int relicOffset = FieldOffset(nameof(Battle.RelicStates));
         for (int index = 0; index < battle.RelicStateCount; index++)
         {

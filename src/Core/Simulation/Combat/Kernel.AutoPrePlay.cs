@@ -146,7 +146,7 @@ public static partial class Kernel
             if (x.B.DrawCount == 0)
                 break;
             Card card = Piles.At(ref x.B, Pile.Draw, 0);
-            Piles.MoveToEnd(ref x.B, Pile.Draw, 0, Pile.Play);
+            MoveToPlay(ref x, Pile.Draw, 0);
             captured[moved++] = card;
         }
         if (moved == 0)

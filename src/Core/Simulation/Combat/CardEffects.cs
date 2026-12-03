@@ -415,7 +415,7 @@ public static class CardEffects
             }
             if (index < 0)
                 throw new UnsupportedException("移动手牌时目标牌已不在手牌。");
-            if (!Kernel.MoveCard(ref x.B, Pile.Hand, index, Pile.Draw))
+            if (!Kernel.MoveCard(ref x.B, x.R, Pile.Hand, index, Pile.Draw))
                 return;
         }
     }

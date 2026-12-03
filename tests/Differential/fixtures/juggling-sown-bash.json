@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "juggling-sown-bash",
+  "characterId": "IRONCLAD",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "BASHCHECK",
+  "clearPlayerPiles": true,
+  "initialPlayerEnergy": 10,
+  "enemyCurrentHp": 150,
+  "cards": [
+    {
+      "cardId": "JUGGLING",
+      "pile": "Hand",
+      "count": 1
+    },
+    {
+      "cardId": "STRIKE_IRONCLAD",
+      "pile": "Hand",
+      "count": 1
+    },
+    {
+      "cardId": "STRIKE_IRONCLAD",
+      "pile": "Hand",
+      "count": 1
+    },
+    {
+      "cardId": "BASH",
+      "pile": "Hand",
+      "count": 1,
+      "enchantmentId": "SOWN",
+      "enchantmentAmount": 1
+    }
+  ]
+}

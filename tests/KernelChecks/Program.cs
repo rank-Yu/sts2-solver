@@ -4952,10 +4952,10 @@ public sealed class KsScrapeDrawRelic : RelicDef
                 Kernel.AutoPlay(ref x, Pile.Hand, drawnPosition);
                 break;
             case KsScrapeDrawMode.MoveToDrawBottom:
-                Kernel.MoveCard(ref x.B, Pile.Hand, drawnPosition, Pile.Draw, PilePosition.Bottom);
+                Kernel.MoveCard(ref x.B, x.R, Pile.Hand, drawnPosition, Pile.Draw, PilePosition.Bottom);
                 break;
             case KsScrapeDrawMode.MoveToDiscardTop:
-                Kernel.MoveCard(ref x.B, Pile.Hand, drawnPosition, Pile.Discard, PilePosition.Top);
+                Kernel.MoveCard(ref x.B, x.R, Pile.Hand, drawnPosition, Pile.Discard, PilePosition.Top);
                 break;
             case KsScrapeDrawMode.MakeFree:
                 card.BaseCost = 0;

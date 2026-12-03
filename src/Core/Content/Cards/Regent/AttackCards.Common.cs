@@ -142,7 +142,7 @@ public sealed class PhotonCut : CardDef
         {
             return;
         }
-        Kernel.MoveSelected(ref x.B, Pile.Hand, selected[..chosen], Pile.Draw,
+        Kernel.MoveSelected(ref x.B, x.R, Pile.Hand, selected[..chosen], Pile.Draw,
             PilePosition.Top);
     }
 }

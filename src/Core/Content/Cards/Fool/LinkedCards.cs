@@ -172,7 +172,7 @@ public sealed class WhistlingArrows : CardDef
     {
         if (arrow < 0) return;
         Pile pile = Piles.PileOf(x.B, self.Index, out int index);
-        if (pile == Pile.Discard) Kernel.MoveCard(ref x.B, pile, index, Pile.Hand, PilePosition.Bottom);
+        if (pile == Pile.Discard) Kernel.MoveCard(ref x.B, x.R, pile, index, Pile.Hand, PilePosition.Bottom);
     }
 }
 
@@ -243,7 +243,7 @@ internal static class FoolChoices
         Span<int> selected = stackalloc int[1];
         ChoiceEffect effect = to == Pile.Hand ? ChoiceEffect.MoveToHand : ChoiceEffect.MoveToDrawTop;
         if (!Kernel.ChooseCards(ref x, effect, from, options[..count], 1, selected, out int chosen)) return;
-        Kernel.MoveSelected(ref x.B, from, selected[..chosen], to,
+        Kernel.MoveSelected(ref x.B, x.R, from, selected[..chosen], to,
             to == Pile.Hand ? PilePosition.Bottom : PilePosition.Top);
     }
 }

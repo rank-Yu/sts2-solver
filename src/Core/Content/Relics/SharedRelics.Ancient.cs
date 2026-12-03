@@ -955,6 +955,6 @@ public sealed class JeweledMask : RelicDef
         int position = candidates[pick];
         ref Card selected = ref x.B.Cards[drawStart + position];
         Kernel.MakeFreeThisCombat(x.R, ref selected);
-        Kernel.MoveCard(ref x.B, Pile.Draw, position, Pile.Hand, PilePosition.Bottom);
+        Kernel.MoveCard(ref x.B, x.R, Pile.Draw, position, Pile.Hand, PilePosition.Bottom);
     }
 }

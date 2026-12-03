@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "เล่นการ์ดไป [b]{0}[/b] ใบ เทิร์นหรือการต่อสู้จบลงระหว่างเล่นตามแผน",
   "ui.played_cards_and_submitted_end_turn": "เล่นการ์ดไป [b]{0}[/b] ใบและส่งคำสั่งจบเทิร์นแล้ว",
   "ui.planned_through_turn": "วางแผนผ่านเทิร์นการต่อสู้ {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "การต่อสู้ครั้งนี้สูญเสีย HP อย่างมาก เพื่อผลลัพธ์ที่ดีกว่า ให้ลองสูงหรือสูงมากในการตั้งค่า > ประสิทธิภาพ คลิกเพื่อยกเลิกอย่างถาวร",
   "ui.solver_memory_monitor": "มอนิเตอร์หน่วยความจำของโซลเวอร์",
   "ui.turn_live_check_predicts_death": "เทิร์น {0}: ตรวจสอบแล้วคาดว่าจะตาย",
   "ui.turn_live_check_predicts_higher_hp_loss": "เทิร์น {0}: ตรวจสอบแล้วคาดว่าจะเสียพลังชีวิตมากขึ้น",

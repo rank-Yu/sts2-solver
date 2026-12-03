@@ -144,7 +144,6 @@ internal static class SearchSession
     /// pacer is added only to the in-memory solve copy, never to the encoded SREQ.
     /// </summary>
     public static async Task<SearchRunResult> RunAsync(
-        NGame host,
         string root,
         SearchCase searchCase,
         bool deterministic,
@@ -211,7 +210,9 @@ internal static class SearchSession
 
             while (!worker.IsCompleted)
             {
-                await CombatFrameWaiter.NextFrameAsync(host);
+                // Quick reload can destroy the old scene before it emits another frame.
+                // Resume on the game synchronization context when the worker exits or sampling is due.
+                await Task.WhenAny(worker, Task.Delay(16));
                 SampleMemory(ref managedPeak, ref workingSetPeak);
                 if (cancelAfterMilliseconds is { } limit
                     && elapsed.ElapsedMilliseconds >= limit

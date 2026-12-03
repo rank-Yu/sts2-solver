@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "[b]{0}[/b] Karten gespielt. Der Zug oder Kampf endete während der Ausführung.",
   "ui.played_cards_and_submitted_end_turn": "[b]{0}[/b] Karten gespielt und Zugende ausgelöst.",
   "ui.planned_through_turn": "Geplant bis zur Kampfrunde {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Dieser Kampf hat einen erheblichen HP-Verlust zur Folge. Um ein besseres Ergebnis zu erzielen, versuchen Sie es unter „Einstellungen“ > „Leistung“ mit „Hoch“ oder „Sehr hoch“. Klicken Sie hier, um den Eintrag dauerhaft zu schließen.",
   "ui.solver_memory_monitor": "Solver-Speichermonitor",
   "ui.turn_live_check_predicts_death": "Zug {0}: Die Prüfung sagt den Tod voraus",
   "ui.turn_live_check_predicts_higher_hp_loss": "Zug {0}: Die Prüfung erwartet höheren LP-Verlust",

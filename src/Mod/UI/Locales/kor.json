@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "카드 [b]{0}[/b]장을 사용했습니다. 실행 중 턴 또는 전투가 끝났습니다.",
   "ui.played_cards_and_submitted_end_turn": "카드 [b]{0}[/b]장을 사용하고 턴 종료를 요청했습니다.",
   "ui.planned_through_turn": "턴 {0}를 통한 계획",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "이 싸움에는 상당한 HP 손실이 있습니다. 더 나은 결과를 얻으려면 설정 > 성능에서 높음 또는 매우 높음을 시도해 보세요. 영구적으로 해제하려면 클릭하세요.",
   "ui.solver_memory_monitor": "솔버 메모리 모니터",
   "ui.turn_live_check_predicts_death": "{0}턴: 재확인 결과 사망 예상",
   "ui.turn_live_check_predicts_higher_hp_loss": "{0}턴: 재확인 결과 체력 손실 증가 예상",

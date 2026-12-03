@@ -1,9 +1,5 @@
-// Search-limit and significant-damage hints ported from CombatSolver src/UI/SolverOverlay.cs
-// (CreatePerformanceHint, SetPerformanceHintVisible) at 5c773caa
-// (MIT License, Copyright (c) 2026 Torch1230 and contributors). The novelty portfolio, SpeedX and
-// Boss HP hints are not ported. The original theft buttons in the footer (保牌/保钱, 放走) become a
-// notice bar under the header with one button that switches this combat's theft policy. The
-// significant-damage hint and the theft bar are hidden while the settings page is shown.
+// Theft controls adapted from CombatSolver src/UI/SolverOverlay.cs at 5c773caa
+// (MIT License, Copyright (c) 2026 Torch1230 and contributors).
 using Godot;
 using Sts2Solver.Import;
 
@@ -11,9 +7,6 @@ namespace Sts2Solver;
 
 internal sealed partial class SolverOverlay
 {
-    private const int SignificantBattleHpLossThreshold = 8;
-    private Button? _performanceHintButton;
-    private bool _performanceHintWanted;
     private PanelContainer? _theftNotice;
     private Label? _theftNoticeLabel;
     private Button? _theftNoticeButton;
@@ -86,64 +79,19 @@ internal sealed partial class SolverOverlay
     private void ApplyNoticeVisibility()
     {
         bool settingsShown = _settingsVisible && !_collapsed;
-        bool changed = false;
-        bool theft = _theftApplicable && !settingsShown;
-        if (_theftNotice != null && _theftNotice.Visible != theft)
+        bool visible = _theftApplicable && !settingsShown;
+        if (_theftNotice != null && _theftNotice.Visible != visible)
         {
-            _theftNotice.Visible = theft;
-            changed = true;
-        }
-        bool hint = _performanceHintWanted && SolverSettings.Current.Ui.ShowBattleDamagePerformanceHint
-            && !settingsShown;
-        if (_performanceHintButton != null && _performanceHintButton.Visible != hint)
-        {
-            _performanceHintButton.Visible = hint;
-            changed = true;
-        }
-        if (changed)
+            _theftNotice.Visible = visible;
             QueueLayout();
+        }
     }
 
-    private Control CreatePerformanceHint()
-    {
-        _performanceHintButton = SolverUiTokens.CreateButton(
-            SolverText.Get("ui.this_fight_has_substantial_hp_loss_for_a_better_result"),
-            SolverButtonStyle.Secondary);
-        _performanceHintButton.Name = "PerformanceHint";
-        _performanceHintButton.Visible = false;
-        _performanceHintButton.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        _performanceHintButton.CustomMinimumSize = new Vector2(0, 44);
-        _performanceHintButton.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _performanceHintButton.AddThemeStyleboxOverride("normal", CreateNoticeBox());
-        _performanceHintButton.AddThemeStyleboxOverride("hover", CreateNoticeBox(hover: true));
-        _performanceHintButton.Pressed += DismissPerformanceHint;
-        return _performanceHintButton;
-    }
-
-    private static StyleBoxFlat CreateNoticeBox(bool hover = false)
+    private static StyleBoxFlat CreateNoticeBox()
         => SolverUiTokens.CreateBox(
-            hover ? SolverUiTokens.Palette.SurfaceHover : SolverUiTokens.Palette.SurfaceRaised,
-            hover ? SolverUiTokens.Palette.Border : SolverUiTokens.Palette.BorderSubtle,
+            SolverUiTokens.Palette.SurfaceRaised,
+            SolverUiTokens.Palette.BorderSubtle,
             SolverUiTokens.Radius.Small,
             SolverUiTokens.Spacing.Md,
             SolverUiTokens.Spacing.Xxs);
-
-    private void DismissPerformanceHint()
-    {
-        SolverSettings.Update(current => current with
-        {
-            Ui = current.Ui with { ShowBattleDamagePerformanceHint = false },
-        });
-        SetPerformanceHintVisible(false);
-        ModLog.Info("[Sts2Solver] UI_ACTION action=performance_hint_dismissed");
-    }
-
-    private void SetPerformanceHintVisible(bool visible)
-    {
-        _performanceHintWanted = visible;
-        ApplyNoticeVisibility();
-    }
-
-    private static bool IsSignificantBattleHpLoss(bool known, int hpLost)
-        => known && hpLost >= SignificantBattleHpLossThreshold;
 }

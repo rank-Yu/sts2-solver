@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Zagrane karty: [b]{0}[/b]. Tura lub walka zakończyła się w trakcie wykonywania planu.",
   "ui.played_cards_and_submitted_end_turn": "Zagrane karty: [b]{0}[/b]. Wydano polecenie zakończenia tury.",
   "ui.planned_through_turn": "Planowane poprzez turę walki {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Ta walka wiąże się ze znaczną utratą HP. Aby uzyskać lepszy wynik, wypróbuj opcję Wysoki lub Bardzo wysoki w Ustawieniach > Wydajność. Kliknij, aby trwale zamknąć.",
   "ui.solver_memory_monitor": "Monitor pamięci solwera",
   "ui.turn_live_check_predicts_death": "Tura {0}: kontrola przewiduje śmierć",
   "ui.turn_live_check_predicts_higher_hp_loss": "Tura {0}: kontrola przewiduje większą utratę zdrowia",

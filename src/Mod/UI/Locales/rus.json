@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Разыграно карт: [b]{0}[/b]. Ход или бой завершился во время выполнения плана.",
   "ui.played_cards_and_submitted_end_turn": "Разыграно карт: [b]{0}[/b]. Отправлена команда завершить ход.",
   "ui.planned_through_turn": "Планируется боевой поворот {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Этот бой приводит к значительной потере HP. Для лучшего результата попробуйте «Высокий» или «Очень высокий» в меню «Настройки» > «Производительность». Нажмите, чтобы закрыть навсегда.",
   "ui.solver_memory_monitor": "Монитор памяти решателя",
   "ui.turn_live_check_predicts_death": "Ход {0}: проверка предсказывает гибель",
   "ui.turn_live_check_predicts_higher_hp_loss": "Ход {0}: проверка предсказывает потерю большего числа ОЗ",

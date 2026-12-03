@@ -3198,6 +3198,38 @@ static void CheckPrKernel()
     Check(battle.RelicState(rules, 0).Counter == 1, "PaelsEye 的 AfterTakingExtraTurn 应置为已用");
     Check(battle.Side == Side.Player, "额外回合应直接开始新的玩家回合");
 
+    // Killing the last Dampen caster during the first exhaust restores the second card's
+    // upgrade in place. Pael's Eye still exhausts that same card.
+    Registry.TryMonster("MAGI_KNIGHT", out ushort magiKnight);
+    Registry.TryMonster("NIBBIT", out ushort survivingMonster);
+    Registry.TryRelic("CHARONS_ASHES", out ushort ashes);
+    builder.SetMonster(0, SpawnMonsterRules(magiKnight));
+    builder.SetMonster(1, SpawnMonsterRules(survivingMonster));
+    builder.SetRelicVars(ashes, [3m]);
+    builder.SetCard(strike, 1, rules.Card(strike, 0));
+    Rules exhaustRules = builder.Build();
+    Battle hand = SpawnBattle();
+    hand.Enemies[1] = hand.Enemies[0];
+    hand.Enemies[1].Rules = 1;
+    hand.Enemies[1].CombatId = 2;
+    hand.Enemies[0].MonsterId = magiKnight;
+    hand.Enemies[0].Creature.CurrentHp = 1;
+    hand.EnemyCount = hand.RosterCount = 2;
+    hand.Roster[1] = 1;
+    hand.SetCounter(Counter.DampenCasterMask, 1);
+    TestRelics.Set(ref hand, ref exhaustRules, new Relic { Id = paelsEye, Aux = 1 },
+        new Relic { Id = ashes });
+    Piles.Append(ref hand, Pile.Hand, Kernel.CreateCard(exhaustRules, strike));
+    Card weakened = Kernel.CreateCard(exhaustRules, strike);
+    weakened.DampenOriginalUpgrade = 2;
+    Piles.Append(ref hand, Pile.Hand, weakened);
+    Exec exhaust = new(ref hand, exhaustRules, PlayerAction.EndTurn());
+    Registry.Relic(paelsEye).BeforeSideTurnEndEarly(ref exhaust, default, Side.Player,
+        Kernel.ParticipantMask(Limits.PlayerOwner));
+    Check(hand.HandCount == 0 && hand.ExhaustCount == 2
+        && Piles.At(ref hand, Pile.Exhaust, 1).Upgrade == 1,
+        "帕尔之眼应消耗在结算中恢复升级的原牌");
+
     // PaelsLegion doubles a card's block while the cooldown is down; the root flag replaces the
     // identity-content gate that used to skip the changed-block listener pass entirely.
     Registry.TryRelic("PAELS_LEGION", out ushort paelsLegion);

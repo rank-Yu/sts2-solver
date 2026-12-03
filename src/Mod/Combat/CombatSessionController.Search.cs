@@ -232,11 +232,33 @@ internal static partial class CombatSessionController
         _trackerSeeded = true;
     }
 
+    // Old and replacement portfolios share the worker and progress channel until teardown finishes.
+    private static readonly SemaphoreSlim PortfolioSlot = new(1, 1);
+    private static CombatSearchSession? _portfolioOwner;
+
+    private static async Task<CombatSearchRun> RunPortfolioAsync(CombatSearchSession session,
+        Func<Task<CombatSearchRun>> start)
+    {
+        CancellationToken token = session.Cancellation.Token;
+        await PortfolioSlot.WaitAsync(token);
+        try
+        {
+            token.ThrowIfCancellationRequested();
+            _portfolioOwner = session;
+            return await start();
+        }
+        finally
+        {
+            _portfolioOwner = null;
+            PortfolioSlot.Release();
+        }
+    }
+
     // Pass the session by reference: Battle plus the other call arguments exceeds the CLR's
     // argument size limit. The session owns the immutable root for the whole async search.
-    private static Task<CombatSearchRun> StartSearchRun(NGame host, CombatSearchSession session)
+    private static Task<CombatSearchRun> StartSearchRun(CombatSearchSession session)
     {
-        return CombatSearchRunner.RunAsync(host, _testRoot ?? "manual",
+        return CombatSearchRunner.RunAsync(_testRoot ?? "manual",
                 _rules!, _tracker!, session.State, _player!, session, session.StartTurn, session.Reason,
                 _searchTier, session.PolicyConfiguration,
 #if STS2_SOLVER_TESTING
@@ -249,16 +271,13 @@ internal static partial class CombatSessionController
 
     private static async Task RunSearchAsync(CombatSearchSession session)
     {
-        NGame? host = NGame.Instance;
-        if (host == null)
-            return;
         try
         {
-            CombatSearchRun run = await StartSearchRun(host, session);
-            CombatLogRecorder.RecordSearch(run, setup: false, session.StartTurn,
-                ReasonName(session.Reason), resumed: session.Resume != null);
+            CombatSearchRun run = await RunPortfolioAsync(session, () => StartSearchRun(session));
             if (!ReferenceEquals(_search, session))
                 return;
+            CombatLogRecorder.RecordSearch(run, setup: false, session.StartTurn,
+                ReasonName(session.Reason), resumed: session.Resume != null);
             _search = null;
 #if STS2_SOLVER_TESTING
             LastSearchCaseForTest = run.Case;

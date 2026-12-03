@@ -7,7 +7,6 @@ using Sts2Solver.Import;
 using Sts2Solver.Simulation.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Nodes;
 
 namespace Sts2Solver;
 
@@ -139,18 +138,15 @@ internal static partial class CombatSessionController
     private static async Task RunTurnSetupSearchAsync(CombatSearchSession session,
         SearchCase setupCase, Battle startRoot)
     {
-        NGame? host = NGame.Instance;
-        if (host == null)
-            return;
         try
         {
-            CombatSearchRun run = await CombatSearchRunner.RunSetupAsync(host,
+            CombatSearchRun run = await RunPortfolioAsync(session, () => CombatSearchRunner.RunSetupAsync(
                 _testRoot ?? "turn_setup", _tracker!, session.State, startRoot, setupCase,
-                session.StartTurn, _searchTier, session.Cancellation.Token);
-            CombatLogRecorder.RecordSearch(run, setup: true, session.StartTurn, "turn_setup",
-                resumed: false);
+                session.StartTurn, _searchTier, session.Cancellation.Token));
             if (!ReferenceEquals(_search, session))
                 return;
+            CombatLogRecorder.RecordSearch(run, setup: true, session.StartTurn, "turn_setup",
+                resumed: false);
             _search = null;
 #if STS2_SOLVER_TESTING
             LastSearchCaseForTest = run.Case;

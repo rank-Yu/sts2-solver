@@ -48,7 +48,7 @@ internal sealed class SolverSettingsStore
     }
 
     /// <summary>
-    /// Upgrades schema 6, 7 and 8 files to the current schema. Schema 6 stored the three-position
+    /// Upgrades schemas 6 through 10, removing the retired combat-damage hint preference. Schema 6 stored the three-position
     /// automation mode; later schemas keep only the auto-search switch: Manual becomes off, AutoSearch
     /// and FullAuto become on (executing the whole combat is no longer persisted). Schemas 6 and 7
     /// could force a potion: those directives are dropped and the force-all preset becomes Smart.
@@ -74,11 +74,13 @@ internal sealed class SolverSettingsStore
         }
         if (root is not JsonObject settings
             || settings["schemaVersion"] is not JsonValue version
-            || !version.TryGetValue(out int schema) || schema is not (6 or 7 or 8 or 9))
+            || !version.TryGetValue(out int schema) || schema is < 6 or > 10)
         {
             return json;
         }
         settings["schemaVersion"] = SolverSettingsData.CurrentSchemaVersion;
+        if (settings["ui"] is JsonObject ui)
+            ui.Remove("showBattleDamagePerformanceHint");
         if (schema == 6 && settings["automation"] is JsonObject automation
             && automation["mode"] is JsonValue mode)
         {
@@ -86,7 +88,7 @@ internal sealed class SolverSettingsStore
             automation.Remove("mode");
             automation["autoSearch"] = !string.Equals(value, "Manual", StringComparison.OrdinalIgnoreCase);
         }
-        if (settings["search"] is JsonObject search && search["potions"] is JsonObject potions)
+        if (schema < 10 && settings["search"] is JsonObject search && search["potions"] is JsonObject potions)
         {
             if (schema < 8 && potions["directives"] is JsonArray directives)
             {
@@ -99,7 +101,7 @@ internal sealed class SolverSettingsStore
             // The bulk-command preset left with the bulk buttons; it never reached the search.
             potions.Remove("preset");
         }
-        if (settings["search"] is JsonObject searchSettings
+        if (schema <= 8 && settings["search"] is JsonObject searchSettings
             && searchSettings["ignoreLongTermRewards"] is JsonNode ignored)
         {
             searchSettings.Remove("ignoreLongTermRewards");

@@ -545,7 +545,6 @@ internal sealed partial class SolverSettingsPage : PanelContainer
                     PanelWidth = ui.PanelWidth,
                     PanelHeight = ui.PanelHeight,
                     Opacity = ui.Opacity,
-                    ShowBattleDamagePerformanceHint = ui.ShowBattleDamagePerformanceHint,
                     ShowGuide = ui.ShowGuide,
                 },
             }))

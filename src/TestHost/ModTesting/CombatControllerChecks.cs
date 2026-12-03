@@ -302,6 +302,9 @@ internal static partial class CombatControllerChecks
                 case "combat_log_files":
                     await CombatLogFilesAsync(host, Check, Action);
                     break;
+                case "reload_during_search":
+                    await ReloadDuringSearchAsync(host, Check, Action);
+                    break;
                 case "main_menu_stops_search":
                     await MainMenuStopsSearchAsync(host, Check, Action);
                     break;
@@ -1302,6 +1305,33 @@ internal static partial class CombatControllerChecks
         {
             Directory.Delete(scratch, recursive: true);
         }
+    }
+
+    private static async Task ReloadDuringSearchAsync(NGame host, Check check, Action action)
+    {
+        using SettingsOverride slowTier = SlowSearchTier();
+        check("auto_search", CombatSessionController.LeaveRunForTest(autoSearch: true));
+        await WaitAsync(host, static s => s.IsSearching && SearchSession.IsRunning, 900,
+            "initial search started");
+        CombatState state = CombatManager.Instance.DebugOnlyGetState()!;
+        // Deliver two combat starts on the same game frame, before the old driver can finish.
+        for (int reload = 1; reload <= 2; reload++)
+        {
+            action($"reload_{reload}");
+            SearchSession.OnCombatStarting();
+            CombatSessionController.BeginCombat(state);
+            CombatSessionController.OnCombatBegan(state);
+            CombatSessionController.SetAutoSearch(false, persist: false);
+            CombatSessionController.SetAutoSearch(true, persist: false);
+            check($"queued_{reload}", Snapshot().IsSearching);
+        }
+        await WaitAsync(host, static s => s.Search?.StopCandidateAvailable == true, 900,
+            "replacement search published a route");
+        check("stop_latest", CombatUiCommands.Instance.StopSearch());
+        CombatUiSnapshot stopped = await WaitAsync(host, static s => !s.IsSearching, 300,
+            "replacement search stopped");
+        check("latest_route", stopped.Result != null && stopped.CurrentTurnRouteReady);
+        check("worker_released", !SearchSession.IsRunning);
     }
 
     /// <summary>

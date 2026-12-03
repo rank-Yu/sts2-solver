@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "[b]{0}[/b] kart oynandı. Plan uygulanırken tur veya savaş sona erdi.",
   "ui.played_cards_and_submitted_end_turn": "[b]{0}[/b] kart oynandı ve turu bitirme komutu verildi.",
   "ui.planned_through_turn": "{0} muharebe dönüşü boyunca planlanmıştır",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Bu dövüşte ciddi HP kaybı vardır. Daha iyi bir sonuç için Ayarlar > Performans bölümünde Yüksek veya Çok yüksek'i deneyin. Kalıcı olarak kapatmak için tıklayın.",
   "ui.solver_memory_monitor": "Çözücü hafıza monitörü",
   "ui.turn_live_check_predicts_death": "{0}. tur: kontrol ölüm öngörüyor",
   "ui.turn_live_check_predicts_higher_hp_loss": "{0}. tur: kontrol daha fazla can kaybı öngörüyor",

@@ -96,6 +96,8 @@ internal sealed partial class BeamSolver
             try
             {
                 LayerJob job = new(this, current, next, ended, terminal, contexts, window, count);
+                using CancellationTokenRegistration wakeOnCancel =
+                    _solver._cancellationToken.UnsafeRegister(static state => ((LayerJob)state!).Stop(), job);
                 lock (_gate)
                 {
                     _job = job;
@@ -118,6 +120,7 @@ internal sealed partial class BeamSolver
                     }
                 }
                 job.RethrowFailure();
+                _solver._cancellationToken.ThrowIfCancellationRequested();
             }
             finally
             {

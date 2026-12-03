@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "カードを[b]{0}[/b]枚使用しました。実行中にターンまたは戦闘が終了しました。",
   "ui.played_cards_and_submitted_end_turn": "カードを[b]{0}[/b]枚使用し、ターン終了を指示しました。",
   "ui.planned_through_turn": "ターン{0}を通じて計画",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "この戦闘ではかなりのＨＰが失われる。より良い結果を得るには、[設定] > [パフォーマンス] で [高] または [最高] を試してください。クリックすると完全に閉じられます。",
   "ui.solver_memory_monitor": "ソルバーメモリモニター",
   "ui.turn_live_check_predicts_death": "ターン {0}：再確認で死亡を予測",
   "ui.turn_live_check_predicts_higher_hp_loss": "ターン {0}：再確認でHP損失の増加を予測",

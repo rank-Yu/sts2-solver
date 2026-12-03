@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Carte giocate: [b]{0}[/b]. Il turno o il combattimento è terminato durante l’esecuzione.",
   "ui.played_cards_and_submitted_end_turn": "Carte giocate: [b]{0}[/b]. È stato dato il comando di fine turno.",
   "ui.planned_through_turn": "Pianificato durante il turno di combattimento {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Questo combattimento comporta una sostanziale perdita di HP. Per un risultato migliore, prova Alto o Molto alto in Impostazioni > Prestazioni. Fare clic per eliminare definitivamente.",
   "ui.solver_memory_monitor": "Monitoraggio della memoria del risolutore",
   "ui.turn_live_check_predicts_death": "Turno {0}: il controllo prevede la morte",
   "ui.turn_live_check_predicts_higher_hp_loss": "Turno {0}: il controllo prevede una perdita di PV maggiore",

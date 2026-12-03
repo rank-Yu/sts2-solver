@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Cartes jouées : [b]{0}[/b]. Le tour ou le combat s’est terminé pendant l’exécution.",
   "ui.played_cards_and_submitted_end_turn": "Cartes jouées : [b]{0}[/b]. La fin du tour a été demandée.",
   "ui.planned_through_turn": "Planifié pendant le tour de combat {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Ce combat entraîne une perte de PV importante. Pour un meilleur résultat, essayez Élevé ou Très élevé dans Paramètres > Performances. Cliquez pour rejeter définitivement.",
   "ui.solver_memory_monitor": "Moniteur de mémoire du solveur",
   "ui.turn_live_check_predicts_death": "Tour {0} : la vérification prévoit la mort",
   "ui.turn_live_check_predicts_higher_hp_loss": "Tour {0} : la vérification prévoit une perte de PV plus élevée",

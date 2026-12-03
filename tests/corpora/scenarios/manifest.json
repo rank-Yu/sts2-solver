@@ -284,6 +284,12 @@
       "english": true
     },
     {
+      "id": "reload_during_search",
+      "scenario": "reload_during_search",
+      "group": "controller",
+      "threads": 8
+    },
+    {
       "id": "main_menu_stops_search",
       "scenario": "main_menu_stops_search",
       "group": "controller"

@@ -167,12 +167,13 @@ public sealed class FairyInABottle : PotionDef
         if (freeFromEntropic)
             x.B.SetCounter(Counter.EntropicFreePotionMask, freeMask & ~slotBit);
         ushort storedPotion = x.B.Potions[self.Index];
-        if (storedPotion != x.R.RootPotion(self.Index))
+        if (!x.B.HoldsOriginalPotion(self.Index, x.R.RootPotion(self.Index)))
         {
             x.B.AddCounter(Counter.GeneratedPotionUseCount, 1);
             Kernel.RecordGeneratedPotionStrategicCost(ref x.B,
                 freeFromEntropic ? 0 : x.R.Potion((ushort)(storedPotion - 1)).StrategicCost, automatic: true);
         }
+        x.B.SameTypeRefillMask &= (ushort)~slotBit;
         x.B.Potions[self.Index] = 0;
         x.B.AddCounter(Counter.AutomaticPotionUseCount, 1);
         decimal amount = Math.Max(1m, x.B.Creature(creature).MaxHp * 0.3m);

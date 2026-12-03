@@ -48,6 +48,9 @@ Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle
     "HandCount 偏移");
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.MaxHandSize)) == 42,
     "MaxHandSize 偏移");
+Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.SameTypeRefillMask))
+    + sizeof(ushort) == (int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.DecimalVars)),
+    "同种补瓶标记应占用原有的两字节对齐空间");
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.DetachedCards)) == 52,
     "DetachedCards 偏移");
 Check((int)System.Runtime.InteropServices.Marshal.OffsetOf<Battle>(nameof(Battle.DecimalVars)) == 192,
@@ -1181,6 +1184,21 @@ static void CheckMbKernel(Rules battleRules)
     // EntropicBrew: out-of-combat pool generation fills an open slot with freeFromEntropic set; using
     // that generated potion records one generated use and clears the slot's free bit.
     Rules rules = MbPotionRules();
+    Rules refillRules = MbPotionRules(startWithFire: true);
+    ushort fireId = (ushort)(refillRules.RootPotion(0) - 1);
+    foreach (bool free in new[] { false, true })
+    {
+        Battle refill = NewBattle();
+        refill.PotionSlotCount = 1;
+        refill.Potions[0] = (ushort)(fireId + 1);
+        Kernel.Step(ref refill, PlayerAction.UsePotion(0, 2), refillRules, out _);
+        Check(Kernel.TryProcurePotion(ref refill, refillRules, fireId, free), "原槽应能重新获得同种药水");
+        Check(!refill.HoldsOriginalPotion(0, refillRules.RootPotion(0)), "补回同种药水不能抵消第一瓶的门槛");
+        Kernel.Step(ref refill, PlayerAction.UsePotion(0, 2), refillRules, out _);
+        Check(refill.SameTypeRefillMask == 0 && refill.Counter(Counter.GeneratedPotionUseCount) == 1
+            && refill.Counter(Counter.GeneratedPotionStrategicCost) == (free ? 0 : 9),
+            "同种补充药水应独立计次并按来源计价");
+    }
     Check(Registry.TryPotion("ENTROPIC_BREW", out ushort brew), "缺少 ENTROPIC_BREW");
     Check(Registry.TryPotion("FIRE_POTION", out ushort fire), "缺少 FIRE_POTION");
     Battle potionBattle = NewBattle();
@@ -1228,7 +1246,7 @@ static void CheckMbKernel(Rules battleRules)
 
 }
 
-static Rules MbPotionRules()
+static Rules MbPotionRules(bool startWithFire = false)
 {
     RulesDraft builder = new() { BaseMaxEnergy = 3, HasEncounter = true, BaseOrbSlotCount = 0 };
     Check(Registry.TryPotion("ENTROPIC_BREW", out ushort brew), "缺少 ENTROPIC_BREW");
@@ -1245,7 +1263,7 @@ static Rules MbPotionRules()
     });
     builder.SetPotionPool([fire]);
     builder.SetOutOfCombatPotionPool([fire]);
-    builder.SetRootPotion(0, brew);
+    builder.SetRootPotion(0, startWithFire ? fire : brew);
     Rules built = builder.Build();
     return built;
 }

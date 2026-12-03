@@ -41,6 +41,7 @@ internal static class NativeEffectChecks
         tracker.Observe(current);
         Console.WriteLine($"NATIVE_EFFECT_ROOT scenario={request.ScenarioId} potion_slots={current.PotionSlotCount}");
         SearchCase? initialGoldRequest = null;
+        SearchCase? potionLedgerRequest = null;
         foreach (string command in commands)
         {
             string[] fields = command.Split(':');
@@ -99,6 +100,21 @@ internal static class NativeEffectChecks
                     || fresh.Options.Scorer!.Features(current, 0).LosesEncounterGold != lost
                     || initialGoldRequest.Options.Scorer!.Features(current, 0).LosesEncounterGold != lost)
                     throw new InvalidDataException($"Gremlin encounter gold: native={nativePercent}%, expected={percent}%.");
+            }
+            else if (fields is ["bottle", var slotText, var expectedPotion])
+            {
+                int slot = int.Parse(slotText, CultureInfo.InvariantCulture);
+                string? observed = player.GetPotionAtSlotIndex(slot)?.Id.Entry;
+                if (observed != expectedPotion)
+                    throw new InvalidDataException($"Slot {slot}: expected {expectedPotion}, got {observed}.");
+            }
+            else if (fields is ["potion-ledger", var count, var price])
+            {
+                potionLedgerRequest ??= Compile();
+                var usage = potionLedgerRequest.Options.Scorer!.MeasurePotions(current);
+                if (usage.UseCount != int.Parse(count, CultureInfo.InvariantCulture)
+                    || usage.ExplicitStrategicCost != int.Parse(price, CultureInfo.InvariantCulture))
+                    throw new InvalidDataException($"Potion ledger: {usage}.");
             }
             else if (fields is ["potion-win", var bottles])
             {

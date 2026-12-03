@@ -86,7 +86,7 @@ internal sealed class NativePilotHost(
                 .AsTask().GetAwaiter().GetResult();
             BeamResult beam = outcome.Beam ?? throw new InvalidDataException(
                 $"search {outcome.FailureStatus}: {outcome.FailureError}");
-            ReplayedRoute route = ReplayedRoute.Build(_current, rules, beam.BestRoute,
+            ReplayedRoute route = ReplayedRoute.Build(_current, searchCase.Rules, beam.BestRoute,
                 beam.BestIsVictory);
             return ValueTask.FromResult(new CombatPilotSearch(route, "ok", outcome.ElapsedMs,
                 outcome.TotalExpandedNodes, beam.BestRoute.Length,

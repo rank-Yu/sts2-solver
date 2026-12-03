@@ -146,7 +146,7 @@ internal static class CombatSearchRunner
         ReplayedRoute route;
         try
         {
-            route = ReplayedRoute.Build(session.Root, rules, beam.BestRoute, beam.BestIsVictory);
+            route = ReplayedRoute.Build(session.Root, searchCase.Rules, beam.BestRoute, beam.BestIsVictory);
         }
         catch (InvalidDataException error)
         {
@@ -255,7 +255,6 @@ internal static class CombatSearchRunner
     internal static async Task<CombatSearchRun> RunSetupAsync(
         NGame host,
         string root,
-        Rules rules,
         LiveCombatTracker tracker,
         CombatState combat,
         Battle startRoot,
@@ -327,7 +326,7 @@ internal static class CombatSearchRunner
         ReplayedRoute route;
         try
         {
-            route = ReplayedRoute.Build(in searchCase.Battles[beam.BestRootIndex], rules,
+            route = ReplayedRoute.Build(in searchCase.Battles[beam.BestRootIndex], searchCase.Rules,
                 beam.BestRoute, beam.BestIsVictory);
         }
         catch (InvalidDataException error)

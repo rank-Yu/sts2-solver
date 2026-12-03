@@ -145,7 +145,7 @@ internal static partial class CombatSessionController
         try
         {
             CombatSearchRun run = await CombatSearchRunner.RunSetupAsync(host,
-                _testRoot ?? "turn_setup", _rules!, _tracker!, session.State, startRoot, setupCase,
+                _testRoot ?? "turn_setup", _tracker!, session.State, startRoot, setupCase,
                 session.StartTurn, _searchTier, session.Cancellation.Token);
             CombatLogRecorder.RecordSearch(run, setup: true, session.StartTurn, "turn_setup",
                 resumed: false);

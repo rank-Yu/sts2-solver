@@ -1731,7 +1731,7 @@ internal sealed partial class BeamSolver
         ushort stored = battle.Potions[slot];
         if (stored == 0 || !policy.AllowsExplicitUse(slot, (ushort)(stored - 1)))
             return false;
-        return battle.PlayerTurn <= _openingPotionTurn || _openingOnlyRootPotion[slot] != stored;
+        return battle.PlayerTurn <= _openingPotionTurn || !battle.HoldsOriginalPotion(slot, _openingOnlyRootPotion[slot]);
     }
 
     /// <summary>

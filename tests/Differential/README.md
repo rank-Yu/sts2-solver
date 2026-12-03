@@ -440,3 +440,7 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 出牌回调生成手牌后，同名卡监听仍按原实例各结算一次；WitheringPresence 不能让两张 Pinpoint 的减费串到同一张上：
 
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/card-listener-generated-hand.json random:1300285:100
+
+检查随机能力牌、其施加的能力以及后续生成的牌和卡池，同时覆盖战斗开始和前缀重放两种规则导入路径：
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/abundance-generation-closure.json generation-closure

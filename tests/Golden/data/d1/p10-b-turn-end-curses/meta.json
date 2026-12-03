@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p10-b-turn-end-curses",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p10-b-turn-end-curses.json\u0022}",
-  "rulesSha256": "20511aa494bdff70fe322087bfdad0cc8af27a16980452dc4b0caca0f12a5061",
+  "rulesSha256": "528b77802b2638fcbb55de04edfa0ac3f2e17abe8dd8f8090762a896eeba8b80",
   "counts": {
     "roots": 1,
     "k1": 1,

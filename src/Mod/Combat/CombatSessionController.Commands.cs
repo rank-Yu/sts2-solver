@@ -428,50 +428,53 @@ internal static partial class CombatSessionController
         return true;
     }
 
-    internal static bool SetAllPotionDirectives(SolverPotionMode mode)
+    /// <summary>Switches every potion type to a 用药门槛 preset, dropping single-type thresholds.</summary>
+    internal static bool SetPotionThresholdPreset(SearchPotionThresholdPreset preset)
     {
         RequireMainThread();
-        if (!Enum.IsDefined(mode))
+        if (!Enum.IsDefined(preset))
             return false;
-        if (!TryCollectSearchablePotions(out List<(int Slot, string PotionId)> searchable))
-            return false;
-        SolverSettingsData current = SolverSettings.Current;
-        SolverPotionSettings potions = current.Search.Potions;
-        foreach ((int slot, string potionId) in searchable)
-            potions = potions.ApplyDirective(slot, potionId, mode);
-        SolverPotionPreset preset = mode switch
-        {
-            SolverPotionMode.Disabled => SolverPotionPreset.ProtectAll,
-            _ => SolverPotionPreset.Smart,
-        };
-        potions = potions with { Preset = preset };
+        SolverPotionSettings current = SolverSettings.Current.Search.Potions;
+        if (current.ThresholdPreset == preset && current.Thresholds.Count == 0)
+            return true;
         if (!SolverSettings.Update(settings => settings with
             {
-                Search = settings.Search with { Potions = potions },
+                Search = settings.Search with
+                {
+                    Potions = settings.Search.Potions.ApplyThresholdPreset(preset),
+                },
             }))
         {
             return false;
         }
-        StrategySettingsChanged($"potions all={mode} count={searchable.Count}");
+        StrategySettingsChanged($"potion_threshold_preset={preset}");
         return true;
     }
 
-    private static bool TryCollectSearchablePotions(
-        out List<(int Slot, string PotionId)> searchable)
+    /// <summary>Sets the 用药门槛 of one potion type; free potions have none to set.</summary>
+    internal static bool SetPotionThreshold(string potionId, int value)
     {
-        searchable = [];
-        if (_state == null || _player == null)
-            return false;
-        for (int slot = 0; slot < _player.PotionSlots.Count; slot++)
+        RequireMainThread();
+        if (string.IsNullOrEmpty(potionId) || !Registry.TryPotion(potionId, out _)
+            || value is < PotionThresholds.Minimum or > PotionThresholds.Maximum
+            || PotionThresholds.IsFree(potionId, _player))
         {
-            if (_player.GetPotionAtSlotIndex(slot) is not { } potion)
-                continue;
-            if (!Registry.TryPotion(potion.Id.Entry, out ushort id))
-                return false;
-            if (!Registry.Potion(id).Searchable)
-                continue;
-            searchable.Add((slot, potion.Id.Entry));
+            return false;
         }
+        SolverPotionSettings current = SolverSettings.Current.Search.Potions;
+        if (PotionThresholds.Resolve(potionId, _player, current.ThresholdPreset, current.Thresholds) == value)
+            return true;
+        if (!SolverSettings.Update(settings => settings with
+            {
+                Search = settings.Search with
+                {
+                    Potions = settings.Search.Potions.ApplyThreshold(potionId, value),
+                },
+            }))
+        {
+            return false;
+        }
+        StrategySettingsChanged($"potion_threshold potion={potionId} value={value}");
         return true;
     }
 

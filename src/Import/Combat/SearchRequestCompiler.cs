@@ -232,6 +232,9 @@ internal static class SearchRequestCompiler
                 $"至亮之焰最大生命消耗上限必须在 0..1000 或 null：{policy.BrightestFlameMaxHpLossLimit}");
         }
 
+        // The request carries the player's 用药门槛 in both cost tables: the belt's in the score rules and
+        // generated potions' in the rule table.
+        rules = PotionThresholds.Apply(rules, player, policy);
         Scorer scorer = EvaluationConfigCompiler.CompileScorer(
             state, player, rules, evaluationRoot, policy, facts);
         BoundFeatures bound = EvaluationConfigCompiler.CompileBound(

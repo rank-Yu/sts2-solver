@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "km2-bowlbugs-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-bowlbugs-normal.json\u0022}",
-  "rulesSha256": "970a1f56905b9878020859972f85287bfbc5c401a72adf72913cfc82a65531cb",
+  "rulesSha256": "d533f0c89e9d414619ac5d6981d1e8d6fd5fd87b5bf68eb13ef13ff3950cf977",
   "counts": {
     "roots": 1,
     "k1": 15,

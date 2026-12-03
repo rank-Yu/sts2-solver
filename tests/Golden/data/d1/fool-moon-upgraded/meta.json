@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "fool-moon-upgraded",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-fool-moon-upgraded.json\u0022}",
-  "rulesSha256": "883364209278e3ecac6a7d0fe4d34e491085778341e11862a1211e83586d496b",
+  "rulesSha256": "666f83b29d2c4dbdf5cf3a54c07474aa8a9141f28353f0166ad021ec7d5bfbef",
   "counts": {
     "roots": 1,
     "k1": 9,

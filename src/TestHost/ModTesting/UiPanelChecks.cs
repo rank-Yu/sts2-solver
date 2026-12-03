@@ -390,42 +390,56 @@ internal static class UiPanelChecks
         SolverPotionStrategyPage page = panel.PotionPageForTest
             ?? throw new InvalidDataException("potion page missing");
         string saved = SolverText.Get("ui.saved_applies_to_the_next_search");
-        StrategyUiSnapshot strategy = CombatUiStore.Snapshot.Strategy;
-        check("potion_rows", PotionRowsMatch(panel, strategy, out string rows), rows);
-        int index = Array.FindIndex(strategy.Potions, static potion => potion.CanAssignPolicy);
-        if (index < 0)
+        StrategyUiSnapshot Strategy() => CombatUiStore.Snapshot.Strategy;
+        void CheckRows(string name, bool condition)
         {
-            check("potion_presets_disabled", page.AllSmartButtonForTest.Disabled
-                && page.AllProtectButtonForTest.Disabled, rows);
-            await Press(host, panel.PotionButtonForTest);
-            return;
+            bool rowsMatch = PotionRowsMatch(panel, Strategy(), out string detail);
+            check(name, rowsMatch && condition, detail + $" status={page.StatusTextForTest}");
         }
-        PotionSlotUi target = strategy.Potions[index];
-        Button button = page.RowsForTest[index].Button;
-        string Mode() => CombatUiStore.Snapshot.Strategy.Potions
-            .First(potion => potion.Slot == target.Slot).Mode;
-        IEnumerable<PotionSlotUi> Assignable() => CombatUiStore.Snapshot.Strategy.Potions
-            .Where(static potion => potion.CanAssignPolicy);
-        async Task PressPreset(Button preset, string name, string expected)
+        CheckRows("potion_rows", true);
+        check("potion_rule", page.RuleLabelForTest.Visible
+            && page.RuleLabelForTest.Text == SolverText.Get("ui.potion_threshold_rule"), page.RuleLabelForTest.Text);
+
+        await Press(host, page.PresetButtonForTest(SearchPotionThresholdPreset.Aggressive));
+        action("press:potion_threshold_aggressive");
+        CheckRows("potion_threshold_aggressive", Strategy().PotionThresholdPreset == SearchPotionThresholdPreset.Aggressive
+            && !Strategy().PotionThresholdsCustom && page.StatusTextForTest == saved);
+
+        int index = Array.FindIndex(Strategy().Potions,
+            static potion => potion.CanAssignPolicy && !potion.ThresholdFixed);
+        if (index >= 0)
         {
-            await Press(host, preset);
-            action("press:" + name);
-            bool rowsMatch = PotionRowsMatch(panel, CombatUiStore.Snapshot.Strategy, out string detail);
-            check("potion_" + name, rowsMatch
-                && Assignable().All(potion => potion.Mode == expected)
-                && page.StatusTextForTest == saved, detail);
+            PotionSlotUi target = Strategy().Potions[index];
+            (_, _, _, LineEdit edit, CheckBox disabled, _) = page.RowsForTest[index];
+            int Threshold() => Strategy().Potions[index].Threshold;
+            await Submit(host, edit, "1001");
+            action($"submit:potion_threshold:{target.Slot}=1001");
+            check("potion_threshold_invalid", Threshold() == target.Threshold
+                && page.StatusTextForTest == SolverText.Format("ui.enter_an_integer_from_to", 0, 1000),
+                page.StatusTextForTest);
+            await Submit(host, edit, "20");
+            action($"submit:potion_threshold:{target.Slot}=20");
+            edit.ReleaseFocus();
+            await Frames(host, 2);
+            CheckRows("potion_threshold_single", Threshold() == 20 && Strategy().PotionThresholdsCustom
+                && page.StatusTextForTest == saved);
+
+            await Toggle(host, disabled, true);
+            action($"toggle:potion_disabled:{target.Slot}=on");
+            CheckRows("potion_disabled_on", Strategy().Potions[index].Mode == "disabled" && !edit.Editable
+                && page.StatusTextForTest == saved);
+            await Toggle(host, disabled, false);
+            action($"toggle:potion_disabled:{target.Slot}=off");
+            CheckRows("potion_disabled_off", Strategy().Potions[index].Mode == "smart" && edit.Editable
+                && page.StatusTextForTest == saved);
         }
-        await PressPreset(page.AllSmartButtonForTest, "all_smart", "smart");
-        foreach (string expected in new[] { "disabled", "smart" })
-        {
-            await Press(host, button);
-            action($"press:potion_mode:{target.Slot}");
-            bool rowsMatch = PotionRowsMatch(panel, CombatUiStore.Snapshot.Strategy, out string detail);
-            check("potion_cycle_" + expected, rowsMatch && Mode() == expected
-                && page.StatusTextForTest == saved, detail);
-        }
-        await PressPreset(page.AllProtectButtonForTest, "all_protect", "disabled");
-        await PressPreset(page.AllSmartButtonForTest, "all_smart_again", "smart");
+
+        await Press(host, page.PresetButtonForTest(SearchPotionThresholdPreset.Balanced));
+        action("press:potion_threshold_balanced");
+        CheckRows("potion_threshold_balanced", Strategy().PotionThresholdPreset == SearchPotionThresholdPreset.Balanced
+            && !Strategy().PotionThresholdsCustom
+            && Strategy().Potions.All(static potion => potion.ThresholdFixed
+                || potion.Threshold == PotionThresholds.Default(potion.PotionId)));
         await Press(host, panel.PotionButtonForTest);
     }
 
@@ -837,7 +851,10 @@ internal static class UiPanelChecks
             && box.Size.Y <= SolverUiTokens.Size.SettingsMaxHeight + 0.5f;
     }
 
-    /// <summary>One row per potion in snapshot order, with the mode label and lock of the snapshot.</summary>
+    /// <summary>
+    /// The presets lit as the snapshot says, the boss line of the fight, and one row per potion in snapshot
+    /// order with its threshold, its 禁用 box and which of them can be changed.
+    /// </summary>
     private static bool PotionRowsMatch(SolverOverlay panel, StrategyUiSnapshot strategy, out string detail)
     {
         SolverPotionStrategyPage? page = panel.PotionPageForTest;
@@ -846,33 +863,57 @@ internal static class UiPanelChecks
             detail = "page missing";
             return false;
         }
-        IReadOnlyList<(int Slot, string PotionId, bool CanAssign, Button Button)> rows = page.RowsForTest;
+        var rows = page.RowsForTest;
         PotionSlotUi[] potions = strategy.Potions;
-        bool anyAssignable = potions.Any(static potion => potion.CanAssignPolicy);
-        detail = $"rows={rows.Count} potions={potions.Length} " + string.Join(",", potions.Select(
-            static potion => $"{potion.Slot}:{potion.PotionId}:{potion.Mode}:{potion.CanAssignPolicy}"));
-        bool presets = page.AllSmartButtonForTest.Disabled == !anyAssignable
-            && page.AllProtectButtonForTest.Disabled == !anyAssignable;
+        detail = $"rows={rows.Count} potions={potions.Length} preset={strategy.PotionThresholdPreset}" +
+            $"{(strategy.PotionThresholdsCustom ? "*" : "")} " + string.Join(",", potions.Select(
+                static potion => $"{potion.Slot}:{potion.PotionId}:{potion.Mode}:{potion.CanAssignPolicy}:" +
+                    $"{potion.Threshold}{(potion.ThresholdFixed ? "!" : "")}"));
+        foreach (SearchPotionThresholdPreset preset in Enum.GetValues<SearchPotionThresholdPreset>())
+        {
+            Button button = page.PresetButtonForTest(preset);
+            if (button.ButtonPressed != (!strategy.PotionThresholdsCustom && strategy.PotionThresholdPreset == preset)
+                || button.Disabled)
+            {
+                detail += $" preset_mismatch={preset}:{button.ButtonPressed}";
+                return false;
+            }
+        }
+        string boss = SolverPotionStrategyPage.BossNotice(strategy);
+        if (page.BossNoticeForTest.Text != boss || page.BossNoticeForTest.Visible != (boss.Length != 0))
+        {
+            detail += $" boss={page.BossNoticeForTest.Text}";
+            return false;
+        }
         if (potions.Length == 0)
         {
-            return presets && rows.Count == 0
+            return rows.Count == 0
                 && page.FindChild("NoPotions", recursive: true, owned: false) is Label { Visible: true } empty
                 && empty.Text == SolverText.Get("ui.no_potions");
         }
-        if (!presets || rows.Count != potions.Length)
+        if (rows.Count != potions.Length)
             return false;
         for (int index = 0; index < potions.Length; index++)
         {
             PotionSlotUi potion = potions[index];
-            (int slot, string potionId, bool canAssign, Button button) = rows[index];
+            (int slot, string potionId, bool canAssign, LineEdit edit, CheckBox disabled, Label title) = rows[index];
+            bool off = potion.Mode == "disabled";
+            string text = potion.CanAssignPolicy ? potion.Threshold.ToString(CultureInfo.InvariantCulture) : "—";
             string tooltip = !potion.CanAssignPolicy
                 ? SolverText.Get("ui.this_potion_has_no_selectable_use_policy")
-                : potion.Mode == "smart" ? SolverText.Get("ui.includes_the_potion_cost_when_comparing_routes_with_or_without") : "";
+                : potion.ThresholdFixed
+                    ? SolverText.Get("ui.potion_threshold_fixed")
+                    : SolverPotionStrategyPage.ThresholdTooltip();
             if (slot != potion.Slot || potionId != potion.PotionId || canAssign != potion.CanAssignPolicy
-                || button.Disabled != !potion.CanAssignPolicy || button.Text != ModeText(potion.Mode)
-                || button.TooltipText != tooltip)
+                || disabled.ButtonPressed != off || disabled.Disabled != !potion.CanAssignPolicy
+                || disabled.Text != SolverText.Get("ui.disable")
+                || !edit.HasFocus() && edit.Text != text
+                || edit.Editable != (potion.CanAssignPolicy && !potion.ThresholdFixed && !off)
+                || edit.TooltipText != tooltip
+                || !title.Text.StartsWith($"#{potion.Slot + 1} ", StringComparison.Ordinal))
             {
-                detail += $" mismatch@{index} text={button.Text} disabled={button.Disabled}";
+                detail += $" mismatch@{index} text={edit.Text} editable={edit.Editable} " +
+                    $"disabled={disabled.ButtonPressed}/{disabled.Disabled}";
                 return false;
             }
         }
@@ -924,13 +965,6 @@ internal static class UiPanelChecks
         GrowthSource.MadScience => budgets.MadScience,
         GrowthSource.ShowOff => budgets.ShowOff,
         _ => throw new ArgumentOutOfRangeException(nameof(source), source, null),
-    };
-
-    private static string ModeText(string mode) => mode switch
-    {
-        "smart" => "—  " + SolverText.Get("ui.smart_use"),
-        "disabled" => "✕  " + SolverText.Get("ui.disabled_protected"),
-        _ => throw new InvalidDataException("unknown potion mode " + mode),
     };
 
     /// <summary>Waits until the panel has applied the newest snapshot, so a comparison reads one frame.</summary>
@@ -1119,7 +1153,7 @@ internal static class UiPanelChecks
             "auto search switch");
     }
 
-    private static async Task Toggle(NGame host, CheckButton? toggle, bool pressed)
+    private static async Task Toggle(NGame host, Button? toggle, bool pressed)
     {
         if (toggle == null)
             throw new InvalidDataException("panel_switch_missing");

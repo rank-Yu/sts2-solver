@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p9-temp-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-temp-powers.json\u0022}",
-  "rulesSha256": "5b3b30579d0f0b5b590cb48ed355d15e79afaf22b3ead85235ec5a3e79025a03",
+  "rulesSha256": "85f740a7c2fb3261956c08440fa17c01fa1484bce01d141a1ae5f76191c7e3be",
   "counts": {
     "roots": 1,
     "k1": 6,

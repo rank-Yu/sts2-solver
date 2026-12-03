@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-h-restlessness",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-h-restlessness.json\u0022}",
-  "rulesSha256": "7e0ab0804bbb009f5b12005ae7fc6076c1b98c7b05c4ff70bfbedce0a6880ae3",
+  "rulesSha256": "593ed7520d43e05db79f0feddd46444b5eebe8f85de0327366b9b5b6c8f521c7",
   "counts": {
     "roots": 1,
     "k1": 3,

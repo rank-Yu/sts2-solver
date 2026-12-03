@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ks-corpse-slugs-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ks-corpse-slugs-weak.json\u0022}",
-  "rulesSha256": "23837cf695afec50ea82a2524917840b7fee4f367d554f5acd8d6d348cc62dce",
+  "rulesSha256": "b01df96d7d28289c7c3fe7ec3601183ed8e519e953a1b873a62901585421e050",
   "counts": {
     "roots": 1,
     "k1": 11,

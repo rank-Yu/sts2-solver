@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx4-drain-upgrade-ending",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx4-drain-upgrade-ending.json\u0022}",
-  "rulesSha256": "e13b51b248b8756eed037c5861712fb4be51fb099fbcce2459e1c4fd5654e916",
+  "rulesSha256": "21e58141a43dbbe5d7d8021015dd25ba0b4696a7ceffafa3e7cf26037c5c3122",
   "counts": {
     "roots": 1,
     "k1": 2,

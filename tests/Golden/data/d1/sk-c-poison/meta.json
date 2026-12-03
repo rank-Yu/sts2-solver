@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "sk-c-poison",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-c-poison.json\u0022}",
-  "rulesSha256": "b47d772d0139c0144db358b2a7f852a7e2259d6cafbd7317fb998679d3763336",
+  "rulesSha256": "73ebdd786a1e76809eb0a8c90baaf2ebad4c04c0e050e6350d5a8087144d8ab2",
   "counts": {
     "roots": 1,
     "k1": 15,

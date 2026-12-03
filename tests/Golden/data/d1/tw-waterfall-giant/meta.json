@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "tw-waterfall-giant",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-tw-waterfall-giant.json\u0022}",
-  "rulesSha256": "ca604d9801570cb8017b06256d4519cf7fd86aac235a897b39f00d8e13de08ec",
+  "rulesSha256": "ffc0db76244ee1cb18939860e89a8f31d12889b4adfbe4a0f01d40d2a1dc91e0",
   "counts": {
     "roots": 1,
     "k1": 7,

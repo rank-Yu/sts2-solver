@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p4-a-power-cards",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p4-a-power-cards.json\u0022}",
-  "rulesSha256": "23c38f09af37918bf7496e80f125449eec89de091a75e08f50e3665a949117e7",
+  "rulesSha256": "9cdb8c70f81f3cd3ef22f150077d51bfbfc2ef6d0226a3163c514052dd766500",
   "counts": {
     "roots": 1,
     "k1": 7,

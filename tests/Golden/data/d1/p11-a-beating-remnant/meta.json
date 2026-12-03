@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p11-a-beating-remnant",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p11-a-beating-remnant.json\u0022}",
-  "rulesSha256": "3ff4a2fef7025728a9f1da4c5315168ee820f8ecf04216ed4731cafa56fec6df",
+  "rulesSha256": "6a5bce8120be818b6f8ace72b151133d5a369e24fe04e52b15c806bba4c34130",
   "counts": {
     "roots": 1,
     "k1": 3,

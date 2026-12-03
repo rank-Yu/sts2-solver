@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf4-touch-of-insanity-xcost",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf4-touch-of-insanity-xcost.json\u0022}",
-  "rulesSha256": "1be1a59699ade40c1774bf5a56a15f8afea7a5279ba2393a477ad833bd663aa4",
+  "rulesSha256": "c3cda080988278b95210df3e376a5f76fd495275853ffc5fef59978a7c160441",
   "counts": {
     "roots": 1,
     "k1": 7,

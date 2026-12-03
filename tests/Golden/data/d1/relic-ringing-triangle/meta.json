@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "relic-ringing-triangle",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-relic-ringing-triangle.json\u0022}",
-  "rulesSha256": "0415c5b3ada578d81cde8970f4e795c3896da148e7bfff18722c3690fbf5f958",
+  "rulesSha256": "313efd5b5a65dd6343744b35ca7f54aab37f823b300b36049236f025024be713",
   "counts": {
     "roots": 1,
     "k1": 3,

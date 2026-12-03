@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "df-d-generation",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-d-generation.json\u0022}",
-  "rulesSha256": "d633abcccd4bb5228d42bf01bfc2f24938509616190cebdded4e085e2a41b9f7",
+  "rulesSha256": "f17455ec8c4e802a2d55b2bd70faf5abe0dec256e6151c2577cedeec71c1757e",
   "counts": {
     "roots": 1,
     "k1": 19,

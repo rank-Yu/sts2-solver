@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qp1-liquid-memories",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qp1-liquid-memories.json\u0022}",
-  "rulesSha256": "74f2794b784136777a26890ad2a52385fa1f83df684b44f308caa30f6c930614",
+  "rulesSha256": "a1876319a33f40a165ffba5e7e7feace755d1e04d9898151d2a6114ee1bce9a9",
   "counts": {
     "roots": 1,
     "k1": 9,

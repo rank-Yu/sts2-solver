@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx5-history-course",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx5-history-course.json\u0022}",
-  "rulesSha256": "5bd6129f3d641f81d7351a66f786054093db9d61875ceb39d27248d27c1acc09",
+  "rulesSha256": "0bc88ffb4bd3e5f17eb8ed636ad3484a154fa467fbfe083a9ef731dc269576b8",
   "counts": {
     "roots": 1,
     "k1": 6,

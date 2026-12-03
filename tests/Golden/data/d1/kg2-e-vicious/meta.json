@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-e-vicious",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-e-vicious.json\u0022}",
-  "rulesSha256": "a4ed7aa706b11fd4ebd52447d999de1657285625af78193c206d03ba7ec5d6d3",
+  "rulesSha256": "1c90e70f59d94fc4dfc646485a9afa595f48173d588ca1461f22540804779134",
   "counts": {
     "roots": 1,
     "k1": 9,

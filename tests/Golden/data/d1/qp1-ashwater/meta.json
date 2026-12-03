@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qp1-ashwater",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qp1-ashwater.json\u0022}",
-  "rulesSha256": "9cf47d95ea7726b28cab68dde337f3cbe2386cd4f742db4bd28a07dfaa56d630",
+  "rulesSha256": "0e38125df80dc9ab7959500702060964fdfbf5da79e4820089576aa8033a2451",
   "counts": {
     "roots": 1,
     "k1": 74,

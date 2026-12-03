@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf3-defect-endturn-orbs",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-defect-endturn-orbs.json\u0022}",
-  "rulesSha256": "14e44e61243e35274ec211ea8a15e9ac8f067dee965a2482cb258d5ffcbba6b0",
+  "rulesSha256": "be065e604d0a7e13619591b77f52ed4131b3e93b9af4f6e78133c3a492c1c439",
   "counts": {
     "roots": 1,
     "k1": 2,

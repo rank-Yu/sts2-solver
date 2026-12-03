@@ -69,6 +69,9 @@ internal static class UiLogicChecks
         Check("settings_schema6_upgrade", () => Schema6Upgrade(directory));
         Check("settings_forced_potion_upgrade", () => ForcedPotionUpgrade(directory));
         Check("settings_growth_switch_upgrade", () => GrowthSwitchUpgrade(directory));
+        Check("settings_schema9_upgrade", () => Schema9Upgrade(directory));
+        Check("potion_thresholds", PotionThresholdSettings);
+        Check("potion_boss_notice", PotionBossNotice);
         Check("potion_directive_reconcile", PotionDirectiveReconcile);
         Check("deployment_timing", DeploymentTiming);
         Check("frame_recovery", FrameRecoveryChecks.Run);
@@ -130,8 +133,29 @@ internal static class UiLogicChecks
         Require(data.Search.MemoryBudgetBytes is null, "memory_override_default");
         Require(data.Search.Threads is null, "threads_default");
         Require(data.Search.Potions.DefaultMode == PotionUseMode.Smart, "potion_mode_default");
-        Require(data.Search.Potions.Preset == SolverPotionPreset.Smart, "potion_preset_default");
+        Require(data.Search.Potions.ThresholdPreset == SearchPotionThresholdPreset.Balanced,
+            "potion_threshold_preset_default");
+        Require(data.Search.Potions.Thresholds.Count == 0, "potion_thresholds_default");
         Require(data.Search.Potions.Directives.Length == 0, "potion_directives_default");
+        bool thresholdRejected = false;
+        try
+        {
+            (new SolverSettingsData
+            {
+                Search = new SolverSearchSettings
+                {
+                    Potions = new SolverPotionSettings
+                    {
+                        Thresholds = new Dictionary<string, int>(StringComparer.Ordinal) { ["FIRE_POTION"] = 1001 },
+                    },
+                },
+            }).Validate();
+        }
+        catch (InvalidDataException)
+        {
+            thresholdRejected = true;
+        }
+        Require(thresholdRejected, "potion_threshold_out_of_range");
         Require(data.Search.GrowthBudgets.ToPolicy() == default, "growth_default");
         Require(data.Search.GrowthBudgets.ThirdParty.Count == 0, "growth_third_party_default");
         Require(!data.Search.IgnoreGrowthRewards, "ignore_growth_default");
@@ -180,8 +204,13 @@ internal static class UiLogicChecks
                 Potions = new SolverPotionSettings
                 {
                     DefaultMode = PotionUseMode.Disabled,
-                    Preset = SolverPotionPreset.ProtectAll,
                     Directives = [new PotionSlotDirective(0, "FIRE_POTION", PotionDirective.Disabled)],
+                    ThresholdPreset = SearchPotionThresholdPreset.Aggressive,
+                    Thresholds = new Dictionary<string, int>(StringComparer.Ordinal)
+                    {
+                        ["FIRE_POTION"] = 20,
+                        ["OTHER_VERSION_POTION"] = 5,
+                    },
                 },
                 GrowthBudgets = new SolverGrowthBudgets
                 {
@@ -258,7 +287,7 @@ internal static class UiLogicChecks
     {
         string path = Path.Combine(directory, "current-third-party.json");
         File.WriteAllText(path,
-            "{\"schemaVersion\":9,\"search\":{\"growthBudgets\":{" +
+            "{\"schemaVersion\":10,\"search\":{\"growthBudgets\":{" +
             "\"handOfGreed\":4,\"example_mod:growth\":7}}}");
         List<string> logs = [];
         SolverSettingsStore loaded = SolverSettingsStore.Load(path, logs.Add, logs.Add);
@@ -302,7 +331,7 @@ internal static class UiLogicChecks
 
     /// <summary>
     /// Schemas 6 and 7 could force a potion. Loading drops those directives, keeps the others and
-    /// turns the force-all preset into Smart.
+    /// drops the bulk preset.
     /// </summary>
     private static void ForcedPotionUpgrade(string directory)
     {
@@ -318,7 +347,8 @@ internal static class UiLogicChecks
             SolverPotionSettings potions = loaded.Current.Search.Potions;
             Require(loaded.Current.SchemaVersion == SolverSettingsData.CurrentSchemaVersion,
                 $"schema{schema}_forced_schema");
-            Require(potions.Preset == SolverPotionPreset.Smart, $"schema{schema}_forced_preset");
+            Require(potions.ThresholdPreset == SearchPotionThresholdPreset.Balanced
+                && potions.Thresholds.Count == 0, $"schema{schema}_forced_thresholds");
             Require(potions.Directives.Length == 1 && potions.Directives[0].Slot == 1
                 && potions.Directives[0].Directive == PotionDirective.Disabled,
                 $"schema{schema}_forced_directives");
@@ -357,6 +387,86 @@ internal static class UiLogicChecks
             Require(logs.Any(static line => line.Contains("SETTINGS_UPGRADED from=8", StringComparison.Ordinal)),
                 name + "_log");
         }
+    }
+
+    /// <summary>
+    /// Schema 9 kept the bulk buttons' preset. Loading drops it, keeps the slot directives and starts
+    /// every potion type on the balanced thresholds.
+    /// </summary>
+    private static void Schema9Upgrade(string directory)
+    {
+        string path = Path.Combine(directory, "schema9-preset.json");
+        File.WriteAllText(path,
+            "{\"schemaVersion\":9,\"search\":{\"potions\":{\"defaultMode\":\"Smart\",\"preset\":\"ProtectAll\"," +
+            "\"directives\":[{\"slot\":1,\"potionId\":\"BLOCK_POTION\",\"directive\":\"Disabled\"}]}}}");
+        List<string> logs = [];
+        SolverSettingsStore loaded = SolverSettingsStore.Load(path, logs.Add, logs.Add);
+        SolverPotionSettings potions = loaded.Current.Search.Potions;
+        Require(loaded.Current.SchemaVersion == SolverSettingsData.CurrentSchemaVersion, "schema9_schema");
+        Require(potions.Directives.Length == 1 && potions.Directives[0].Slot == 1
+            && potions.Directives[0].Directive == PotionDirective.Disabled, "schema9_directives");
+        Require(potions.ThresholdPreset == SearchPotionThresholdPreset.Balanced && potions.Thresholds.Count == 0,
+            "schema9_thresholds");
+        Require(!Directory.GetFiles(directory, "schema9-preset.bad-*.json").Any(), "schema9_not_corrupt");
+        Require(logs.Any(static line => line.Contains("SETTINGS_UPGRADED from=9", StringComparison.Ordinal)),
+            "schema9_log");
+    }
+
+    /// <summary>
+    /// The default tiers and presets, a single-type threshold that equals the preset's value leaving no
+    /// entry, a preset dropping every entry, and the free Potion-shaped Rock.
+    /// </summary>
+    private static void PotionThresholdSettings()
+    {
+        Require(PotionThresholds.Default("FIRE_POTION") == 8 && PotionThresholds.Default("CLARITY") == 10
+            && PotionThresholds.Default("DUPLICATOR") == 12, "threshold_tiers");
+        Require(PotionThresholds.PresetValue("FIRE_POTION", SearchPotionThresholdPreset.Conservative) == 12
+            && PotionThresholds.PresetValue("CLARITY", SearchPotionThresholdPreset.Conservative) == 15
+            && PotionThresholds.PresetValue("DUPLICATOR", SearchPotionThresholdPreset.Conservative) == 18,
+            "threshold_conservative");
+        Require(PotionThresholds.PresetValue("FIRE_POTION", SearchPotionThresholdPreset.Aggressive) == 4
+            && PotionThresholds.PresetValue("CLARITY", SearchPotionThresholdPreset.Aggressive) == 5
+            && PotionThresholds.PresetValue("DUPLICATOR", SearchPotionThresholdPreset.Aggressive) == 6,
+            "threshold_aggressive");
+        SolverPotionSettings potions = new SolverPotionSettings()
+            .ApplyThresholdPreset(SearchPotionThresholdPreset.Aggressive)
+            .ApplyThreshold("FIRE_POTION", 20);
+        Require(potions.Thresholds.Count == 1 && potions.Thresholds["FIRE_POTION"] == 20, "threshold_override");
+        Require(PotionThresholds.Resolve("FIRE_POTION", null, potions.ThresholdPreset, potions.Thresholds) == 20
+            && PotionThresholds.Resolve("DUPLICATOR", null, potions.ThresholdPreset, potions.Thresholds) == 6,
+            "threshold_resolve");
+        Require(potions.ApplyThreshold("FIRE_POTION", 4).Thresholds.Count == 0, "threshold_preset_value_drops");
+        Require(potions.ApplyThresholdPreset(SearchPotionThresholdPreset.Conservative) is
+            { ThresholdPreset: SearchPotionThresholdPreset.Conservative, Thresholds.Count: 0 },
+            "threshold_preset_clears");
+        Require(PotionThresholds.IsFree("POTION_SHAPED_ROCK", null)
+            && PotionThresholds.Resolve("POTION_SHAPED_ROCK", null, SearchPotionThresholdPreset.Conservative,
+                new Dictionary<string, int>(StringComparer.Ordinal) { ["POTION_SHAPED_ROCK"] = 9 }) == 0
+            && !PotionThresholds.IsFree("FIRE_POTION", null), "threshold_free");
+    }
+
+    /// <summary>The boss line follows the fight's relief and the matching boss HP policy.</summary>
+    private static void PotionBossNotice()
+    {
+        static string Notice(string relief, int act, SearchBossHpStrategy actPolicy, SearchBossHpStrategy finalPolicy)
+            => SolverPotionStrategyPage.BossNotice(new StrategyUiSnapshot
+            {
+                BossHpRelief = relief,
+                ActNumber = act,
+                ActTransitionBossHpStrategy = actPolicy,
+                FinalBossHpStrategy = finalPolicy,
+            });
+        const SearchBossHpStrategy progression = SearchBossHpStrategy.ProgressionFirst;
+        const SearchBossHpStrategy minimize = SearchBossHpStrategy.MinimizeHpLoss;
+        Require(Notice("none", 1, progression, progression).Length == 0, "boss_notice_normal");
+        Require(Notice("act_clear_heal", 1, progression, progression)
+            == SolverText.Get("ui.potion_threshold_boss_act_1"), "boss_notice_act1");
+        Require(Notice("act_clear_heal", 2, progression, minimize)
+            == SolverText.Get("ui.potion_threshold_boss_act_2"), "boss_notice_act2");
+        Require(Notice("act_clear_heal", 2, minimize, progression).Length == 0, "boss_notice_act_minimize");
+        Require(Notice("run_ending", 3, minimize, progression)
+            == SolverText.Get("ui.potion_threshold_boss_final"), "boss_notice_final");
+        Require(Notice("run_ending", 3, progression, minimize).Length == 0, "boss_notice_final_minimize");
     }
 
     private static void PotionDirectiveReconcile()

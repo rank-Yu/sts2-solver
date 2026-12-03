@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf-seance-soul",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-seance-soul.json\u0022}",
-  "rulesSha256": "6cf1769aa9ff99c360dff2ed403f068add039f30b17becd9fde8871bf68ae419",
+  "rulesSha256": "08ee3ec730676147e97802357989a542ab5ed63d9afca2d1b27ee1afbd2a0013",
   "counts": {
     "roots": 1,
     "k1": 3,

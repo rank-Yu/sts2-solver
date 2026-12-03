@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p10-c-empty-status",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p10-c-empty-status.json\u0022}",
-  "rulesSha256": "74f2089de79b94b55ffed98f500b3a557f68fa0411760edd7069749bbdb7feda",
+  "rulesSha256": "ecba01251f53d03b1c2cd3a6a5beab5288d4180c09e7eb421105bdf6627d7e03",
   "counts": {
     "roots": 1,
     "k1": 3,

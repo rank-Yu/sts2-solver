@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ls-c-the-hunt",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-c-the-hunt.json\u0022}",
-  "rulesSha256": "fa8c993b148d097bf2fb552d2591d28c290acf17c8b377227a351a0bb83aa1ad",
+  "rulesSha256": "2aff3ca58f97bc3c4ef744822bd7b15af1c99cca7c046c7a858af71fed6d27e5",
   "counts": {
     "roots": 1,
     "k1": 3,

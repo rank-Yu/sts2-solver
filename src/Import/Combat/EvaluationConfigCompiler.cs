@@ -24,6 +24,7 @@ internal static class EvaluationConfigCompiler
     public static SearchCase CompileRequest(CombatState state, Player player, Rules rules,
         Battle root, SearchPolicy policy, EvaluationRootFacts facts)
     {
+        rules = PotionThresholds.Apply(rules, player, policy);
         Scorer scorer = CompileScorer(state, player, rules, root, policy, facts);
         BoundFeatures bound = CompileBound(state, player, root, policy, facts);
         BeamOptions options = new(1, 1, 1, TimeSpan.Zero)

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "fool-mythic-form",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-fool-mythic-form.json\u0022}",
-  "rulesSha256": "da0ac6c905615ccd4ea5cebcbf7a70fcc1bbe0aff79798a5224f1f458a463f76",
+  "rulesSha256": "a2e9c72df233d23ec2a41dcc889e407d715817175d9317da215567ddb0608a2c",
   "counts": {
     "roots": 1,
     "k1": 9,

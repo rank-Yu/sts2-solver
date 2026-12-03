@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "df-b-attacks",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-b-attacks.json\u0022}",
-  "rulesSha256": "21fd7fbbca3bd9f40efa13f5888e785abc39519c1fae89fce051442b4d7270c0",
+  "rulesSha256": "e36c285f4b3ac18fd5f2711c9fd579c435aa3a2d839cffbf3a3822aa824411db",
   "counts": {
     "roots": 1,
     "k1": 19,

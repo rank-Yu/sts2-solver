@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p4-d-exhaust-draw",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p4-d-exhaust-draw.json\u0022}",
-  "rulesSha256": "be3886f4737f0264d86802473039400af7bd79b5f15b1ab1c495ccc0dd0730cb",
+  "rulesSha256": "5799ce4bd741acc083384dfe27df9caa2e26bc97f26d08b3b35ddc00e34bb233",
   "counts": {
     "roots": 1,
     "k1": 15,

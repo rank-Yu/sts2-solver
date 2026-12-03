@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx4-dread-baseline",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx4-dread-baseline.json\u0022}",
-  "rulesSha256": "c0ae8bee1f46f076ed79981f85e4b1fb0623ae8f4703a96aba9398eb52d28187",
+  "rulesSha256": "9bcbb3806b364fec789704908fc37deb150795e1082a0f58144bb250e3264a01",
   "counts": {
     "roots": 1,
     "k1": 7,

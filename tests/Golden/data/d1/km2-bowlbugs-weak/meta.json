@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "km2-bowlbugs-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-bowlbugs-weak.json\u0022}",
-  "rulesSha256": "39c95c32a1c3209ca52f4afaf9d4cb03c9a3e608d67b655edac394a2f24294c2",
+  "rulesSha256": "a06f27abd24ffe1546d50c0c6bfbbf5d2311b36b8f5a0373835d4c63afbf50e8",
   "counts": {
     "roots": 1,
     "k1": 11,

@@ -72,6 +72,16 @@ public sealed record SearchPolicyConfiguration
 
     public IReadOnlyList<SearchPotionDirective> PotionDirectives { get; init; } = [];
 
+    /// <summary>The 用药门槛 preset every potion type without an override follows.</summary>
+    public SearchPotionThresholdPreset PotionThresholdPreset { get; init; } = SearchPotionThresholdPreset.Balanced;
+
+    /// <summary>
+    /// 用药门槛 the player set for single potion types, by native potion id (0..1000). Ids this game
+    /// version does not register are ignored, so one settings file serves both game versions.
+    /// </summary>
+    public IReadOnlyDictionary<string, int> PotionThresholdOverrides { get; init; }
+        = new Dictionary<string, int>(StringComparer.Ordinal);
+
     /// <summary>Per-combat thief override; null keeps the root-derived default.</summary>
     public SearchTheftPolicy? TheftPolicy { get; init; }
 
@@ -164,6 +174,13 @@ public sealed record SearchPolicy
     /// <summary>Per-slot directives already reconciled against the root potion belt.</summary>
     public IReadOnlyList<SearchPotionDirective> PotionDirectives { get; init; } = [];
 
+    /// <summary>See <see cref="SearchPolicyConfiguration.PotionThresholdPreset"/>.</summary>
+    public SearchPotionThresholdPreset PotionThresholdPreset { get; init; } = SearchPotionThresholdPreset.Balanced;
+
+    /// <summary>Overrides for potion types this game version registers; see <see cref="SearchPolicyConfiguration"/>.</summary>
+    public IReadOnlyDictionary<string, int> PotionThresholdOverrides { get; init; }
+        = new Dictionary<string, int>(StringComparer.Ordinal);
+
     /// <summary>Relic counter allowances by native relic id; see <see cref="SearchPolicyConfiguration"/>.</summary>
     public IReadOnlyDictionary<string, int> RelicCounterAllowances { get; init; } = new Dictionary<string, int>(StringComparer.Ordinal);
 
@@ -241,8 +258,31 @@ public static class SearchPolicyCapture
             TheftPolicy = theft,
             PotionDefaultMode = settings.PotionDefaultMode,
             PotionDirectives = directives,
+            PotionThresholdPreset = Enum.IsDefined(settings.PotionThresholdPreset)
+                ? settings.PotionThresholdPreset
+                : throw new UnsupportedImportException(ImportReason.UnsupportedPolicy,
+                    $"未知用药门槛档位：{settings.PotionThresholdPreset}"),
+            PotionThresholdOverrides = ValidatePotionThresholds(settings.PotionThresholdOverrides),
             RelicCounterAllowances = ValidateRelicAllowances(settings.RelicCounterAllowances),
         };
+    }
+
+    private static IReadOnlyDictionary<string, int> ValidatePotionThresholds(
+        IReadOnlyDictionary<string, int> thresholds)
+    {
+        ArgumentNullException.ThrowIfNull(thresholds);
+        Dictionary<string, int> copy = new(StringComparer.Ordinal);
+        foreach ((string potionId, int hp) in thresholds)
+        {
+            if (hp is < PotionThresholds.Minimum or > PotionThresholds.Maximum)
+            {
+                throw new UnsupportedImportException(ImportReason.UnsupportedPolicy,
+                    $"用药门槛无效：{potionId}={hp}");
+            }
+            if (Sts2Solver.Simulation.Combat.Registry.TryPotion(potionId, out _))
+                copy[potionId] = hp;
+        }
+        return copy;
     }
 
     private static IReadOnlyDictionary<string, int> ValidateRelicAllowances(

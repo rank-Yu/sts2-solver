@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p2-a-basic-attacks",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p2-a-basic-attacks.json\u0022}",
-  "rulesSha256": "98bfa3d5af54b78a541ecec30a8daed62a6f7d0a86b6d6b4cbf75e7f59d75224",
+  "rulesSha256": "c519f9f0e1510b2923a06f2dedc356519416ce11349d6ba0782a3e0734ca046e",
   "counts": {
     "roots": 1,
     "k1": 17,

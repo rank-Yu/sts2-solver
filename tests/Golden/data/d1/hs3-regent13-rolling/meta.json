@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs3-regent13-rolling",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs3-regent13-rolling.json\u0022}",
-  "rulesSha256": "59e50bff34b3032670c3f5d001a5153e10617f95ddbc472cffea52f913395254",
+  "rulesSha256": "d83ce2cc5d62c2df42357afe044602b8a38e02dfe11f81e7de5f9d730b1ab550",
   "counts": {
     "roots": 1,
     "k1": 6,

@@ -38,7 +38,8 @@ internal static class ManifestProvenance
         + "全部根按字段迁移，仅补入空能力槽；运行时和搜索存储均保留连续的定长能力数组。"
         + "格式 15 将药水槽由 5 提高到 12，Battle 32360→32376、头部2920→2936字节；新增槽清零，保留原动作和搜索预算。"
         + "格式 16 删除 Rules.RootLostHpMask；额外回合按原生玩家回合编号清空失血标记。变牌区分各角色原生卡池，规则表由当前原版重新捕获；Battle 布局、录制动作和搜索预算不变。"
-        + "格式 17 按游戏 0.114.0 Beta（a7b9a9c0）重新捕获卡牌、能力及其编号和战斗初态，按历史种子重录随机路线。";
+        + "格式 17 按游戏 0.114.0 Beta（a7b9a9c0）重新捕获卡牌、能力及其编号和战斗初态，按历史种子重录随机路线。"
+        + "用药门槛（格式不变）：RULE 对象、D1 配置和 SREQ 的药水战略成本表按 18→12、14→10、9→8 迁移（0 不变），RULE 随内容哈希改名；SREQ 胜利目标按迁移后的请求重算，迁移前先用旧内核逐个复现原冻结值；可喝两瓶及以上或会生成药水的请求去掉按旧半价算出的现任种子。D1 全部按当前内核重录，D2 全部重冻。";
     /// <summary>
     /// Set only by the refreeze command for the manifest it writes: a content hash of the newly
     /// generated D2 expected results. The original capture hashes stay in <see cref="D1"/> and

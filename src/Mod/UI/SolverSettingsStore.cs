@@ -74,7 +74,7 @@ internal sealed class SolverSettingsStore
         }
         if (root is not JsonObject settings
             || settings["schemaVersion"] is not JsonValue version
-            || !version.TryGetValue(out int schema) || schema is not (6 or 7 or 8))
+            || !version.TryGetValue(out int schema) || schema is not (6 or 7 or 8 or 9))
         {
             return json;
         }
@@ -86,9 +86,9 @@ internal sealed class SolverSettingsStore
             automation.Remove("mode");
             automation["autoSearch"] = !string.Equals(value, "Manual", StringComparison.OrdinalIgnoreCase);
         }
-        if (schema < 8 && settings["search"] is JsonObject search && search["potions"] is JsonObject potions)
+        if (settings["search"] is JsonObject search && search["potions"] is JsonObject potions)
         {
-            if (potions["directives"] is JsonArray directives)
+            if (schema < 8 && potions["directives"] is JsonArray directives)
             {
                 for (int index = directives.Count - 1; index >= 0; index--)
                 {
@@ -96,8 +96,8 @@ internal sealed class SolverSettingsStore
                         directives.RemoveAt(index);
                 }
             }
-            if (IsText(potions["preset"], "ForceAll"))
-                potions["preset"] = nameof(SolverPotionPreset.Smart);
+            // The bulk-command preset left with the bulk buttons; it never reached the search.
+            potions.Remove("preset");
         }
         if (settings["search"] is JsonObject searchSettings
             && searchSettings["ignoreLongTermRewards"] is JsonNode ignored)

@@ -407,6 +407,58 @@ internal static class SolverUiTokens
         return ImageTexture.CreateFromImage(image);
     }
 
+    private static Texture2D? _checkOn;
+    private static Texture2D? _checkOff;
+
+    /// <summary>A 16-pixel check box: an empty rounded square, or a red one with a white tick.</summary>
+    public static Texture2D CheckTexture(bool isChecked)
+        => isChecked
+            ? _checkOn ??= CreateCheckTexture(true)
+            : _checkOff ??= CreateCheckTexture(false);
+
+    private static Texture2D CreateCheckTexture(bool isChecked)
+    {
+        const int size = 16;
+        const float radius = 3.5f;
+        const float half = size / 2f;
+        Image image = Image.CreateEmpty(size, size, false, Image.Format.Rgba8);
+        Color fill = isChecked ? Palette.Danger.Darkened(0.1f) : Color.FromHtml("222832ff");
+        Color border = isChecked ? Palette.Danger : Color.FromHtml("5a6578ff");
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                // Signed distance to a rounded square inset by half a pixel.
+                float qx = MathF.Abs(x + 0.5f - half) - (half - 0.5f - radius);
+                float qy = MathF.Abs(y + 0.5f - half) - (half - 0.5f - radius);
+                float outside = MathF.Sqrt(MathF.Max(qx, 0f) * MathF.Max(qx, 0f) + MathF.Max(qy, 0f) * MathF.Max(qy, 0f))
+                    + MathF.Min(MathF.Max(qx, qy), 0f) - radius;
+                float alpha = Math.Clamp(0.5f - outside, 0f, 1f);
+                if (alpha <= 0f)
+                    continue;
+                Color color = fill.Lerp(border, Math.Clamp(outside + 1.8f, 0f, 1f));
+                if (isChecked)
+                {
+                    float tick = MathF.Min(
+                        SegmentDistance(x + 0.5f, y + 0.5f, 4f, 8.5f, 6.8f, 11.2f),
+                        SegmentDistance(x + 0.5f, y + 0.5f, 6.8f, 11.2f, 12f, 5f));
+                    color = color.Lerp(Colors.White, Math.Clamp(1.6f - tick, 0f, 1f));
+                }
+                color.A *= alpha;
+                image.SetPixel(x, y, color);
+            }
+        }
+        return ImageTexture.CreateFromImage(image);
+
+        static float SegmentDistance(float px, float py, float ax, float ay, float bx, float by)
+        {
+            float dx = bx - ax, dy = by - ay;
+            float t = Math.Clamp(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0f, 1f);
+            float ex = px - (ax + t * dx), ey = py - (ay + t * dy);
+            return MathF.Sqrt(ex * ex + ey * ey);
+        }
+    }
+
     public static Texture2D CreateResizeGripTexture(Color color)
     {
         const int size = Size.ResizeGripSize;

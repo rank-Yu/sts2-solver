@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx3-hellraiser-infinite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-hellraiser-infinite.json\u0022}",
-  "rulesSha256": "ed9902d010ce15f13294df49361089cbfc0e8d637128d6fb8436d5d2a6973bd1",
+  "rulesSha256": "e52a9bfade06b510be210e4791e08651bb28b0f39a2b5b20658473e1cb98e060",
   "counts": {
     "roots": 1,
     "k1": 11,

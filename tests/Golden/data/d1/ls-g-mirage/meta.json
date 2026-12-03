@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ls-g-mirage",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-g-mirage.json\u0022}",
-  "rulesSha256": "01b65f3c1b7bbed5aa8a15f2fec239826ee94ea885527d805b1a359ea45a444f",
+  "rulesSha256": "83a1b98f97c4e2273902e6301389358e929cbbe18fb09161cf46383cf5b46d0f",
   "counts": {
     "roots": 1,
     "k1": 2,

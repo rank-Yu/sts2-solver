@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p9-heal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-heal.json\u0022}",
-  "rulesSha256": "f6b0f862646b7e20e29d7538df64cc6eb26afd7b43061091521ef7c2b55ccea1",
+  "rulesSha256": "19cd67abadd25eb9ffd48fd06cc86a6dbdb0567d3b6710339e62916ac3db4bb9",
   "counts": {
     "roots": 1,
     "k1": 6,

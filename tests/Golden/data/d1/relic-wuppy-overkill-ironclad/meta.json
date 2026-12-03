@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "relic-wuppy-overkill-ironclad",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-relic-wuppy-overkill-ironclad.json\u0022}",
-  "rulesSha256": "3a9de895c6b2d0008cd4644ae08e810134d50c1b050c9df851f85ed6d7598e3b",
+  "rulesSha256": "291f3023043420f58c7056b17e57e941b378e5a25eb3e254b3b4a746d9590b50",
   "counts": {
     "roots": 1,
     "k1": 3,

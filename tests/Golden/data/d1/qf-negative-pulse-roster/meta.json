@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf-negative-pulse-roster",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-negative-pulse-roster.json\u0022}",
-  "rulesSha256": "337b395e595a956a5477762a7a907e16a813ce5e18e4a3821fc4c8f53847161e",
+  "rulesSha256": "431a8638b2baf03ca0adbfe43a3488fb698269c6a4b2cf2e26166664da785448",
   "counts": {
     "roots": 1,
     "k1": 2,

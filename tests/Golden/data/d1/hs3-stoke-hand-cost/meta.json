@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs3-stoke-hand-cost",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs3-stoke-hand-cost.json\u0022}",
-  "rulesSha256": "e37f4cfc1c62ffcdba240097d3e0627122d538169c6a9f841c880514f292e752",
+  "rulesSha256": "a7e431784e320435c1e2b6c06b554e2a39a1e65b9c7b53763a3144615448b856",
   "counts": {
     "roots": 1,
     "k1": 6,

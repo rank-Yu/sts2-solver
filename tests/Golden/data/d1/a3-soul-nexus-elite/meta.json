@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "a3-soul-nexus-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-soul-nexus-elite.json\u0022}",
-  "rulesSha256": "b288304b4ada51badbbf5cf0f3da4a0cada8a517967e40afa885d8ec8527bbb7",
+  "rulesSha256": "b6e5007a59585d3a5a7cc2d8f30056ef81f4a42ffa134318d1c21e0ac2911d33",
   "counts": {
     "roots": 1,
     "k1": 7,

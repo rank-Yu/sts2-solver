@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs4-testsubject-multiclaw",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs4-testsubject-multiclaw.json\u0022}",
-  "rulesSha256": "cc846c79c991b5daf56120c5e1ebb9a459e89b35e040aa2278bffb514aab2ebd",
+  "rulesSha256": "c78c471809f43a916db37eaa8b7d51e000bb8bdff1f32e66bf8778ff6d069fa9",
   "counts": {
     "roots": 1,
     "k1": 1,

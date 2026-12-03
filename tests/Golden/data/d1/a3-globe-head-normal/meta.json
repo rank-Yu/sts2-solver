@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "a3-globe-head-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-globe-head-normal.json\u0022}",
-  "rulesSha256": "a85c43c66290697d8f3a0ac0d160e7ccf27ef87589bf6c0210c6b4ad3fc9d98f",
+  "rulesSha256": "d9cc8e2c4cabd0f2413848b6025c468cc897624a5203463db6ca6f2a81dadf91",
   "counts": {
     "roots": 1,
     "k1": 7,

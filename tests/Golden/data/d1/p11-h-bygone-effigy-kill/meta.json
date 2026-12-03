@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p11-h-bygone-effigy-kill",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p11-h-bygone-effigy-kill.json\u0022}",
-  "rulesSha256": "62ec2cac16c1f4941f6af1efd63c702d29cc8606604163121bd2041e6ec0afaf",
+  "rulesSha256": "858bb199fa7dd16e591c4879cc2c657ee471205ec4c49400f77c51ab49d2afdc",
   "counts": {
     "roots": 1,
     "k1": 7,

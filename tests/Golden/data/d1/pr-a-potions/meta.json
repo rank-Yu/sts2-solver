@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "pr-a-potions",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-pr-a-potions.json\u0022}",
-  "rulesSha256": "07c1aec2dcbfa51df5cac46ed1c2fb6700acb4f4b1d402c67adf610130a6520c",
+  "rulesSha256": "a5b98eb3d542eaf4997e3c249e1485d35793bf4957bc1b3ab5e38a47728f4bf1",
   "counts": {
     "roots": 1,
     "k1": 17,

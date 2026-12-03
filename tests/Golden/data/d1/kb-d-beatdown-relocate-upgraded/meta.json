@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kb-d-beatdown-relocate-upgraded",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kb-d-beatdown-relocate-upgraded.json\u0022}",
-  "rulesSha256": "e49e299a0e5aed36cfb637462e068a961683186dffa22a01cb27a70493936d2c",
+  "rulesSha256": "26e3156639b1de5f50ebe582b089126b82658da2d3b64bda0d735e51d65d2073",
   "counts": {
     "roots": 1,
     "k1": 2,

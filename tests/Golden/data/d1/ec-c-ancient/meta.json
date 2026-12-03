@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ec-c-ancient",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ec-c-ancient.json\u0022}",
-  "rulesSha256": "9b07b125f547866bf025a93a07542b8178b12deb66fca5dfa8ba29354c0f3831",
+  "rulesSha256": "078aa3319ec59decb010ebe07b66eda974e885ca6fa242131060aebc4c56d583",
   "counts": {
     "roots": 1,
     "k1": 29,

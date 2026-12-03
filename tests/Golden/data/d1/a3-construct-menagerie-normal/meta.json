@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "a3-construct-menagerie-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-construct-menagerie-normal.json\u0022}",
-  "rulesSha256": "81189a558fb38491e372272b1178d0c9b73d8b6a52276a9e1dcd96113ba73bac",
+  "rulesSha256": "21a29b8f19b0ab37452bf259d4c7062c2ca31c3f36b39e4a157744d19671daea",
   "counts": {
     "roots": 1,
     "k1": 11,

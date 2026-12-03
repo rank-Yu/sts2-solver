@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "v113-hopper-quest",
   "input": "{\u0022kind\u0022: \u0022fixture\u0022, \u0022fixture\u0022: \u0022fixtures/flash-v113-hopper-quest.json\u0022}",
-  "rulesSha256": "f2e674581927f2afe22ea548ccafa8f29a2c341f53eeaeab2a3f319d0f5d2936",
+  "rulesSha256": "8bee343ebe759568383b2ef03213017c3ee630195f8d6bfd135cf48df0acb2ce",
   "counts": {
     "roots": 1,
     "k1": 1,

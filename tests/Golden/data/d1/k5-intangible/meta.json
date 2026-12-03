@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "k5-intangible",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-k5-intangible.json\u0022}",
-  "rulesSha256": "e9705aaa5ffd61ad742789875d2facfa2bbdeed69b7226b10e1d9678ad39060c",
+  "rulesSha256": "ae2124e50428ebffe70e41c743fab8ae747b1f078cb82f2fb861466eb88b1b43",
   "counts": {
     "roots": 1,
     "k1": 10,

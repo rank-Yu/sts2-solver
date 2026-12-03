@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs2-sword-sage-forge",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs2-sword-sage-forge.json\u0022}",
-  "rulesSha256": "dedb471cd7ba044a0ba91b08ea92457d6c50607193bdde6be9bc97bc2ad5afa1",
+  "rulesSha256": "ca2b1a5d4c4245a3cd0ba8badb2894d27a3eda9da0eb9b5ea1ab4d50b48d9b7b",
   "counts": {
     "roots": 1,
     "k1": 5,

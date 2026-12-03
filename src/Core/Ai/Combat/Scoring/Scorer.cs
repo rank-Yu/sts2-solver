@@ -431,7 +431,6 @@ internal sealed partial class Scorer
         int potionUseCount = 0;
         int potionStrategicCost = 0;
         int explicitPotionStrategicCost = 0;
-        int dearestExplicitCost = 0;
         for (int slot = 0; slot < _score.RootPotionSlotCount && slot < Limits.PotionSlots; slot++)
         {
             ushort rootPotion = _score.RootPotions[slot];
@@ -447,7 +446,6 @@ internal sealed partial class Scorer
                 if (rootPotion != _score.FairyInABottlePotionId + 1)
                 {
                     explicitPotionStrategicCost = checked(explicitPotionStrategicCost + cost);
-                    dearestExplicitCost = Math.Max(dearestExplicitCost, cost);
                 }
             }
         }
@@ -461,11 +459,8 @@ internal sealed partial class Scorer
         int generatedAutomaticCost = (int)((uint)generatedCosts >> 16);
         potionStrategicCost = checked(potionStrategicCost + generatedExplicitCost + generatedAutomaticCost);
         explicitPotionStrategicCost = checked(explicitPotionStrategicCost + generatedExplicitCost);
-        // The generated uses are one packed sum, so they count as a single potion here: the dearest
-        // cost can only be overstated, never understated, and it still never falls along a route.
-        dearestExplicitCost = Math.Max(dearestExplicitCost, generatedExplicitCost);
         return new PotionUsage(potionUseCount, potionStrategicCost, explicitPotionStrategicCost,
-            automaticPotionUseCount, dearestExplicitCost);
+            automaticPotionUseCount);
     }
 
     public ScoreFeatures Features(in Battle battle, int actionCount, bool includeRetentionOnly = true)
@@ -965,7 +960,7 @@ internal sealed partial class Scorer
             score += ScoreWeights.RiskPenalty;
 
         (int potionUseCount, int potionStrategicCost, int explicitPotionStrategicCost,
-            int automaticPotionUseCount, _) = MeasurePotions(battle);
+            int automaticPotionUseCount) = MeasurePotions(battle);
         int defensiveBlockValue = MeasureDefensiveBlockReserve(battle, blockConsumed);
 
         // Retention-only projections (the existing search's StateEvaluation): the projected shuffle
@@ -3021,4 +3016,4 @@ internal sealed partial class Scorer
 
 /// <summary>The potion uses <see cref="Scorer.MeasurePotions"/> reads from a state.</summary>
 internal readonly record struct PotionUsage(int UseCount, int StrategicCost, int ExplicitStrategicCost,
-    int AutomaticUseCount, int DearestExplicitStrategicCost);
+    int AutomaticUseCount);

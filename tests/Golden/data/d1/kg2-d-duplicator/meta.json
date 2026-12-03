@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-d-duplicator",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-d-duplicator.json\u0022}",
-  "rulesSha256": "bc3bc03850d266532328e366652bded40ee16fcf6cca7b3b9bfb6b3f11ecd108",
+  "rulesSha256": "4ff1d31b62cfa4dd02f7123566e7ff8cd8a77b88468d260ba478eb40932030cb",
   "counts": {
     "roots": 1,
     "k1": 10,

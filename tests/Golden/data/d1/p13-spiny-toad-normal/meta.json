@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p13-spiny-toad-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-spiny-toad-normal.json\u0022}",
-  "rulesSha256": "2cd98df63852de92a6a93bbdc5216231612a6cdfbf4fcb5a988d662d8b85733d",
+  "rulesSha256": "a5dd7dbbce4caaf12192310a5a7f6dcef1aec3072bb9a12741a852b15653aac9",
   "counts": {
     "roots": 1,
     "k1": 7,

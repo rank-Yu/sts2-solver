@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ls-b-silent-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ls-b-silent-powers.json\u0022}",
-  "rulesSha256": "9d759fcaa3a06467d9b3d8c4a53eae12343e8ba0e8c4189b227b8673a67fcf35",
+  "rulesSha256": "ee676ee18d9f618f87c7dc57c0d1affa1717c90f6f61430b3ca428ed0431f376",
   "counts": {
     "roots": 1,
     "k1": 11,

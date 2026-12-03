@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-c-one-two-punch",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-c-one-two-punch.json\u0022}",
-  "rulesSha256": "2e6de72005f22c56c641f4366ac8e16c4e7f437bc5720c00b97e3073e00e8d66",
+  "rulesSha256": "dfe2bf0083601c14af9c54e8eb99541599730889c74489e0b2b9493666cd911a",
   "counts": {
     "roots": 1,
     "k1": 11,

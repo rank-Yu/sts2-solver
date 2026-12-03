@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ec-e-mad-science",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ec-e-mad-science.json\u0022}",
-  "rulesSha256": "8beba47be8e46ce0ff610aedc8a40569d7637ba56998bfffa8c0e609fc420a20",
+  "rulesSha256": "35dd5b9f596edb845f68cfbb66db93db612d6b780c23f5774520a8666577db2c",
   "counts": {
     "roots": 1,
     "k1": 14,

@@ -300,6 +300,36 @@ public sealed class Rules
     }
 
     /// <summary>
+    /// A copy whose potions carry the request's strategic costs (the player's 用药门槛), indexed by potion
+    /// id. Every other table is shared; a potion whose cost already matches keeps its entry.
+    /// </summary>
+    public Rules WithPotionStrategicCosts(int[] costs)
+    {
+        ArgumentNullException.ThrowIfNull(costs);
+        if (costs.Length != _potions.Length)
+            throw new ArgumentException($"药水成本表长度 {costs.Length} 与规则 {_potions.Length} 不一致。", nameof(costs));
+        PotionStats?[] potions = (PotionStats?[])_potions.Clone();
+        for (int id = 0; id < potions.Length; id++)
+        {
+            if (potions[id] is not { } stats || stats.StrategicCost == costs[id])
+                continue;
+            if (costs[id] < 0)
+                throw new ArgumentOutOfRangeException(nameof(costs), $"药水 {id} 的成本为负：{costs[id]}");
+            potions[id] = new PotionStats
+            {
+                Target = stats.Target,
+                Rarity = stats.Rarity,
+                StrategicCost = costs[id],
+                Vars = stats.Vars,
+                VarProps = stats.VarProps,
+            };
+        }
+        Rules copy = (Rules)MemberwiseClone();
+        copy._potions = potions;
+        return copy;
+    }
+
+    /// <summary>
     /// Number of constructor inputs that form the serialized schema. The K0 codec contract checks
     /// this against the writer's field count and mutates each field to prove it reaches the bytes.
     /// </summary>
@@ -307,7 +337,7 @@ public sealed class Rules
 
     private readonly CardStats?[][] _cards;
     private readonly decimal[][] _powerVars;
-    private readonly PotionStats?[] _potions;
+    private PotionStats?[] _potions;
     private readonly decimal[][] _relicVars;
     private readonly MonsterRules?[] _monsters;
     private readonly Dictionary<ushort, int> _spawnRules;

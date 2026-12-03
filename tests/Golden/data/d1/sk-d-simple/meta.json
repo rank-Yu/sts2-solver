@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "sk-d-simple",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-d-simple.json\u0022}",
-  "rulesSha256": "95b849d611c12015753cf0b6a2dd4b5d6301f098735c6669f4d5cfbbc4f7bb74",
+  "rulesSha256": "c203f3e68a7f1527af26b9b77c18dacc37ffc19eae2328677bfab03ee8d2c98f",
   "counts": {
     "roots": 1,
     "k1": 17,

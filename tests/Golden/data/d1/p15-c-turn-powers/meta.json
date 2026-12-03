@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-c-turn-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-c-turn-powers.json\u0022}",
-  "rulesSha256": "d5e7dd17815e74081576b9cfdae77ee18823c87ae89fb7851816f5d798e8e2ab",
+  "rulesSha256": "71c045f89db54a3fabe962d27afbda207aeeffaae772560160e183b28db957c2",
   "counts": {
     "roots": 1,
     "k1": 29,

@@ -312,8 +312,8 @@ internal static class IncumbentAndLoopChecks
         twoScore.PotionStrategicCost[regen] = 4;
         VictoryStopTarget stacked = new BeamSolver(rules, Options(1, potionConfig, twoScore)
             with { Potions = allowed }).PrepareVictoryTarget([two]);
-        Assert(stacked.EffectiveHpDeficit == -34 && stacked.StrategicHpDeficit == -40,
-            "stack regeneration before ticking, cap at full HP, and price both bottles together");
+        Assert(stacked.EffectiveHpDeficit == -32 && stacked.StrategicHpDeficit == -40,
+            "stack regeneration before ticking, cap at full HP, and price each bottle at its full cost");
         Assert(potionConfig.Enabled && !new BoundFeatures(potionConfig).EvaluatePruning(potionRoot, rules).RemainingUnknown,
             "regeneration has a finite estimate for both pruning and victory stopping");
     }

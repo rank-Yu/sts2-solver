@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "a3-axebots-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-axebots-normal.json\u0022}",
-  "rulesSha256": "66b00e1e22b2fe6bccefa87b0d96086e81c0d5829a72252be9e5351fd4f99265",
+  "rulesSha256": "bfde0aad7e535b2bf22421a14a658f9873985af78ffe355e9851ab867b50e4ed",
   "counts": {
     "roots": 1,
     "k1": 7,

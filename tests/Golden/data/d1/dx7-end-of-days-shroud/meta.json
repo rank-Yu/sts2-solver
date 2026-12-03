@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx7-end-of-days-shroud",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx7-end-of-days-shroud.json\u0022}",
-  "rulesSha256": "1d4c457e5962224539a1ac0d2d5e39766097409400057e344f85855fc5185885",
+  "rulesSha256": "891bc66926890784f367d1af82b015385b77954d5cb6f03d83369108955a817b",
   "counts": {
     "roots": 1,
     "k1": 4,

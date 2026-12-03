@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf3-hellraiser-entropy",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-hellraiser-entropy.json\u0022}",
-  "rulesSha256": "2dfadff1c2e6480eed086283cfe037f3e66cf7b0d5b2fea4d0ceeb11c21059aa",
+  "rulesSha256": "de2d397ed40304ce1c0923606389ae16635f528df1973440e377b7fe5469a999",
   "counts": {
     "roots": 1,
     "k1": 2,

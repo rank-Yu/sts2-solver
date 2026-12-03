@@ -1,13 +1,14 @@
 // Adapted from CombatSolver src/UI/SolverPotionStrategyPanel.cs at 5c773caa
 // (MIT License, Copyright (c) 2026 Torch1230 and contributors).
-// The mode button's labels and colors, the empty state and the ineligible tooltip are the original
-// ones. The button has two states (smart, disabled) and the page has two presets (all smart, all
-// protected); the original's forced mode and its presets are left out. Each potion is
-// one row (icon, "#slot name", fixed-width mode button) instead of a two-line card; rows come from
-// StrategyUiSnapshot, the presets are disabled when no potion takes a policy, and every change goes
-// through ICombatUiCommands and only saves for the next search.
+// The empty state and the ineligible tooltip are the original ones. The page is otherwise this Mod's:
+// a 用药门槛 heading with three presets, the rule and (in a progression-first boss fight) the boss
+// conversion under it, then one row per potion (icon, "#slot name", an HP box like the growth page and a
+// 禁用 check box). Rows come from StrategyUiSnapshot and every change goes through ICombatUiCommands and
+// only saves for the next search.
+using System.Globalization;
 using Godot;
 using MegaCrit.Sts2.Core.Models;
+using Sts2Solver.Import;
 
 namespace Sts2Solver;
 
@@ -16,9 +17,18 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
 {
     private const float IconSize = 32f;
     private const float RowHeight = 34f;
+    private const float GreyedIconAlpha = 0.45f;
 
-    private readonly Button _allSmart;
-    private readonly Button _allProtect;
+    private static readonly SearchPotionThresholdPreset[] Presets =
+    [
+        SearchPotionThresholdPreset.Conservative,
+        SearchPotionThresholdPreset.Balanced,
+        SearchPotionThresholdPreset.Aggressive,
+    ];
+
+    private readonly Dictionary<SearchPotionThresholdPreset, Button> _presets = [];
+    private readonly Label _rule;
+    private readonly Label _bossNotice;
     private readonly VBoxContainer _rows;
     private readonly Label _status;
     private readonly List<PotionRow> _potionRows = [];
@@ -32,20 +42,43 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         SizeFlagsVertical = SizeFlags.ExpandFill;
         AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
 
-        GridContainer presets = new()
+        VBoxContainer content = SolverSettingsControls.CreatePageContent("PotionContent");
+        HBoxContainer heading = new()
         {
-            Name = "PotionPresets",
-            Columns = 2,
+            Name = "PotionThresholdHeading",
             MouseFilter = MouseFilterEnum.Pass,
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
         };
-        presets.AddThemeConstantOverride("h_separation", SolverUiTokens.Spacing.Sm);
-        presets.AddThemeConstantOverride("v_separation", SolverUiTokens.Spacing.Sm);
-        _allSmart = CreatePreset(presets, SolverText.Get("ui.all_smart"), "AllSmart",
-            () => CombatUiCommands.Instance.SetAllPotionDirectives(SolverPotionMode.Smart));
-        _allProtect = CreatePreset(presets, SolverText.Get("ui.protect_all"), "AllProtected",
-            () => CombatUiCommands.Instance.SetAllPotionDirectives(SolverPotionMode.Disabled));
-        AddChild(presets);
+        heading.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Xs);
+        Label title = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_thresholds"),
+            SolverUiTokens.Type.Body, SolverUiTokens.Palette.TextPrimary);
+        title.Name = "PotionThresholdTitle";
+        title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        title.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        heading.AddChild(title);
+        foreach (SearchPotionThresholdPreset preset in Presets)
+            _presets[preset] = CreatePreset(heading, preset);
+        content.AddChild(heading);
+
+        _rule = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_threshold_rule"),
+            SolverUiTokens.Type.Caption, SolverUiTokens.Palette.TextSecondary);
+        _rule.Name = "PotionThresholdRule";
+        _rule.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        content.AddChild(_rule);
+        _bossNotice = SolverUiTokens.CreateLabel(string.Empty, SolverUiTokens.Type.Caption,
+            SolverUiTokens.Palette.Warning);
+        _bossNotice.Name = "PotionBossNotice";
+        _bossNotice.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _bossNotice.Visible = false;
+        content.AddChild(_bossNotice);
+        content.AddChild(new ColorRect
+        {
+            Name = "PotionDivider",
+            Color = SolverUiTokens.Palette.BorderSubtle,
+            CustomMinimumSize = new Vector2(0, 1),
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+            MouseFilter = MouseFilterEnum.Ignore,
+        });
 
         _rows = new VBoxContainer
         {
@@ -54,7 +87,8 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
         };
         _rows.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
-        AddChild(SolverSettingsControls.CreatePageScroll(_rows));
+        content.AddChild(_rows);
+        AddChild(SolverSettingsControls.CreatePageScroll(content));
 
         _status = SolverUiTokens.CreateLabel(string.Empty, SolverUiTokens.Type.Caption,
             SolverUiTokens.Palette.Success);
@@ -76,43 +110,103 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         Apply(CombatUiStore.Snapshot);
     }
 
+    /// <summary>
+    /// Shows the presets, the boss conversion and one row per potion; a box being edited keeps its text.
+    /// A disabled potion's row is greyed and its box cannot be edited.
+    /// </summary>
     public void Apply(CombatUiSnapshot snapshot)
     {
-        PotionSlotUi[] potions = snapshot.Strategy.Potions;
+        StrategyUiSnapshot strategy = snapshot.Strategy;
+        foreach ((SearchPotionThresholdPreset preset, Button button) in _presets)
+            button.SetPressedNoSignal(!strategy.PotionThresholdsCustom && strategy.PotionThresholdPreset == preset);
+        string boss = BossNotice(strategy);
+        _bossNotice.Text = boss;
+        _bossNotice.Visible = boss.Length != 0;
+
+        PotionSlotUi[] potions = strategy.Potions;
         string key = string.Join('|', potions.Select(static potion =>
-            $"{potion.Slot}:{potion.PotionId}:{potion.CanAssignPolicy}"));
+            $"{potion.Slot}:{potion.PotionId}:{potion.CanAssignPolicy}:{potion.ThresholdFixed}"));
         if (key != _rowsKey)
         {
             Rebuild(potions);
             _rowsKey = key;
         }
-        bool anyAssignable = false;
         for (int index = 0; index < potions.Length; index++)
-        {
-            SolverPotionMode mode = ParseMode(potions[index].Mode);
-            PotionRow row = _potionRows[index];
-            row.Mode = mode;
-            ApplyModeButton(row.Button, mode, row.CanAssign);
-            anyAssignable |= row.CanAssign;
-        }
-        _allSmart.Disabled = !anyAssignable;
-        _allProtect.Disabled = !anyAssignable;
+            ApplyRow(_potionRows[index], potions[index]);
     }
 
-    public bool CommitPending() => true;
-
-    private Button CreatePreset(GridContainer grid, string text, string name, Func<bool> command)
+    public bool CommitPending()
     {
-        Button button = SolverUiTokens.CreateButton(text, SolverButtonStyle.Secondary);
-        button.Name = name;
-        button.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        foreach (PotionRow row in _potionRows)
+        {
+            if (!Commit(row))
+                return false;
+        }
+        return true;
+    }
+
+    public override void _Input(InputEvent inputEvent)
+    {
+        // Clicking outside the focused text box ends editing, so the game regains its keys.
+        if (IsVisibleInTree()
+            && inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } click
+            && GetViewport().GuiGetFocusOwner() is LineEdit focused
+            && IsAncestorOf(focused)
+            && !SolverSettingsControls.EditingArea(focused).GetGlobalRect().HasPoint(click.Position))
+        {
+            focused.ReleaseFocus();
+        }
+    }
+
+    /// <summary>
+    /// The boss line: a progression-first act boss converts the threshold for the act's healing, a
+    /// progression-first final boss drinks only to win or survive; any other fight has none.
+    /// </summary>
+    internal static string BossNotice(StrategyUiSnapshot strategy) => strategy.BossHpRelief switch
+    {
+        "act_clear_heal" when strategy.ActTransitionBossHpStrategy == SearchBossHpStrategy.ProgressionFirst
+            => strategy.ActNumber switch
+            {
+                1 => SolverText.Get("ui.potion_threshold_boss_act_1"),
+                2 => SolverText.Get("ui.potion_threshold_boss_act_2"),
+                _ => SolverText.Get("ui.potion_threshold_boss_act"),
+            },
+        "run_ending" when strategy.FinalBossHpStrategy == SearchBossHpStrategy.ProgressionFirst
+            => SolverText.Get("ui.potion_threshold_boss_final"),
+        _ => string.Empty,
+    };
+
+    /// <summary>The threshold box's hover text, naming the revive relic and potion in the game's language.</summary>
+    internal static string ThresholdTooltip()
+        => SolverText.Format("ui.potion_threshold_tooltip",
+            CombatDisplayNames.RelicTitle("LIZARD_TAIL"),
+            CombatDisplayNames.PotionTitle("FAIRY_IN_A_BOTTLE"));
+
+    private Button CreatePreset(HBoxContainer heading, SearchPotionThresholdPreset preset)
+    {
+        (string text, string tooltip) = preset switch
+        {
+            SearchPotionThresholdPreset.Conservative => ("ui.conservative", "ui.preset_conservative_tooltip"),
+            SearchPotionThresholdPreset.Balanced => ("ui.balanced", "ui.preset_balanced_tooltip"),
+            _ => ("ui.aggressive", "ui.preset_aggressive_tooltip"),
+        };
+        Button button = SolverUiTokens.CreateButton(SolverText.Get(text), SolverButtonStyle.Secondary);
+        button.Name = $"Threshold{preset}";
+        button.ToggleMode = true;
+        button.TooltipText = SolverText.Get(tooltip);
+        button.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        button.AddThemeColorOverride("font_color", SolverUiTokens.Palette.TextSecondary);
+        button.AddThemeColorOverride("font_pressed_color", SolverUiTokens.Palette.Accent);
+        button.AddThemeColorOverride("font_hover_pressed_color", SolverUiTokens.Palette.Accent);
         button.Pressed += () =>
         {
-            bool accepted = command();
-            ModLog.Info($"[Sts2Solver] UI_ACTION action=potion_preset preset={name} accepted={accepted}");
+            bool accepted = CombatUiCommands.Instance.SetPotionThresholdPreset(preset);
+            ModLog.Info(
+                $"[Sts2Solver] UI_ACTION action=potion_threshold_preset preset={preset} accepted={accepted}");
             ShowSaved(accepted);
+            Apply(CombatUiStore.Snapshot);
         };
-        grid.AddChild(button);
+        heading.AddChild(button);
         return button;
     }
 
@@ -147,7 +241,7 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
             CustomMinimumSize = new Vector2(0, RowHeight),
         };
         row.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
-        row.AddChild(new TextureRect
+        TextureRect icon = new()
         {
             Name = "PotionIcon",
             Texture = PotionImage(potion.PotionId),
@@ -156,7 +250,8 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             MouseFilter = MouseFilterEnum.Ignore,
-        });
+        };
+        row.AddChild(icon);
         Label title = SolverUiTokens.CreateLabel(
             $"#{potion.Slot + 1} {CombatDisplayNames.PotionTitle(potion.PotionId)}",
             SolverUiTokens.Type.Body, SolverUiTokens.Palette.TextPrimary);
@@ -164,91 +259,149 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         title.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         row.AddChild(title);
-        Button button = SolverUiTokens.CreateButton(string.Empty, SolverButtonStyle.Secondary);
-        button.Name = "PotionModeButton";
-        button.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        row.AddChild(button);
+        (PanelContainer box, LineEdit edit) = SolverSettingsControls.CreateHpInput();
+        box.Name = "PotionThreshold";
+        string tooltip = !potion.CanAssignPolicy
+            ? SolverText.Get("ui.this_potion_has_no_selectable_use_policy")
+            : potion.ThresholdFixed
+                ? SolverText.Get("ui.potion_threshold_fixed")
+                : ThresholdTooltip();
+        box.TooltipText = tooltip;
+        edit.TooltipText = tooltip;
+        row.AddChild(box);
+        CheckBox disabled = CreateDisableBox();
+        disabled.TooltipText = potion.CanAssignPolicy
+            ? SolverText.Get("ui.potion_disable_tooltip")
+            : SolverText.Get("ui.this_potion_has_no_selectable_use_policy");
+        row.AddChild(disabled);
         _rows.AddChild(row);
-        SolverUiTokens.FitWidestText(button,
-            ModeText(SolverPotionMode.Smart), ModeText(SolverPotionMode.Disabled));
-        PotionRow potionRow = new(potion.Slot, potion.PotionId, potion.CanAssignPolicy, button);
-        if (potion.CanAssignPolicy)
-            button.Pressed += () => CycleMode(potionRow);
+        PotionRow potionRow = new(potion.Slot, potion.PotionId, potion.CanAssignPolicy, potion.ThresholdFixed,
+            icon, title, edit, disabled);
+        disabled.Toggled += pressed => SetDisabled(potionRow, pressed);
+        edit.TextSubmitted += _ => Commit(potionRow);
+        edit.FocusExited += () => Commit(potionRow);
+        edit.TextChanged += _ => ColorNumber(potionRow);
         return potionRow;
     }
 
-    private void CycleMode(PotionRow row)
+    private static CheckBox CreateDisableBox()
     {
-        SolverPotionMode next = row.Mode == SolverPotionMode.Smart
-            ? SolverPotionMode.Disabled
-            : SolverPotionMode.Smart;
-        bool accepted = CombatUiCommands.Instance.SetPotionDirective(row.Slot, row.PotionId, next);
+        CheckBox box = new()
+        {
+            Name = "PotionDisabled",
+            Text = SolverText.Get("ui.disable"),
+            FocusMode = FocusModeEnum.None,
+            MouseDefaultCursorShape = CursorShape.PointingHand,
+            SizeFlagsVertical = SizeFlags.ShrinkCenter,
+        };
+        box.AddThemeFontSizeOverride("font_size", SolverUiTokens.Type.Body);
+        Texture2D on = SolverUiTokens.CheckTexture(true);
+        Texture2D off = SolverUiTokens.CheckTexture(false);
+        box.AddThemeIconOverride("checked", on);
+        box.AddThemeIconOverride("unchecked", off);
+        box.AddThemeIconOverride("checked_disabled", on);
+        box.AddThemeIconOverride("unchecked_disabled", off);
+        box.AddThemeConstantOverride("h_separation", SolverUiTokens.Spacing.Xs);
+        StyleBoxEmpty empty = new();
+        foreach (string state in new[] { "normal", "hover", "pressed", "hover_pressed", "focus", "disabled" })
+            box.AddThemeStyleboxOverride(state, empty);
+        foreach (string color in new[] { "font_color", "font_hover_color", "font_pressed_color",
+                     "font_hover_pressed_color", "font_focus_color" })
+            box.AddThemeColorOverride(color, SolverUiTokens.Palette.TextSecondary);
+        box.AddThemeColorOverride("font_disabled_color", SolverUiTokens.Palette.TextMuted);
+        return box;
+    }
+
+    private static void ApplyRow(PotionRow row, PotionSlotUi potion)
+    {
+        bool disabled = potion.Mode == "disabled";
+        row.Disabled.SetPressedNoSignal(disabled);
+        row.Disabled.Disabled = !row.CanAssign;
+        bool editable = row.CanAssign && !row.Fixed && !disabled;
+        if (!editable && row.Edit.HasFocus())
+            row.Edit.ReleaseFocus();
+        row.Edit.Editable = editable;
+        row.Edit.FocusMode = editable ? FocusModeEnum.All : FocusModeEnum.None;
+        bool active = row.CanAssign && !disabled;
+        row.Title.AddThemeColorOverride("font_color",
+            active ? SolverUiTokens.Palette.TextPrimary : SolverUiTokens.Palette.TextMuted);
+        row.Icon.Modulate = new Color(1f, 1f, 1f, active ? 1f : GreyedIconAlpha);
+        if (!row.Edit.HasFocus())
+            Show(row, row.CanAssign ? potion.Threshold.ToString(SolverText.Culture) : "—");
+    }
+
+    private void SetDisabled(PotionRow row, bool disabled)
+    {
+        SolverPotionMode mode = disabled ? SolverPotionMode.Disabled : SolverPotionMode.Smart;
+        bool accepted = CombatUiCommands.Instance.SetPotionDirective(row.Slot, row.PotionId, mode);
         ModLog.Info(
-            $"[Sts2Solver] UI_ACTION action=potion_mode slot={row.Slot} potion={row.PotionId} " +
-            $"mode={next} accepted={accepted}");
+            $"[Sts2Solver] UI_ACTION action=potion_disabled slot={row.Slot} potion={row.PotionId} " +
+            $"disabled={disabled} accepted={accepted}");
         ShowSaved(accepted);
+        Apply(CombatUiStore.Snapshot);
+    }
+
+    private bool Commit(PotionRow row)
+    {
+        if (row.Edit.Text == row.Shown || !row.Edit.Editable)
+            return true;
+        if (!int.TryParse(row.Edit.Text.Trim(), NumberStyles.None, SolverText.Culture, out int value)
+            || value > PotionThresholds.Maximum)
+        {
+            row.Edit.AddThemeColorOverride("font_color", SolverUiTokens.Palette.Danger);
+            SetStatus(SolverText.Format("ui.enter_an_integer_from_to",
+                    PotionThresholds.Minimum, PotionThresholds.Maximum),
+                SolverUiTokens.Palette.Danger);
+            row.Edit.GrabFocus();
+            return false;
+        }
+        Show(row, value.ToString(SolverText.Culture));
+        bool accepted = CombatUiCommands.Instance.SetPotionThreshold(row.PotionId, value);
+        ModLog.Info(
+            $"[Sts2Solver] UI_ACTION action=potion_threshold potion={row.PotionId} value={value} accepted={accepted}");
+        ShowSaved(accepted);
+        // Rows holding the same potion type share the threshold.
+        Apply(CombatUiStore.Snapshot);
+        return accepted;
     }
 
     private void ShowSaved(bool accepted)
-    {
-        _status.AddThemeColorOverride("font_color",
+        => SetStatus(accepted
+                ? SolverText.Get("ui.saved_applies_to_the_next_search")
+                : SolverText.Get("ui.saving_failed_details_are_in_the_game_log"),
             accepted ? SolverUiTokens.Palette.Success : SolverUiTokens.Palette.Danger);
-        _status.Text = accepted
-            ? SolverText.Get("ui.saved_applies_to_the_next_search")
-            : SolverText.Get("ui.saving_failed_details_are_in_the_game_log");
+
+    private void SetStatus(string text, Color color)
+    {
+        _status.AddThemeColorOverride("font_color", color);
+        _status.Text = text;
     }
 
-    private static SolverPotionMode ParseMode(string code) => code switch
+    /// <summary>Displays a saved value; a box still showing it has nothing to commit.</summary>
+    private static void Show(PotionRow row, string text)
     {
-        "smart" => SolverPotionMode.Smart,
-        "disabled" => SolverPotionMode.Disabled,
-        _ => throw new InvalidDataException($"未知的药水策略码：{code}"),
-    };
-
-    private static string ModeText(SolverPotionMode mode) => mode switch
-    {
-        SolverPotionMode.Disabled => "✕  " + SolverText.Get("ui.disabled_protected"),
-        _ => "—  " + SolverText.Get("ui.smart_use"),
-    };
-
-    private static void ApplyModeButton(Button button, SolverPotionMode mode, bool canAssign)
-    {
-        Color tone = mode switch
+        row.Shown = text;
+        if (row.Edit.Text != text)
         {
-            SolverPotionMode.Disabled => SolverUiTokens.Palette.Danger,
-            _ => SolverUiTokens.Palette.TextSecondary,
-        };
-        button.Text = ModeText(mode);
-        button.Disabled = !canAssign;
-        button.TooltipText = !canAssign
-            ? SolverText.Get("ui.this_potion_has_no_selectable_use_policy")
-            : mode == SolverPotionMode.Smart
-                ? SolverText.Get("ui.includes_the_potion_cost_when_comparing_routes_with_or_without")
-                : string.Empty;
-        button.AddThemeColorOverride("font_color", tone);
-        button.AddThemeColorOverride("font_hover_color", tone.Lightened(0.12f));
-        button.AddThemeColorOverride("font_pressed_color", tone.Darkened(0.12f));
-        button.AddThemeColorOverride("font_hover_pressed_color", tone.Darkened(0.12f));
-        button.AddThemeColorOverride("font_disabled_color", SolverUiTokens.Palette.TextMuted);
-        Color background = SolverUiTokens.Palette.SurfaceRaised;
-        Color border = SolverUiTokens.Palette.BorderSubtle;
-        button.AddThemeStyleboxOverride("normal", ModeBox(background, border));
-        button.AddThemeStyleboxOverride("hover", ModeBox(SolverUiTokens.Palette.SurfaceHover,
-            SolverUiTokens.Palette.Border));
-        button.AddThemeStyleboxOverride("pressed", ModeBox(background.Darkened(0.12f), border));
-        button.AddThemeStyleboxOverride("hover_pressed", ModeBox(background.Darkened(0.12f), border));
-        button.AddThemeStyleboxOverride("disabled", ModeBox(SolverUiTokens.Palette.Background, border));
+            row.Edit.Text = text;
+            // Setting the text puts the caret at the start; typing then would go in front of the number.
+            row.Edit.CaretColumn = text.Length;
+        }
+        ColorNumber(row);
     }
 
-    private static StyleBoxFlat ModeBox(Color background, Color border)
-        => SolverUiTokens.CreateBox(background, border, SolverUiTokens.Radius.Small,
-            SolverUiTokens.Spacing.Sm, SolverUiTokens.Spacing.Xs);
+    /// <summary>Zero and boxes that cannot be edited are muted; other numbers use the primary text color.</summary>
+    private static void ColorNumber(PotionRow row)
+        => row.Edit.AddThemeColorOverride("font_color", !row.Edit.Editable || row.Edit.Text.Trim() == "0"
+            ? SolverUiTokens.Palette.TextMuted
+            : SolverUiTokens.Palette.TextPrimary);
 
     private static Texture2D PotionImage(string nativeId)
         => ModelDb.All.OfType<PotionModel>().FirstOrDefault(potion => potion.Id.Entry == nativeId)?.Image
             ?? throw new InvalidDataException($"找不到药水 {nativeId} 的图标。");
 
-    private sealed class PotionRow(int slot, string potionId, bool canAssign, Button button)
+    private sealed class PotionRow(int slot, string potionId, bool canAssign, bool fixedThreshold,
+        TextureRect icon, Label title, LineEdit edit, CheckBox disabled)
     {
         public int Slot { get; } = slot;
 
@@ -256,19 +409,30 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
 
         public bool CanAssign { get; } = canAssign;
 
-        public Button Button { get; } = button;
+        public bool Fixed { get; } = fixedThreshold;
 
-        public SolverPotionMode Mode { get; set; }
+        public TextureRect Icon { get; } = icon;
+
+        public Label Title { get; } = title;
+
+        public LineEdit Edit { get; } = edit;
+
+        public CheckBox Disabled { get; } = disabled;
+
+        public string Shown { get; set; } = string.Empty;
     }
 
 #if STS2_SOLVER_TESTING
-    internal Button AllSmartButtonForTest => _allSmart;
+    internal Button PresetButtonForTest(SearchPotionThresholdPreset preset) => _presets[preset];
 
-    internal Button AllProtectButtonForTest => _allProtect;
+    internal Label RuleLabelForTest => _rule;
+
+    internal Label BossNoticeForTest => _bossNotice;
 
     internal string StatusTextForTest => _status.Text;
 
-    internal IReadOnlyList<(int Slot, string PotionId, bool CanAssign, Button Button)> RowsForTest
-        => [.. _potionRows.Select(static row => (row.Slot, row.PotionId, row.CanAssign, row.Button))];
+    internal IReadOnlyList<(int Slot, string PotionId, bool CanAssign, LineEdit Edit, CheckBox Disabled, Label Title)>
+        RowsForTest
+        => [.. _potionRows.Select(static row => (row.Slot, row.PotionId, row.CanAssign, row.Edit, row.Disabled, row.Title))];
 #endif
 }

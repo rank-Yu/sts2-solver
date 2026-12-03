@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p16-c-instanced-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-c-instanced-powers.json\u0022}",
-  "rulesSha256": "1d2e2ca54c4ceaf6d6166e5647b88cf4673a22d9bf20ff53d968a2db9432c54d",
+  "rulesSha256": "2e4bd2d3d2e03b0f7e84c8395e874d2a5a27719daadb190dc2f4a19c8779d17e",
   "counts": {
     "roots": 1,
     "k1": 11,

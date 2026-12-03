@@ -6,12 +6,6 @@ using Sts2Solver.Simulation.Combat;
 
 namespace Sts2Solver;
 
-internal enum SolverPotionPreset
-{
-    Smart,
-    ProtectAll,
-}
-
 /// <summary>The per-potion modes wired into the search request.</summary>
 internal enum SolverPotionMode
 {
@@ -39,7 +33,7 @@ internal enum SolverDeploymentSpeed
 /// </summary>
 internal sealed record SolverSettingsData
 {
-    internal const int CurrentSchemaVersion = 9;
+    internal const int CurrentSchemaVersion = 10;
 
     public int SchemaVersion { get; init; } = CurrentSchemaVersion;
 
@@ -248,9 +242,17 @@ internal sealed record SolverPotionSettings
 {
     public PotionUseMode DefaultMode { get; init; } = PotionUseMode.Smart;
 
-    public SolverPotionPreset Preset { get; init; } = SolverPotionPreset.Smart;
-
     public PotionSlotDirective[] Directives { get; init; } = [];
+
+    /// <summary>The 用药门槛 preset every potion type without an entry in <see cref="Thresholds"/> follows.</summary>
+    public SearchPotionThresholdPreset ThresholdPreset { get; init; } = SearchPotionThresholdPreset.Balanced;
+
+    /// <summary>
+    /// 用药门槛 set for single potion types, by native potion id. An entry never equals the preset's value,
+    /// so the page lights the preset exactly when this is empty. Ids the running game version does not
+    /// know are kept and ignored.
+    /// </summary>
+    public Dictionary<string, int> Thresholds { get; init; } = new(StringComparer.Ordinal);
 
     internal void Validate()
     {
@@ -258,8 +260,18 @@ internal sealed record SolverPotionSettings
             throw new InvalidDataException($"未知药水默认策略：{DefaultMode}");
         if (Directives is null)
             throw new InvalidDataException("设置缺少 search.potions.directives。");
-        if (!Enum.IsDefined(Preset))
-            throw new InvalidDataException($"未知药水预设：{Preset}");
+        if (!Enum.IsDefined(ThresholdPreset))
+            throw new InvalidDataException($"未知用药门槛档位：{ThresholdPreset}");
+        if (Thresholds is null)
+            throw new InvalidDataException("设置缺少 search.potions.thresholds。");
+        foreach ((string potionId, int hp) in Thresholds)
+        {
+            if (string.IsNullOrEmpty(potionId))
+                throw new InvalidDataException("用药门槛缺少药水 id。");
+            if (hp is < PotionThresholds.Minimum or > PotionThresholds.Maximum)
+                throw new InvalidDataException(
+                    $"用药门槛 {potionId} 必须在 {PotionThresholds.Minimum}..{PotionThresholds.Maximum}：{hp}");
+        }
         HashSet<(int Slot, string PotionId)> seen = [];
         foreach (PotionSlotDirective directive in Directives)
         {
@@ -314,6 +326,33 @@ internal sealed record SolverPotionSettings
                 .ThenBy(item => item.PotionId, StringComparer.Ordinal)
                 .ToArray(),
         };
+    }
+
+    /// <summary>Switches every potion type to a preset; single-type thresholds are dropped.</summary>
+    internal SolverPotionSettings ApplyThresholdPreset(SearchPotionThresholdPreset preset)
+    {
+        if (!Enum.IsDefined(preset))
+            throw new ArgumentOutOfRangeException(nameof(preset));
+        return this with
+        {
+            ThresholdPreset = preset,
+            Thresholds = new Dictionary<string, int>(StringComparer.Ordinal),
+        };
+    }
+
+    /// <summary>Sets one potion type's threshold; the preset's own value removes the entry.</summary>
+    internal SolverPotionSettings ApplyThreshold(string potionId, int hp)
+    {
+        if (string.IsNullOrEmpty(potionId))
+            throw new ArgumentException("药水 id 不能为空。", nameof(potionId));
+        if (hp is < PotionThresholds.Minimum or > PotionThresholds.Maximum)
+            throw new ArgumentOutOfRangeException(nameof(hp));
+        Dictionary<string, int> thresholds = new(Thresholds, StringComparer.Ordinal);
+        if (hp == PotionThresholds.PresetValue(potionId, ThresholdPreset))
+            thresholds.Remove(potionId);
+        else
+            thresholds[potionId] = hp;
+        return this with { Thresholds = thresholds };
     }
 }
 

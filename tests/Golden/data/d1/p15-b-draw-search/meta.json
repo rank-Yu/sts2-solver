@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-b-draw-search",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-b-draw-search.json\u0022}",
-  "rulesSha256": "b210b713e263d660b140cd41167a2f7f209040f608542b89ddacff22f9d267b9",
+  "rulesSha256": "290cdca5abc3d815c91e49ad77a1f008b9282e313400d291fb3746ede0bc20ea",
   "counts": {
     "roots": 1,
     "k1": 141,

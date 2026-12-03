@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "r2-b-relic-turns",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r2-b-relic-turns.json\u0022}",
-  "rulesSha256": "5ac514ff9e173513867264dc866817ef499888ed8ca048ff260109dfe96e26af",
+  "rulesSha256": "7068a7e3537bbe7379813aff20a44581c927223ba9472dc7a02713b47f21bec2",
   "counts": {
     "roots": 1,
     "k1": 16,

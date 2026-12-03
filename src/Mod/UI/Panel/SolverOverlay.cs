@@ -190,7 +190,6 @@ internal sealed partial class SolverOverlay : CanvasLayer
         root.AddChild(BuildHeader());
         root.AddChild(CreateTheftNotice());
         root.AddChild(CreateSearchLimitHint());
-        root.AddChild(CreatePerformanceHint());
 
         HBoxContainer contentColumns = new()
         {
@@ -557,9 +556,6 @@ internal sealed partial class SolverOverlay : CanvasLayer
     private void OnDefaultsRestored()
     {
         ResetOverlayPosition();
-        SetPerformanceHintVisible(_presentation == SolverOverlayPresentation.Ready
-            && _lastOverlay is { ProjectedBattleHpLossKnown: true } overlay
-            && IsSignificantBattleHpLoss(true, overlay.ProjectedBattleHpLost));
         QueueLayout();
     }
 

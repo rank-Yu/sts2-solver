@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Played [b]{0}[/b] cards; combat or the turn ended during execution.",
   "ui.played_cards_and_submitted_end_turn": "Played [b]{0}[/b] cards and submitted End Turn.",
   "ui.planned_through_turn": "Planned through turn {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "This fight has substantial HP loss. For a better result, try High or Extra High in Settings > Performance. Click to dismiss permanently.",
   "ui.solver_memory_monitor": "Solver memory monitor",
   "ui.turn_live_check_predicts_death": "Turn {0}    Live check predicts death",
   "ui.turn_live_check_predicts_higher_hp_loss": "Turn {0}    Live check predicts higher HP loss",

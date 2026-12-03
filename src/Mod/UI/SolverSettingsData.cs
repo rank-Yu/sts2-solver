@@ -33,7 +33,7 @@ internal enum SolverDeploymentSpeed
 /// </summary>
 internal sealed record SolverSettingsData
 {
-    internal const int CurrentSchemaVersion = 10;
+    internal const int CurrentSchemaVersion = 11;
 
     public int SchemaVersion { get; init; } = CurrentSchemaVersion;
 
@@ -416,9 +416,6 @@ internal sealed record SolverUiSettings
     public float Opacity { get; init; } = 0.65f;
 
     public SolverUiTheme Theme { get; init; } = SolverUiTheme.Dark;
-
-    /// <summary>Show the significant-battle-damage hint until the player dismisses it.</summary>
-    public bool ShowBattleDamagePerformanceHint { get; init; } = true;
 
     /// <summary>Draw the in-game guide (card, target and choice markers) for the next route step.</summary>
     public bool ShowGuide { get; init; }

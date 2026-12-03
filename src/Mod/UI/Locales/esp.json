@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Se jugaron [b]{0}[/b] cartas. El turno o el combate terminó durante la ejecución.",
   "ui.played_cards_and_submitted_end_turn": "Se jugaron [b]{0}[/b] cartas y se dio la orden de terminar el turno.",
   "ui.planned_through_turn": "Planificado a través del turno de combate {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Esta pelea tiene una pérdida sustancial de HP. Para obtener mejores resultados, pruebe Alto o Muy alto en Ajustes > Rendimiento. Haga clic para descartar permanentemente.",
   "ui.solver_memory_monitor": "Monitor de memoria del solucionador",
   "ui.turn_live_check_predicts_death": "Turno {0}: la comprobación prevé la muerte",
   "ui.turn_live_check_predicts_higher_hp_loss": "Turno {0}: la comprobación prevé una pérdida de vida mayor",

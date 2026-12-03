@@ -8,7 +8,6 @@ namespace Sts2Solver;
 internal sealed partial class SolverOverlay
 {
     private PanelContainer? _summaryPanel;
-    private PanelContainer? _summaryStatusBadge;
     private Label? _summaryStateLabel;
     private Label? _summaryContextLabel;
     private RichTextLabel? _summaryText;
@@ -37,19 +36,25 @@ internal sealed partial class SolverOverlay
         };
         statisticsRow.AddThemeConstantOverride("h_separation", SolverUiTokens.Spacing.Md);
         statisticsRow.AddThemeConstantOverride("v_separation", SolverUiTokens.Spacing.Xs);
-        _summaryStatusBadge = new PanelContainer
+        PanelContainer statusBadge = new()
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
             CustomMinimumSize = new Vector2(0, 24),
             SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin,
         };
+        statusBadge.AddThemeStyleboxOverride("panel", SolverUiTokens.CreateBox(
+            SolverUiTokens.Palette.SurfaceRaised,
+            SolverUiTokens.Palette.BorderSubtle,
+            SolverUiTokens.Radius.Small,
+            horizontalPadding: SolverUiTokens.Spacing.Sm,
+            verticalPadding: 2));
         _summaryStateLabel = SolverUiTokens.CreateLabel(
             SolverText.Get("ui.waiting_for_combat"),
             SolverUiTokens.Type.Caption,
             SolverUiTokens.Palette.TextMuted);
-        _summaryStatusBadge.AddChild(_summaryStateLabel);
-        statusRow.AddChild(_summaryStatusBadge);
+        statusBadge.AddChild(_summaryStateLabel);
+        statusRow.AddChild(statusBadge);
         _summaryContextLabel = SolverUiTokens.CreateLabel(
             string.Empty,
             SolverUiTokens.Type.Body,
@@ -153,15 +158,6 @@ internal sealed partial class SolverOverlay
             return;
         _summaryStateLabel.Text = text;
         _summaryStateLabel.AddThemeColorOverride("font_color", color);
-        if (_summaryStatusBadge != null)
-        {
-            _summaryStatusBadge.AddThemeStyleboxOverride("panel", SolverUiTokens.CreateBox(
-                SolverUiTokens.Palette.SurfaceRaised,
-                SolverUiTokens.Palette.BorderSubtle,
-                SolverUiTokens.Radius.Small,
-                horizontalPadding: SolverUiTokens.Spacing.Sm,
-                verticalPadding: 2));
-        }
         if (_summaryContextLabel != null)
         {
             _summaryContextLabel.Text = context;

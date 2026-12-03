@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "已打出 [b]{0}[/b] 張牌；戰鬥或目前回合已在執行期間結束。",
   "ui.played_cards_and_submitted_end_turn": "已依建議路線打出 [b]{0}[/b] 張牌，並提交結束回合動作。",
   "ui.planned_through_turn": "已規劃至第 {0} 回合",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "本戰出現大戰損，若對結果不滿意可以前往 設定 > 效能，將效能預設調至高或極高後重試。點擊本訊息之後不再提示",
   "ui.solver_memory_monitor": "求解器記憶體與效能監視",
   "ui.turn_live_check_predicts_death": "第 {0} 回合 實機複核將死亡",
   "ui.turn_live_check_predicts_higher_hp_loss": "第 {0} 回合 實機復核戰損上升",

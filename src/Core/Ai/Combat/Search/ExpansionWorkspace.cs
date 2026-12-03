@@ -122,6 +122,7 @@ internal sealed partial class BeamSolver
         private static readonly Battle EmptyBattle = default;
 
         private readonly BeamSolver _solver;
+        private int _choiceSelections;
         private readonly PlayerAction[] _actions = new PlayerAction[Kernel.MaxLegalActions];
         private readonly PlayerAction[] _commitmentActions = new PlayerAction[Kernel.MaxLegalActions];
 
@@ -990,6 +991,11 @@ internal sealed partial class BeamSolver
             Span<Card> capturedPowers = stackalloc Card[Limits.MaxChoiceOptions];
             for (int index = 0; index < count; index++)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+                // Nested selections can keep a single parent expanding for the entire member budget.
+                if (_solver._options.DeadlineExpired != null && (++_choiceSelections & 31) == 0
+                    && _solver.DeadlineExpired())
+                    throw new SearchDeadlineException();
                 ChoiceEffect? effect = primaryEffect;
                 scoped ReadOnlySpan<Card> chosenPowers = selectedPowers;
                 if (captureFetchedPowers)
@@ -1034,16 +1040,12 @@ internal sealed partial class BeamSolver
                         ParentEnergy = choiceParentEnergy,
                     });
                 }
-                PlayerAction withChoice;
-                try
+                if (action.ChoiceCount >= Limits.MaxChoices)
                 {
-                    withChoice = action.WithChoice(selections[index]);
-                }
-                catch (CapacityException ex)
-                {
-                    EmitBranchDrop(ex.Region);
+                    EmitBranchDrop("Action.Choices");
                     continue;
                 }
+                PlayerAction withChoice = action.WithChoice(selections[index]);
                 ExpandAction(in parent, fetchedParent, parentNodeKey, parentDepth, parentFacts,
                     parentRank, parentScore, hasParentCommitment, parentCommitment,
                     parentBrightestFlameSpent, in parentProgress, in parentEnemyHighs, withChoice,
@@ -1104,6 +1106,12 @@ internal sealed partial class BeamSolver
         {
             for (int index = 0; index < _eventCount; index++)
             {
+                if ((index & 255) == 255)
+                {
+                    _solver._cancellationToken.ThrowIfCancellationRequested();
+                    if (_solver._options.DeadlineExpired != null && _solver.DeadlineExpired())
+                        throw new SearchDeadlineException();
+                }
                 ExpansionEvent record = _events[index];
                 if (_skipChoiceDepth > 0)
                 {

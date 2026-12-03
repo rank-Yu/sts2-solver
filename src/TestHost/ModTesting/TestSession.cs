@@ -402,7 +402,7 @@ internal static class TestSession
                     {
                         stage = "search";
                         search = await SearchSession.RunAsync(
-                            host, root, captured.SearchCase, captured.Deterministic, captured.Tier,
+                            root, captured.SearchCase, captured.Deterministic, captured.Tier,
                             resultDirectory, request.SearchCancelAfterMillisecondsForTest);
                         bool expectedCancel = request.SearchCancelAfterMillisecondsForTest is not null;
                         bool searchOk = search.Status == "ok"

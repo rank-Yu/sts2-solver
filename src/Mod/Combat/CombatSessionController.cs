@@ -1065,6 +1065,8 @@ internal static partial class CombatSessionController
             return;
         }
 #endif
+        if (!ReferenceEquals(_portfolioOwner, search))
+            return;
         SearchProgressSnapshot? progress = SearchSession.LatestProgress;
         if (progress == null)
             return;
@@ -1359,8 +1361,6 @@ internal static partial class CombatSessionController
         }
         if (!search.Cancellation.IsCancellationRequested)
             search.Cancellation.Cancel();
-        SearchSession.Cancel("controller");
-        search.Cancellation.Dispose();
     }
 
     private static void CancelDeployment()

@@ -755,7 +755,10 @@ internal sealed partial class BeamSolver
         _workspaceParents = 0;
         _workspaceDirectTicks = 0;
         Stopwatch watch = Stopwatch.StartNew();
-        _cancellationToken = cancellationToken;
+        using CancellationTokenSource? expansionCancellation = _options.Progress is { } progress
+            ? CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, progress.StopToken)
+            : null;
+        _cancellationToken = expansionCancellation?.Token ?? cancellationToken;
         _solveWatch = watch;
         BeginProgress(roots);
         _expanded = 0;
@@ -1014,6 +1017,11 @@ internal sealed partial class BeamSolver
         {
             _memoryBudgetExceeded = true;
             _memoryBudgetExceededAtBytes = error.UsedBytes;
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested
+            && _options.Progress?.StopToken.IsCancellationRequested == true)
+        {
+            _adoptedResult = StoppedResult(_options.Progress);
         }
         catch (SearchAdoptionException adoption)
         {

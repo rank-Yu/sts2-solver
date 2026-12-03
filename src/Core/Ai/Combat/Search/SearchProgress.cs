@@ -174,9 +174,6 @@ internal sealed class SearchRouteCandidate(
     internal BeamSolver.RouteKey RankKey { get; } = rankKey;
 }
 
-/// <summary>One pending adoption/stop request; only the channel's lock protects it.</summary>
-internal readonly record struct SearchControlRequest(int CandidateVersion, bool Stop);
-
 /// <summary>
 /// Search-thread progress publication and cross-thread control requests. The search thread is the
 /// only writer of snapshots and candidates; the main thread only reads the latest snapshot and
@@ -192,7 +189,9 @@ internal sealed class SearchProgressChannel
     private int _nextCandidate;
     private int _candidateCount;
     private int _latestCandidateVersion;
-    private SearchControlRequest? _request;
+    private int? _requestedCandidate;
+    private readonly CancellationTokenSource _stop = new();
+    internal CancellationToken StopToken => _stop.Token;
     private SearchMember _member = new(1, SearchEvaluation.Standard,
         SearchRetention.Standard, SearchPotionLimit.None);
     private int _memberIndex;
@@ -333,9 +332,9 @@ internal sealed class SearchProgressChannel
             return false;
         lock (_gate)
         {
-            if (_request != null)
+            if (_requestedCandidate != null || _stop.IsCancellationRequested)
                 return false;
-            _request = new SearchControlRequest(candidateVersion, Stop: false);
+            _requestedCandidate = candidateVersion;
             return true;
         }
     }
@@ -345,20 +344,20 @@ internal sealed class SearchProgressChannel
     {
         lock (_gate)
         {
-            if (_request != null)
+            if (_requestedCandidate != null || _stop.IsCancellationRequested)
                 return false;
-            _request = new SearchControlRequest(0, Stop: true);
+            _stop.Cancel();
             return true;
         }
     }
 
     /// <summary>The search thread consumes the single pending request at a progress checkpoint.</summary>
-    internal SearchControlRequest? TryTakeRequest()
+    internal int? TryTakeCandidateRequest()
     {
         lock (_gate)
         {
-            SearchControlRequest? request = _request;
-            _request = null;
+            int? request = _requestedCandidate;
+            _requestedCandidate = null;
             return request;
         }
     }

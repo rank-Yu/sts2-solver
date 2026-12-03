@@ -128,25 +128,25 @@ internal sealed partial class BeamSolver
     {
         if (_options.Progress is not { } channel)
             return;
-        if (channel.TryTakeRequest() is not { } request)
+        if (channel.StopToken.IsCancellationRequested)
+            throw new SearchAdoptionException(StoppedResult(channel));
+        if (channel.TryTakeCandidateRequest() is not { } version)
             return;
-        if (request.Stop)
-        {
-            SearchRouteCandidate? latest = channel.LatestCandidate;
-            throw new SearchAdoptionException(latest is null
-                ? StopWithoutCandidateResult()
-                : MaterializeAdoption(latest, SearchAdoptionKind.Stopped));
-        }
-        SearchRouteCandidate? candidate = channel.FindCandidate(request.CandidateVersion);
+        SearchRouteCandidate? candidate = channel.FindCandidate(version);
         if (candidate is null)
         {
             throw new InvalidDataException(
-                $"采用候选版本 {request.CandidateVersion} 已过期"
+                $"采用候选版本 {version} 已过期"
                 + $"（最新版本 {channel.LatestCandidateVersion}）。");
         }
         throw new SearchAdoptionException(
             MaterializeAdoption(candidate, SearchAdoptionKind.Requested));
     }
+
+    private BeamResult StoppedResult(SearchProgressChannel channel)
+        => channel.LatestCandidate is { } latest
+            ? MaterializeAdoption(latest, SearchAdoptionKind.Stopped)
+            : StopWithoutCandidateResult();
 
     /// <summary>
     /// The best final-ordering candidate among the retained nodes and the best terminal route,

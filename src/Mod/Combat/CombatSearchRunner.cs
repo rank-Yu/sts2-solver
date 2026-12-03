@@ -9,7 +9,6 @@ using Sts2Solver.Import;
 using Sts2Solver.Simulation.Combat;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Rooms;
 
 namespace Sts2Solver;
@@ -17,7 +16,6 @@ namespace Sts2Solver;
 internal static class CombatSearchRunner
 {
     internal static async Task<CombatSearchRun> RunAsync(
-        NGame host,
         string root,
         Rules rules,
         LiveCombatTracker tracker,
@@ -199,7 +197,7 @@ internal static class CombatSearchRunner
         {
             memberToken.ThrowIfCancellationRequested();
             SearchRunResult result = await SearchSession.RunAsync(
-                host, root, member, deterministic: false, tier, resultDirectory: null,
+                root, member, deterministic: false, tier, resultDirectory: null,
                 cancelAfterMilliseconds: null, shared, memberToken);
             memberRuns.Add(new SearchMemberRunUi
             {
@@ -253,7 +251,6 @@ internal static class CombatSearchRunner
     /// selections, and the exact Play stamp is handed back for the later live comparison.
     /// </summary>
     internal static async Task<CombatSearchRun> RunSetupAsync(
-        NGame host,
         string root,
         LiveCombatTracker tracker,
         CombatState combat,
@@ -377,7 +374,7 @@ internal static class CombatSearchRunner
         {
             memberToken.ThrowIfCancellationRequested();
             SearchRunResult result = await SearchSession.RunAsync(
-                host, root, member, deterministic: false, tier, resultDirectory: null,
+                root, member, deterministic: false, tier, resultDirectory: null,
                 cancelAfterMilliseconds: null, shared, memberToken);
             memberRuns.Add(new SearchMemberRunUi
             {

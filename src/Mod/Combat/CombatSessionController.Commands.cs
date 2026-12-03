@@ -161,10 +161,9 @@ internal static partial class CombatSessionController
         _phase = CombatUiPhase.Searching;
         search.StopRequested = true;
         search.DeployWhenReady = false;
-        if (!SearchSession.RequestStop())
+        if (!ReferenceEquals(_portfolioOwner, search) || !SearchSession.RequestStop())
         {
             search.Cancellation.Cancel();
-            SearchSession.Cancel("user");
         }
         PublishSnapshot();
         ModLog.Info(

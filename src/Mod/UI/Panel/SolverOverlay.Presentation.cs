@@ -242,7 +242,6 @@ internal sealed partial class SolverOverlay
     {
         _presentation = SolverOverlayPresentation.Searching;
         _waitingForNextTurnPlan = false;
-        SetPerformanceHintVisible(false);
         _searchBestSnapshot = null;
         _lastSearchingTurn = search.Turn;
         _lastSearchStartedAt = (int)search.StartedAtMilliseconds;
@@ -393,8 +392,6 @@ internal sealed partial class SolverOverlay
         PopulateRoute(overlay, snapshot);
         SetOutcomeLabels(overlay, result);
         ApplyContentVisibility();
-        SetPerformanceHintVisible(overlay.ProjectedBattleHpLossKnown
-            && IsSignificantBattleHpLoss(true, overlay.ProjectedBattleHpLost));
         RefreshControls(snapshot);
     }
 
@@ -425,7 +422,6 @@ internal sealed partial class SolverOverlay
     {
         _presentation = SolverOverlayPresentation.Deploying;
         _waitingForNextTurnPlan = false;
-        SetPerformanceHintVisible(false);
         _deploymentOverlay = overlay;
         _lastDeploymentTurn = snapshot.Turn;
         _lastDeploymentActionCount = overlay.Turns.Count > 0

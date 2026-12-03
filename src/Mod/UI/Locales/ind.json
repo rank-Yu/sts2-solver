@@ -94,7 +94,6 @@
   "ui.played_cards_combat_or_the_turn_ended_during_execution": "Jumlah kartu yang dimainkan: [b]{0}[/b]. Giliran atau pertempuran berakhir saat menjalankan rencana.",
   "ui.played_cards_and_submitted_end_turn": "Jumlah kartu yang dimainkan: [b]{0}[/b]. Perintah untuk mengakhiri giliran dikirim.",
   "ui.planned_through_turn": "Direncanakan melalui giliran pertempuran {0}",
-  "ui.this_fight_has_substantial_hp_loss_for_a_better_result": "Pertarungan ini menyebabkan hilangnya HP dalam jumlah besar. Untuk hasil yang lebih baik, coba Tinggi atau Sangat tinggi di Pengaturan > Performa. Klik untuk menutup secara permanen.",
   "ui.solver_memory_monitor": "Monitor memori pemecah",
   "ui.turn_live_check_predicts_death": "Giliran {0}: pemeriksaan memperkirakan kematian",
   "ui.turn_live_check_predicts_higher_hp_loss": "Giliran {0}: pemeriksaan memperkirakan kehilangan HP yang lebih besar",

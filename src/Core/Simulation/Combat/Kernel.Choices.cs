@@ -228,17 +228,37 @@ public static partial class Kernel
 
     /// <summary>
     /// Mirrors <c>TurnStartChoiceSupport.ContinueExhaustSelection</c>: exhausts the selected cards in
-    /// selection order. Exhaust hooks run between cards, so each card is located again (<see cref="LocateSelected"/>).
+    /// selection order, following the original cards across exhaust hooks.
     /// </summary>
     public static void ExhaustSelected(ref Exec x, Pile pile, scoped ReadOnlySpan<int> selected)
     {
-        Span<SelectedCard> cards = stackalloc SelectedCard[selected.Length];
-        SnapshotSelected(x.B, pile, selected, cards);
-        for (int index = 0; index < cards.Length; index++)
+        if (selected.Length <= 1)
         {
-            Exhaust(ref x, pile, LocateSelected(x.B, pile, cards, index));
-            if (x.NeedsChoice)
-                return;
+            if (!selected.IsEmpty)
+                Exhaust(ref x, pile, selected[0]);
+            return;
+        }
+        // Exhaust hooks can change another selected card's cost or draw new cards into its pile.
+        // Keep the same card instances the original selection referenced across those hooks.
+        Span<byte> marks = stackalloc byte[selected.Length];
+        Span<byte> outer = stackalloc byte[selected.Length];
+        int markBase = ReserveTransientMarks(ref x, selected.Length, out int first);
+        try
+        {
+            MarkPileCards(ref x.B, pile, selected, marks, outer, first);
+            for (int item = 0; item < marks.Length; item++)
+            {
+                if (!TryFindUniqueTransientMark(x.B, marks[item], out Pile from, out int index))
+                    throw new UnsupportedException("所选消耗牌在结算前已离开战斗牌堆。");
+                Exhaust(ref x, from, index);
+                if (x.NeedsChoice || IsOverOrEnding(x.B))
+                    return;
+            }
+        }
+        finally
+        {
+            RestoreMarkedCards(ref x.B, marks, outer);
+            ReleaseTransientMarks(ref x, markBase, first, selected.Length);
         }
     }
 

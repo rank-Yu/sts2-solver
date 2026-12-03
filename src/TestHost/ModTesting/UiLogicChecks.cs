@@ -181,7 +181,6 @@ internal static class UiLogicChecks
         Require(data.Automation.DeploymentSpeed == SolverDeploymentSpeed.FollowGame,
             "deployment_speed_default");
         Require(data.Automation.InterActionDelaySeconds == 0d, "inter_action_delay_default");
-        Require(data.Ui.ShowBattleDamagePerformanceHint, "performance_hint_default");
         Require(data.Ui.PanelX is null && data.Ui.PanelY is null, "panel_position_default");
         Require(data.Ui.PanelWidth is null && data.Ui.PanelHeight is null, "panel_size_default");
         Require(!data.Ui.Collapsed, "collapsed_default");
@@ -287,12 +286,13 @@ internal static class UiLogicChecks
     {
         string path = Path.Combine(directory, "current-third-party.json");
         File.WriteAllText(path,
-            "{\"schemaVersion\":10,\"search\":{\"growthBudgets\":{" +
+            "{\"schemaVersion\":10,\"ui\":{\"showBattleDamagePerformanceHint\":false,\"opacity\":0.42},\"search\":{\"growthBudgets\":{" +
             "\"handOfGreed\":4,\"example_mod:growth\":7}}}");
         List<string> logs = [];
         SolverSettingsStore loaded = SolverSettingsStore.Load(path, logs.Add, logs.Add);
         Require(loaded.Current.SchemaVersion == SolverSettingsData.CurrentSchemaVersion,
             "third_party_schema");
+        Require(Math.Abs(loaded.Current.Ui.Opacity - 0.42f) < 0.0001f, "schema10_opacity");
         Require(loaded.Current.Search.GrowthBudgets.HandOfGreed == 4,
             "third_party_growth");
         Require(loaded.Current.Search.GrowthBudgets.ThirdParty.TryGetValue(

@@ -993,7 +993,7 @@ internal static class UiPanelChecks
                 DeploymentSpeed = SolverDeploymentSpeed.Fast,
                 InterActionDelaySeconds = 0.5d,
             },
-            Ui = current.Ui with { Opacity = 0.5f, ShowBattleDamagePerformanceHint = false },
+            Ui = current.Ui with { Opacity = 0.5f },
         });
         page.Opened();
         await Press(host, page.ResetButtonForTest);
@@ -1008,14 +1008,13 @@ internal static class UiPanelChecks
             && after.Search.Threads == defaults.Search.Threads
             && after.Search.MemoryBudgetBytes == defaults.Search.MemoryBudgetBytes
             && Math.Abs(after.Ui.Opacity - defaults.Ui.Opacity) < 0.0001f
-            && after.Ui.ShowBattleDamagePerformanceHint
             && after.Ui.PanelX is null && after.Ui.PanelWidth is null;
         string detail = $"auto_search={after.Automation.AutoSearch}/{autoSearch} speed={after.Automation.DeploymentSpeed} " +
             $"boss={after.Search.ActTransitionBossHpStrategy}/{after.Search.FinalBossHpStrategy} " +
             $"delay={after.Automation.InterActionDelaySeconds} tier={after.Search.Tier} " +
             $"threads={after.Search.Threads?.ToString(CultureInfo.InvariantCulture) ?? "null"} " +
             $"memory={after.Search.MemoryBudgetBytes?.ToString(CultureInfo.InvariantCulture) ?? "null"} " +
-            $"opacity={after.Ui.Opacity} hint={after.Ui.ShowBattleDamagePerformanceHint} " +
+            $"opacity={after.Ui.Opacity} " +
             $"status={page.StatusTextForTest}";
         SolverSettings.Update(_ => before);
         page.Opened();

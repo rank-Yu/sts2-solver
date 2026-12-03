@@ -1,9 +1,9 @@
 // Adapted from CombatSolver src/UI/SolverPotionStrategyPanel.cs at 5c773caa
 // (MIT License, Copyright (c) 2026 Torch1230 and contributors).
 // The empty state and the ineligible tooltip are the original ones. The page is otherwise this Mod's:
-// a 用药门槛 heading over a row of three equal-width presets, the rule and (in a progression-first boss
-// fight) the boss conversion under it, then one row per potion (icon, "#slot name", an HP box like the growth page and a
-// 禁用 check box). Rows come from StrategyUiSnapshot and every change goes through ICombatUiCommands and
+// a 用药门槛 section heading on its divider like the growth page's, the rule and (in a progression-first
+// boss fight) the boss conversion under it, one row per potion (icon, "#slot name", an HP box like the
+// growth page and a 禁用 check box), then a set-all heading over three equal-width presets. Rows come from StrategyUiSnapshot and every change goes through ICombatUiCommands and
 // only saves for the next search.
 using System.Globalization;
 using Godot;
@@ -43,17 +43,45 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
 
         VBoxContainer content = SolverSettingsControls.CreatePageContent("PotionContent");
-        VBoxContainer heading = new()
+        VBoxContainer thresholds = new()
         {
-            Name = "PotionThresholdHeading",
+            Name = "PotionThresholds",
             MouseFilter = MouseFilterEnum.Pass,
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
         };
-        heading.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
-        Label title = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_thresholds"),
-            SolverUiTokens.Type.Body, SolverUiTokens.Palette.TextPrimary);
-        title.Name = "PotionThresholdTitle";
-        heading.AddChild(title);
+        thresholds.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
+        HBoxContainer heading = SolverSettingsControls.CreateSectionHeading(SolverText.Get("ui.potion_thresholds"));
+        heading.Name = "PotionThresholdHeading";
+        thresholds.AddChild(heading);
+        _rule = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_threshold_rule"),
+            SolverUiTokens.Type.Caption, SolverUiTokens.Palette.TextSecondary);
+        _rule.Name = "PotionThresholdRule";
+        _rule.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        thresholds.AddChild(_rule);
+        _bossNotice = SolverUiTokens.CreateLabel(string.Empty, SolverUiTokens.Type.Caption,
+            SolverUiTokens.Palette.Warning);
+        _bossNotice.Name = "PotionBossNotice";
+        _bossNotice.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _bossNotice.Visible = false;
+        thresholds.AddChild(_bossNotice);
+        _rows = new VBoxContainer
+        {
+            Name = "PotionRows",
+            MouseFilter = MouseFilterEnum.Pass,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+        };
+        _rows.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
+        thresholds.AddChild(_rows);
+        content.AddChild(thresholds);
+
+        VBoxContainer setAll = new()
+        {
+            Name = "PotionThresholdSetAll",
+            MouseFilter = MouseFilterEnum.Pass,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+        };
+        setAll.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
+        setAll.AddChild(SolverSettingsControls.CreateSectionHeading(SolverText.Get("ui.set_all_potion_thresholds")));
         HBoxContainer presets = new()
         {
             Name = "PotionThresholdPresets",
@@ -63,37 +91,8 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         presets.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
         foreach (SearchPotionThresholdPreset preset in Presets)
             _presets[preset] = CreatePreset(presets, preset);
-        heading.AddChild(presets);
-        content.AddChild(heading);
-
-        _rule = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_threshold_rule"),
-            SolverUiTokens.Type.Caption, SolverUiTokens.Palette.TextSecondary);
-        _rule.Name = "PotionThresholdRule";
-        _rule.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        content.AddChild(_rule);
-        _bossNotice = SolverUiTokens.CreateLabel(string.Empty, SolverUiTokens.Type.Caption,
-            SolverUiTokens.Palette.Warning);
-        _bossNotice.Name = "PotionBossNotice";
-        _bossNotice.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _bossNotice.Visible = false;
-        content.AddChild(_bossNotice);
-        content.AddChild(new ColorRect
-        {
-            Name = "PotionDivider",
-            Color = SolverUiTokens.Palette.BorderSubtle,
-            CustomMinimumSize = new Vector2(0, 1),
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore,
-        });
-
-        _rows = new VBoxContainer
-        {
-            Name = "PotionRows",
-            MouseFilter = MouseFilterEnum.Pass,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-        };
-        _rows.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
-        content.AddChild(_rows);
+        setAll.AddChild(presets);
+        content.AddChild(setAll);
         AddChild(SolverSettingsControls.CreatePageScroll(content));
 
         _status = SolverUiTokens.CreateLabel(string.Empty, SolverUiTokens.Type.Caption,

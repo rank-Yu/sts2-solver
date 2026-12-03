@@ -390,6 +390,7 @@ internal sealed class ActionDeployer(
     private async Task<GameAction> EnqueueAndCaptureAsync(Func<GameAction, bool> matches,
         Action enqueue, CancellationToken token)
     {
+        token.ThrowIfCancellationRequested();
         TaskCompletionSource<GameAction> captured = new(TaskCreationOptions.RunContinuationsAsynchronously);
         ActionExecutor executor = RunManager.Instance.ActionExecutor;
         void OnBeforeActionExecuted(GameAction action)

@@ -122,8 +122,10 @@ internal static partial class CombatSessionController
         {
             session.StopRequested = true;
             _search = null;
-            CombatSearchResult stopped = new(CombatSearchStatus.Invalid, null, -1, 0, 0, [],
-                "stopped before candidate");
+            CombatSearchResult stopped = new(CombatSearchStatus.Cancelled, null, -1, 0, 0, [], null)
+            {
+                Completion = SearchCompletionKind.Cancelled,
+            };
             CombatSearchRun empty = new(in startRoot, setupCase, stopped, null, null, null, null,
                 Environment.TickCount64, _searchTier, _searchProfile, _searchThreads, [],
                 null, null);
@@ -159,22 +161,7 @@ internal static partial class CombatSessionController
             if (!ReferenceEquals(_search, session))
                 return;
             _search = null;
-            CountCancelledSearch();
-            _finishedSearch = BuildFinishedSearch(session, null, "cancelled", "cancelled");
-            _errorCode = null;
-            _errorDetail = null;
-            _phase = CombatUiPhase.WaitingTurn;
-            if (session.StopRequested)
-            {
-                _pauseCode = "stopped";
-                _pauseReason = "stopped_by_user";
-                _automaticSearchPaused = true;
-                _automaticSearchPausedTurn = session.StartTurn;
-            }
-            PlayerTurnSetupRuntime.OnSearchStopped(null);
-            PublishSnapshot();
-            ModLog.Info($"[Sts2Solver] CONTROLLER_TURN_SETUP_CANCELLED turn={session.StartTurn}");
-            ResumePendingTurnStarted();
+            FinishCancelledSearch(session, null);
         }
         catch (UnsupportedException error)
         {
@@ -204,29 +191,17 @@ internal static partial class CombatSessionController
 
     private static void CompleteTurnSetupSearch(CombatSearchSession session, CombatSearchRun run)
     {
+        if (run.Outcome.Completion == SearchCompletionKind.Cancelled)
+        {
+            FinishCancelledSearch(session, run);
+            return;
+        }
         bool stopped = session.StopRequested;
         if (run.Plan == null || run.Beam == null || run.Outcome.Beam == null
             || run.SetupPlayStamp == null)
         {
             _finishedSearch = BuildFinishedSearch(session, run, "failed",
                 run.ErrorCode ?? "turn_setup_failed");
-            if (stopped)
-            {
-                _errorCode = null;
-                _errorDetail = null;
-                _phase = CombatUiPhase.WaitingTurn;
-                _pauseCode = "stopped";
-                _pauseReason = "stopped_by_user";
-                _automaticSearchPaused = true;
-                _automaticSearchPausedTurn = session.StartTurn;
-                PlayerTurnSetupRuntime.OnSearchStopped(null);
-                AddSearchLog(session, run, "stopped");
-                PublishSnapshot();
-                ModLog.Info(
-                    $"[Sts2Solver] CONTROLLER_TURN_SETUP_STOP_DROP turn={session.StartTurn}");
-                ResumePendingTurnStarted();
-                return;
-            }
             FailTurnSetup(run.ErrorDetail ?? "准备搜索没有返回可执行计划。");
             AddSearchLog(session, run, "failed");
             ResumePendingTurnStarted();

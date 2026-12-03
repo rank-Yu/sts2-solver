@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Runs;
 using STS2RitsuLib.Patching.Models;
 
 namespace Sts2Solver;
@@ -93,5 +94,24 @@ internal sealed class PlayerTurnSetupSceneExitPatch : IPatchMethod
     ];
 
     [HarmonyPriority(Priority.High)]
-    public static void Prefix() => NativeCallbackGuard.OnReturnToMainMenu();
+    public static void Prefix() => NativeCallbackGuard.OnSceneExit("ReturnToMainMenu", "main_menu");
+}
+
+internal sealed class CombatActionQueueResetPatch : IPatchMethod
+{
+    public static string PatchId => "sts2solver_combat_action_queue_reset";
+
+    public static string Description => "原版清空本局动作队列前停止旧战斗的搜索和执行";
+
+    public static ModPatchTarget[] GetTargets() =>
+    [
+        new(typeof(ActionQueueSet), nameof(ActionQueueSet.Reset), Type.EmptyTypes),
+    ];
+
+    [HarmonyPriority(Priority.High)]
+    public static void Prefix(ActionQueueSet __instance)
+    {
+        if (CombatSessionController.HasActiveCombat && ReferenceEquals(__instance, RunManager.Instance.ActionQueueSet))
+            NativeCallbackGuard.OnSceneExit("ActionQueueReset", "action_queue_reset");
+    }
 }

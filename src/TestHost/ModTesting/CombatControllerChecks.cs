@@ -371,6 +371,9 @@ internal static partial class CombatControllerChecks
                 case "search_block_reasons":
                     await SearchBlockReasonsAsync(host, Check, Action);
                     break;
+                case "queue_reset_during_deployment":
+                    await QueueResetDuringDeploymentAsync(host, Check, Action);
+                    break;
                 case "deployment_drift_research":
                     await DeploymentDriftResearchAsync(host, Check, Action);
                     break;
@@ -491,6 +494,8 @@ internal static partial class CombatControllerChecks
         check("paused", stopped.AutomaticSearchPaused, "automatic paused");
         check("full_auto_off", !stopped.CombatRunActive, "full auto off");
         check("pause_code", stopped.PauseCode == "stopped", stopped.PauseCode);
+        check("stop_without_error", stopped.ErrorCode == null && stopped.Search?.ErrorCode == null
+            && stopped.Search?.Phase != SearchUiPhase.Failed, stopped.ErrorCode);
     }
 
     private static async Task AutoSearchTurnAsync(NGame host, Check check, Action action)
@@ -4254,6 +4259,38 @@ internal static partial class CombatControllerChecks
         await WaitAsync(host, static s => s.CanStartSearch, 120, "turn start settled");
     }
 
+    private static async Task QueueResetDuringDeploymentAsync(NGame host, Check check, Action action)
+    {
+        check("mode_set", CombatSessionController.LeaveRunForTest(autoSearch: false), "manual");
+        await WaitIdleAsync(host, "manual idle");
+        await PressPanelButtonAsync(host, PanelButton.Search, "search");
+        await WaitAsync(host, static s => s.Result != null && !s.IsSearching, 1200, "route ready");
+        bool reset = false;
+        CombatControllerTestHooks.ForceDeploymentFailure = (_, _) =>
+        {
+            CombatControllerTestHooks.ForceDeploymentFailure = null;
+            reset = true;
+            RunManager.Instance.ActionQueueSet.Reset();
+            return null;
+        };
+        try
+        {
+            await PressPanelButtonAsync(host, PanelButton.Execute, "execute");
+            action("reset_native_queues");
+            await Frames(host, 12);
+            CombatUiSnapshot after = Snapshot();
+            check("queue_reset", reset);
+            check("controller_idle", after.Phase == CombatUiPhase.Idle, after.Phase.ToString());
+            check("execution_stopped", !after.IsDeploying && !after.IsSearching && after.Result == null);
+            check("no_failure", after.DeploymentFailures == 0, after.DeploymentFailures.ToString());
+        }
+        finally
+        {
+            CombatControllerTestHooks.ForceDeploymentFailure = null;
+            await host.ReturnToMainMenu();
+        }
+    }
+
     private static async Task DeploymentDriftResearchAsync(NGame host, Check check, Action action)
     {
         using SettingsOverride slowTier = SlowSearchTier();
@@ -4475,7 +4512,7 @@ internal static partial class CombatControllerChecks
     {
         for (int frame = 0; frame < 120; frame++)
         {
-            if (CombatSessionController.IsActiveForTest)
+            if (CombatSessionController.HasActiveCombat)
                 return;
             await CombatFrameWaiter.NextFrameAsync(host);
         }

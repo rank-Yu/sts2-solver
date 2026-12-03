@@ -290,20 +290,7 @@ internal static partial class CombatSessionController
             if (!ReferenceEquals(_search, session))
                 return;
             _search = null;
-            CountCancelledSearch();
-            InvalidateSearchContinuation("search_cancelled");
-            _finishedSearch = BuildFinishedSearch(session, null, "cancelled", "cancelled");
-            _errorCode = "cancelled";
-            _errorDetail = null;
-            _phase = CombatUiPhase.WaitingTurn;
-            if (session.StopRequested)
-            {
-                _pauseCode = "stopped";
-                _automaticSearchPaused = true;
-                _automaticSearchPausedTurn = session.StartTurn;
-            }
-            PublishSnapshot();
-            ModLog.Info($"[Sts2Solver] CONTROLLER_SEARCH_CANCELLED turn={session.StartTurn}");
+            FinishCancelledSearch(session, null);
         }
         catch (UnsupportedException error)
         {
@@ -541,8 +528,40 @@ internal static partial class CombatSessionController
         return false;
     }
 
+    private static void FinishCancelledSearch(CombatSearchSession session, CombatSearchRun? run)
+    {
+        if (run == null)
+            CountCancelledSearch();
+        else
+            AddSearchLog(session, run, session.StopRequested ? "stopped" : "cancelled");
+        InvalidateSearchContinuation("search_cancelled");
+        _pendingCompleteBaseline = null;
+        _finishedSearch = BuildFinishedSearch(session, run, "cancelled", null);
+        _errorCode = null;
+        _errorDetail = null;
+        _phase = CombatUiPhase.WaitingTurn;
+        if (session.StopRequested)
+        {
+            _pauseCode = "stopped";
+            _pauseReason = "stopped_by_user";
+            _automaticSearchPaused = true;
+            _automaticSearchPausedTurn = session.StartTurn;
+        }
+        if (session.IsTurnSetup)
+            PlayerTurnSetupRuntime.OnSearchStopped(null);
+        PublishSnapshot();
+        ModLog.Info($"[Sts2Solver] CONTROLLER_SEARCH_CANCELLED turn={session.StartTurn} setup={session.IsTurnSetup}");
+        if (session.IsTurnSetup)
+            ResumePendingTurnStarted();
+    }
+
     private static void CompleteSearch(CombatSearchSession session, CombatSearchRun run)
     {
+        if (run.Outcome.Completion == SearchCompletionKind.Cancelled)
+        {
+            FinishCancelledSearch(session, run);
+            return;
+        }
         if (run.Plan == null || run.Beam == null || run.Outcome.Beam == null)
         {
             InvalidateSearchContinuation("search_failed");

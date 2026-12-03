@@ -206,7 +206,7 @@ internal static partial class CombatSessionController
 
     internal static bool HasActiveSearch => _search != null;
 
-    internal static bool IsActiveForTest => _combatActive && _state != null;
+    internal static bool HasActiveCombat => _combatActive && _state != null;
 
     internal static int SearchCountForTest => _searches;
 

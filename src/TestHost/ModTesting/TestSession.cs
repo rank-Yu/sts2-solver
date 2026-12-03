@@ -707,9 +707,9 @@ internal static class TestSession
         try
         {
             SaveManager.Instance.PrefsSave.FastMode = instant;
-            for (int frame = 0; frame < 120 && !CombatSessionController.IsActiveForTest; frame++)
+            for (int frame = 0; frame < 120 && !CombatSessionController.HasActiveCombat; frame++)
                 await CombatFrameWaiter.NextFrameAsync(host);
-            if (!CombatSessionController.IsActiveForTest)
+            if (!CombatSessionController.HasActiveCombat)
                 throw new TimeoutException("控制器没有进入战斗。");
             CombatSessionController.ResumeAutoSearchForTest(runCombat: true);
             ModLog.Info(

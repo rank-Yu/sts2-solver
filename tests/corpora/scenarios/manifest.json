@@ -430,6 +430,12 @@
       "group": "controller"
     },
     {
+      "id": "queue_reset_during_deployment",
+      "scenario": "queue_reset_during_deployment",
+      "group": "controller",
+      "separate": true
+    },
+    {
       "id": "deployment_drift_research",
       "scenario": "deployment_drift_research",
       "group": "controller"

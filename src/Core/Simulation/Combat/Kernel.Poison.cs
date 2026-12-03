@@ -51,20 +51,24 @@ public static partial class Kernel
             target[0] = creature;
             for (int trigger = 0; trigger < iterations; trigger++)
             {
-                int current = GetAmount(x.B, creature, poison);
-                Damage(ref x, target, current, ValueProps.Unblockable | ValueProps.Unpowered,
+                Damage(ref x, target, amount, ValueProps.Unblockable | ValueProps.Unpowered,
                     Limits.NoOwner, hasCardSource: false, default);
                 if (x.NeedsChoice)
                     return false;
                 if (x.B.Creature(creature).IsDead)
                     break;
-                // Steam Eruption rewrites a lethal Poison hit into the about-to-blow phase and its
-                // death cleanup removes the Poison instance. Native then decrements that detached
-                // model (a no-op); SetPowerAmount would re-insert a fresh row.
-                int remaining = GetAmount(x.B, creature, poison);
-                if (remaining <= 0)
-                    break;
-                ModifyPowerAmount(ref x.B, creature, poison, remaining - 1);
+                // Native keeps ticking the same PoisonPower when Steam Eruption removes it
+                // mid-trigger. Continue decrementing that instance without reapplying it.
+                int attachedAmount = GetAmount(x.B, creature, poison);
+                if (attachedAmount > 0)
+                {
+                    amount = attachedAmount - 1;
+                    ModifyPowerAmount(ref x.B, creature, poison, amount);
+                }
+                else
+                {
+                    amount--;
+                }
             }
         }
         return true;

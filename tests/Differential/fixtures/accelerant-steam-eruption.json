@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "accelerant-steam-eruption",
+  "characterId": "SILENT",
+  "encounterId": "WATERFALL_GIANT_BOSS",
+  "seed": "STEAMPOISON",
+  "enemyCurrentHp": 16,
+  "clearPlayerPiles": true,
+  "powers": [
+    { "powerId": "STEAM_ERUPTION_POWER", "target": "Enemy", "amount": 6 },
+    { "powerId": "POISON_POWER", "target": "Enemy", "amount": 25 },
+    { "powerId": "ACCELERANT_POWER", "target": "Player", "amount": 2 }
+  ]
+}

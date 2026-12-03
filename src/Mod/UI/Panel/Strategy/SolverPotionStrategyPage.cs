@@ -1,8 +1,8 @@
 // Adapted from CombatSolver src/UI/SolverPotionStrategyPanel.cs at 5c773caa
 // (MIT License, Copyright (c) 2026 Torch1230 and contributors).
 // The empty state and the ineligible tooltip are the original ones. The page is otherwise this Mod's:
-// a 用药门槛 heading with three presets, the rule and (in a progression-first boss fight) the boss
-// conversion under it, then one row per potion (icon, "#slot name", an HP box like the growth page and a
+// a 用药门槛 heading over a row of three equal-width presets, the rule and (in a progression-first boss
+// fight) the boss conversion under it, then one row per potion (icon, "#slot name", an HP box like the growth page and a
 // 禁用 check box). Rows come from StrategyUiSnapshot and every change goes through ICombatUiCommands and
 // only saves for the next search.
 using System.Globalization;
@@ -43,21 +43,27 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
 
         VBoxContainer content = SolverSettingsControls.CreatePageContent("PotionContent");
-        HBoxContainer heading = new()
+        VBoxContainer heading = new()
         {
             Name = "PotionThresholdHeading",
             MouseFilter = MouseFilterEnum.Pass,
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
         };
-        heading.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Xs);
+        heading.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
         Label title = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_thresholds"),
             SolverUiTokens.Type.Body, SolverUiTokens.Palette.TextPrimary);
         title.Name = "PotionThresholdTitle";
-        title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-        title.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         heading.AddChild(title);
+        HBoxContainer presets = new()
+        {
+            Name = "PotionThresholdPresets",
+            MouseFilter = MouseFilterEnum.Pass,
+            SizeFlagsHorizontal = SizeFlags.ExpandFill,
+        };
+        presets.AddThemeConstantOverride("separation", SolverUiTokens.Spacing.Sm);
         foreach (SearchPotionThresholdPreset preset in Presets)
-            _presets[preset] = CreatePreset(heading, preset);
+            _presets[preset] = CreatePreset(presets, preset);
+        heading.AddChild(presets);
         content.AddChild(heading);
 
         _rule = SolverUiTokens.CreateLabel(SolverText.Get("ui.potion_threshold_rule"),
@@ -182,7 +188,11 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
             CombatDisplayNames.RelicTitle("LIZARD_TAIL"),
             CombatDisplayNames.PotionTitle("FAIRY_IN_A_BOTTLE"));
 
-    private Button CreatePreset(HBoxContainer heading, SearchPotionThresholdPreset preset)
+    /// <summary>
+    /// One preset button. The three share the row equally; the lit one has an accent border and accent
+    /// text on an accent-tinted fill.
+    /// </summary>
+    private Button CreatePreset(HBoxContainer row, SearchPotionThresholdPreset preset)
     {
         (string text, string tooltip) = preset switch
         {
@@ -194,10 +204,16 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
         button.Name = $"Threshold{preset}";
         button.ToggleMode = true;
         button.TooltipText = SolverText.Get(tooltip);
-        button.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+        button.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         button.AddThemeColorOverride("font_color", SolverUiTokens.Palette.TextSecondary);
         button.AddThemeColorOverride("font_pressed_color", SolverUiTokens.Palette.Accent);
-        button.AddThemeColorOverride("font_hover_pressed_color", SolverUiTokens.Palette.Accent);
+        button.AddThemeColorOverride("font_hover_pressed_color", SolverUiTokens.Palette.AccentHover);
+        Color lit = SolverUiTokens.Palette.SurfaceRaised.Lerp(SolverUiTokens.Palette.Accent, 0.16f);
+        button.AddThemeStyleboxOverride("pressed", SolverUiTokens.CreateBox(lit, SolverUiTokens.Palette.Accent,
+            SolverUiTokens.Radius.Medium, SolverUiTokens.Spacing.Sm, SolverUiTokens.Spacing.Xs));
+        button.AddThemeStyleboxOverride("hover_pressed", SolverUiTokens.CreateBox(lit,
+            SolverUiTokens.Palette.AccentHover, SolverUiTokens.Radius.Medium, SolverUiTokens.Spacing.Sm,
+            SolverUiTokens.Spacing.Xs));
         button.Pressed += () =>
         {
             bool accepted = CombatUiCommands.Instance.SetPotionThresholdPreset(preset);
@@ -206,7 +222,7 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
             ShowSaved(accepted);
             Apply(CombatUiStore.Snapshot);
         };
-        heading.AddChild(button);
+        row.AddChild(button);
         return button;
     }
 

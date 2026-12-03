@@ -98,7 +98,7 @@ Battle battle = BattleImporter.Import(combatState, player, rules, options);
 | ---: | --- | --- |
 | 1 | `Cards` | 原生 `CardModel.ToMutable()` + `UpgradeInternal/FinalizeUpgradeInternal` 克隆规范卡；根卡、生成卡、卡池卡按升级等级建表 |
 | 2 | `PowerVars` | 规范 Power 的 `DynamicVars[name].BaseValue`，名字来自 `PowerDef.VarNames` |
-| 3 | `Potions` | 规范药水的目标、稀有度、变量；战略成本取均衡档默认门槛（`PotionThresholds.Default`：Token=0，其余按种类 12/10/8），搜索请求再按用户门槛覆盖（`PotionThresholds.Apply`） |
+| 3 | `Potions` | 规范药水的目标、稀有度、变量；战略成本取默认档（`Balanced`）门槛（`PotionThresholds.Default`：Token=0，其余按种类 12/10/8），搜索请求再按用户门槛覆盖（`PotionThresholds.Apply`） |
 | 4 | `RelicVars` | 规范遗物的 `DynamicVars[name].BaseValue` |
 | 5 | `Monsters` | 原生 `MonsterMoveStateMachine`、静态权重、条件分支、攻击意图与怪物私有整数；已知敌人按根上的模型编译 |
 | 6 | `SpawnRules` | 从已知敌人的 `MonsterDef.SpawnedMonsterIds` 做 BFS，按首次出现的顺序分配下标 |

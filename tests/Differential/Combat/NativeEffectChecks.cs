@@ -171,6 +171,12 @@ internal static class NativeEffectChecks
                     || afterPrefix.Environment != rules.Environment || decoded.Environment != rules.Environment)
                     throw new InvalidDataException($"Daily rules differ at capture, prefix or decode: {modifier}.");
             }
+            else if (fields is ["generation-closure"])
+            {
+                CheckGenerationClosure(rules, current);
+                CheckGenerationClosure(
+                    RulesCompiler.CompileAfterPrefix(state, player, (RunState)state.RunState, current), current);
+            }
             else if (fields is ["recapture"])
             {
                 rules = RulesCompiler.Compile(state, player, (RunState)state.RunState);
@@ -236,6 +242,42 @@ internal static class NativeEffectChecks
             current = planned.After;
             tracker.Observe(current);
         }
+    }
+
+    private static void CheckGenerationClosure(Rules rules, in Battle root)
+    {
+        HashSet<ContentDef> visited = [];
+        void Check(ContentDef source)
+        {
+            if (!visited.Add(source))
+                return;
+            foreach (var (card, upgrade) in source.GeneratedCards)
+            {
+                if (!Registry.TryCard(card, out ushort id))
+                    throw new InvalidDataException(card);
+                _ = rules.Card(id, upgrade);
+                Check(Registry.Card(id));
+            }
+            foreach (string key in source.GeneratedCardPools)
+            {
+                foreach (ushort id in rules.CardPool(key).Cards)
+                {
+                    _ = rules.Card(id, 0);
+                    Check(Registry.Card(id));
+                }
+            }
+            foreach (string power in source.AppliedPowers)
+            {
+                if (!Registry.TryPower(power, out ushort id))
+                    throw new InvalidDataException(power);
+                Check(Registry.Power(id));
+            }
+        }
+        for (int i = 0; i < root.CardCount; i++)
+            Check(Registry.Card(root.Cards[i].Id));
+        for (int i = 0; i < root.PotionSlotCount; i++)
+            if (root.Potions[i] != 0)
+                Check(Registry.Potion((ushort)(root.Potions[i] - 1)));
     }
 
     private static void CheckArrowEntry(MainLoopContext loop, CombatState state, NativePlayer player,

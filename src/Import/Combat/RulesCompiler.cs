@@ -626,8 +626,9 @@ public static partial class RulesCompiler
                         AddStatsWithUpgrade(builder, id, 0, poolCanonical, player);
                     }
                 }
+                // A card from the pool may have queued powers even when no cards remain.
                 if (pendingCards.Count == 0)
-                    break;
+                    continue;
                 (string cardId, int upgrade) = pendingCards.Dequeue();
                 if (!Registry.TryCard(cardId, out ushort cardInternalId))
                     throw new UnsupportedImportException(ImportReason.UnsupportedClosure,

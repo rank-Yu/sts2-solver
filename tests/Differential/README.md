@@ -570,3 +570,7 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-scroll-retaliation.json end recapture
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-punch-transform-order.json play:0:2 recapture
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/v114-expose-block-break.json play:0:2 recapture
+
+检查随机能力牌、其施加的能力以及后续生成的牌和卡池，同时覆盖战斗开始和前缀重放两种规则导入路径：
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/abundance-generation-closure.json generation-closure play:0:255:2 play:0:255 end

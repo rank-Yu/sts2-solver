@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "abundance-generation-closure",
+  "characterId": "FOOL",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "POWER704",
+  "clearPlayerPiles": true,
+  "initialPlayerEnergy": 8,
+  "cards": [
+    {
+      "cardId": "ABUNDANCE",
+      "pile": "Hand"
+    }
+  ]
+}

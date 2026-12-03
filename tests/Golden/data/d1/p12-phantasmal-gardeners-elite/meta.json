@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p12-phantasmal-gardeners-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p12-phantasmal-gardeners-elite.json\u0022}",
-  "rulesSha256": "16954c7f838498526d19100b395918b8d8394a45b0f7f641f5fcafbe8d01f39f",
+  "rulesSha256": "1665b81380c439f74ea55b25282e7161978d28d88d9ee09ff185635e6ca38a83",
   "counts": {
     "roots": 1,
     "k1": 22,

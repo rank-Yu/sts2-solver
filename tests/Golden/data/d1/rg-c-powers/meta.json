@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "rg-c-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-rg-c-powers.json\u0022}",
-  "rulesSha256": "23d042f11028b8ab1f77d1e8b9fa85b728730273707f150c88f2cb3ddfae311c",
+  "rulesSha256": "51f777a5d844b9fda1dd0e38ad8567b40072e2c4f2c3259d53bbc950f71ffd07",
   "counts": {
     "roots": 1,
     "k1": 11,

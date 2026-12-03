@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg1-b-autoplay-piles",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg1-b-autoplay-piles.json\u0022}",
-  "rulesSha256": "cd3d42f874758d0b17e852811c7325c5ab7985f908f8a935ad8cb50696f84802",
+  "rulesSha256": "cb6bd9098540e330bb2667da29e432040bec699ef754457981bd45e2929b0ed7",
   "counts": {
     "roots": 1,
     "k1": 8,

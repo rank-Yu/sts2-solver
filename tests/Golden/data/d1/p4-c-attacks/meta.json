@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p4-c-attacks",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p4-c-attacks.json\u0022}",
-  "rulesSha256": "1ffb9c86a73eecbd049a2cbb713a2f66bce3957edfebe27c4e695513b8588533",
+  "rulesSha256": "cd0b234ffcca1fa426ff1c1fdc0c8fb0db0ac4af5d5170ad94ef6ee85bd7caff",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p13-tunneler-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-tunneler-weak.json\u0022}",
-  "rulesSha256": "3ea4b08cdaddd910909a055ba9187071347d4202389c28f0fb61de7a2807b03b",
+  "rulesSha256": "35fae034b44a3029c23aea817ff984a79ba54cf5cd4f2e2208d8e6fec26123a3",
   "counts": {
     "roots": 1,
     "k1": 7,

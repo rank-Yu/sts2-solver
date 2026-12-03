@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-g-hand-conditions",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-g-hand-conditions.json\u0022}",
-  "rulesSha256": "644fbec055e5bd34a7015f1a55de6cc3263f853e7f970cf8c78607c54e3c1dc4",
+  "rulesSha256": "4d7f25a6114dc79b32205edd2eb2a407994e57a166a2d3f647697d9cd5f9b0b3",
   "counts": {
     "roots": 1,
     "k1": 9,

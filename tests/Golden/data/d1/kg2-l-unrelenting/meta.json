@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-l-unrelenting",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-l-unrelenting.json\u0022}",
-  "rulesSha256": "d04eff08cf409c6b9bbdf1b489f6d103be38285c4011c9d0673a9404481f7367",
+  "rulesSha256": "3ee187d8efd5fa01633d2b58d354847a5184f038d746f03ae6b301ea262aa884",
   "counts": {
     "roots": 1,
     "k1": 11,

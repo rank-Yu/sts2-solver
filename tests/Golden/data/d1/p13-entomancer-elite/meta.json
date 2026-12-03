@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p13-entomancer-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-entomancer-elite.json\u0022}",
-  "rulesSha256": "2c917b581591cf3d5bd28c7decb3b5ee7776f2cdaaf34d8050246dad8f9e9a6b",
+  "rulesSha256": "0bc2a143d99b029a9a9076051e0a17678d870e0695dc0f93fae73a0b2067e2e5",
   "counts": {
     "roots": 1,
     "k1": 7,

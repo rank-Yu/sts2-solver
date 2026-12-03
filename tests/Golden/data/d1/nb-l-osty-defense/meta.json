@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "nb-l-osty-defense",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-l-osty-defense.json\u0022}",
-  "rulesSha256": "ef7017dc332b2a13968fc0474470f3de9e310ebb668ff6bf1e3f3ba7cc901cb2",
+  "rulesSha256": "03a5a4dcb74e1baaff6dce54ea6b326ea17cd98aa982fa5ecbba79f23ad6b80c",
   "counts": {
     "roots": 1,
     "k1": 5,

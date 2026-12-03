@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs3-stoke-identity",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs3-stoke-identity.json\u0022}",
-  "rulesSha256": "78b7349d4b83237158da87e656a8ac09afd294bf109e60f3a92f83a3ee388686",
+  "rulesSha256": "083a77871b3ff1d632603133bc9b46aae856198e3b3c9984f239195d9724135d",
   "counts": {
     "roots": 1,
     "k1": 7,

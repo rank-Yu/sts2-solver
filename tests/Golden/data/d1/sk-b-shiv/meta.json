@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "sk-b-shiv",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-b-shiv.json\u0022}",
-  "rulesSha256": "1e290e29c33875a55c4c709abf4a2c7cc1ede3e986b63285add91f9a84fa352c",
+  "rulesSha256": "ea38b81751d910689fb4beb88b4f7f6e14652ac53e24e82e0f347bc5bb14d5f6",
   "counts": {
     "roots": 1,
     "k1": 12,

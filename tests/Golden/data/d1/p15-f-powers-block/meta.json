@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-f-powers-block",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-f-powers-block.json\u0022}",
-  "rulesSha256": "69c366170595f35116835f743baf72bbd9a5da00fe309efe21eb78e1a4d34819",
+  "rulesSha256": "019b10f7cf4d96b3ba5a937fc37b9df5ed98df8595f245338a9ea6d5c6258021",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs-chains-turn-reset",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs-chains-turn-reset.json\u0022}",
-  "rulesSha256": "2db094b946de3ebf1e23db244434a54826c56876cb1bf2d15d13b9ecd6cd06c9",
+  "rulesSha256": "d2fc66ccbcde4f748350be019b6558a8bb9899ab849474cddab13267462bc481",
   "counts": {
     "roots": 1,
     "k1": 7,

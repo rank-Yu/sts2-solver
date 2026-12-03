@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf3-burrowed-compensation",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-burrowed-compensation.json\u0022}",
-  "rulesSha256": "3c26ff06b3b9a7be0730b04d0daa73f21e0dc3efd25cf601a047c20e06eaedaa",
+  "rulesSha256": "6e436b10f35849d184ea03c1dcc047ea5d91492b85fbc8d00f8495a3e735e074",
   "counts": {
     "roots": 1,
     "k1": 2,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "relic-byrdpip",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-relic-byrdpip.json\u0022}",
-  "rulesSha256": "131446afec542389ad322bfd2ba9d867e164b7d656c23464f5f9fbce63a59dfa",
+  "rulesSha256": "414afa315896d30fdc5e1c2a3294ea739019a083c87249a7063e17aef2a9f92c",
   "counts": {
     "roots": 1,
     "k1": 6,

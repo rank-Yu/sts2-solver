@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "id-a-monologue-swordsage",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-id-a-monologue-swordsage.json\u0022}",
-  "rulesSha256": "dd4971978167035e95eb7c17705c51754f9f2b05ab2943d3d15a0437182cdd0e",
+  "rulesSha256": "ec653ed8f08e2b011a605d5d5d102087735e46b3b9ef5c592754c8e802bc87a6",
   "counts": {
     "roots": 1,
     "k1": 7,

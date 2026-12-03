@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx4-sly-identity",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx4-sly-identity.json\u0022}",
-  "rulesSha256": "8939e14f8614bc39b2c3f10e9a8eb2ec13ba9d0756ee152c451b515fd6d4ac90",
+  "rulesSha256": "3133ee5596e887afebc480f8ffaa957d17da5fd7baa50c284861a4abb5c488bf",
   "counts": {
     "roots": 1,
     "k1": 30,

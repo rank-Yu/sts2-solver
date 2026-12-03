@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx3-scythe-dampen",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-scythe-dampen.json\u0022}",
-  "rulesSha256": "2428098772d901db30e44ad59028f9d54df025ee2c3ad7e485ad747e96203a1c",
+  "rulesSha256": "12d7641e06433e01f68b6c9a9eb47b5086e5e32ce2157c95e7707834cde4f0ac",
   "counts": {
     "roots": 1,
     "k1": 22,

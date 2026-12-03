@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "rg-a-star",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-rg-a-star.json\u0022}",
-  "rulesSha256": "5677352dab5c24ef3d31aecdf8ec172feaebf69fbfa5c907ce02ec87931314f8",
+  "rulesSha256": "bc108f901618f73919fd8ce966f0b993e07b85f919aa5dc7085f5d73bb4f29b2",
   "counts": {
     "roots": 1,
     "k1": 15,

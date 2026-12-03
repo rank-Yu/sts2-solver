@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "df-g-extra",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-g-extra.json\u0022}",
-  "rulesSha256": "64ec2850cf6b41a0215667887faf20f8317981093f8015bb2e1e022eb72160ca",
+  "rulesSha256": "b426d25da75b35f31820da83d31c8681993c2bd2e936ec4e7ff4f345dc3ae836",
   "counts": {
     "roots": 1,
     "k1": 9,

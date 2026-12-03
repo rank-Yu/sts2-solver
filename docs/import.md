@@ -98,7 +98,7 @@ Battle battle = BattleImporter.Import(combatState, player, rules, options);
 | ---: | --- | --- |
 | 1 | `Cards` | 原生 `CardModel.ToMutable()` + `UpgradeInternal/FinalizeUpgradeInternal` 克隆规范卡；根卡、生成卡、卡池卡按升级等级建表 |
 | 2 | `PowerVars` | 规范 Power 的 `DynamicVars[name].BaseValue`，名字来自 `PowerDef.VarNames` |
-| 3 | `Potions` | 规范药水的目标、稀有度、变量；战略成本查固定政策表（Token=0、High=18、Elevated=14、其余=9） |
+| 3 | `Potions` | 规范药水的目标、稀有度、变量；战略成本取均衡档默认门槛（`PotionThresholds.Default`：Token=0，其余按种类 12/10/8），搜索请求再按用户门槛覆盖（`PotionThresholds.Apply`） |
 | 4 | `RelicVars` | 规范遗物的 `DynamicVars[name].BaseValue` |
 | 5 | `Monsters` | 原生 `MonsterMoveStateMachine`、静态权重、条件分支、攻击意图与怪物私有整数；已知敌人按根上的模型编译 |
 | 6 | `SpawnRules` | 从已知敌人的 `MonsterDef.SpawnedMonsterIds` 做 BFS，按首次出现的顺序分配下标 |
@@ -187,7 +187,7 @@ SearchCase request = EvaluationConfigCompiler.CompileRequest(
 | --- | --- |
 | `Cards` | 对注册表里每个卡牌 id、每个 `0..MaxUpgradeLevel`，用规范卡克隆并升级；读 `Damage/Block/Cards` 基值、类型、动态类型、变量下标、攻击段数、飞刀来源、动态变量关键字、回合结束效果、Osty/Shiv 标签、`LatentValue`/`LatentTrait` 与 `CalculatedKind` |
 | `Powers` | 每个注册 Power 的 `StrategicKind`、`StrategicRequirements`、`PersistentSetupTraits`、`ITemporaryPower`、原生类型与 Danse Macabre 能量阈值 |
-| `PotionStrategicCost` | 规范药水 + `PotionValuationRegistry` 的 Token/High/Elevated/Standard 政策；持有未熔化的 Petrified Toad 时 Potion Shaped Rock 为 0 |
+| `PotionStrategicCost` | 用药门槛（`PotionThresholds.Table`）：设置里的档位乘默认门槛，再套单种药水的覆盖；Token 药水和持有未熔化的 Petrified Toad 时的 Potion Shaped Rock 为 0 |
 | `GrowthBudgets`、`RequiredGrowthRewards` | 取 `SearchPolicy.Effective*`；第三方额度以 `unsupported-policy` 拒绝 |
 | `RelicCounterTargets` | 每个持有、未融化且在 `RelicCounterAllowances` 里有条目的 `RelicCounterCatalog` 遗物一项：遗物格位、计数周期（游戏模型的变量；钢笔尖是代码常量 10）、目标值 = 周期 − 1、`RelicCounterAllowances` 里的额度。跑局最后一战（原生 `RunEnding`）时为空 |
 | `PostCombatRelicHeal` | 原生 `BurningBlood`、`BlackBlood` 的 `Heal`，以及 `MeatOnTheBone` 的 `Heal`/`HpThreshold` |

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx7-distilled-chaos",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx7-distilled-chaos.json\u0022}",
-  "rulesSha256": "48ba28969e173495f10dd761ef6ff84d0244321282c4549bd04cc7117e65eecc",
+  "rulesSha256": "83c3f2756dceb8f5cff0bc96a61930c9cf97db4feaeebe03402d345c41485c73",
   "counts": {
     "roots": 1,
     "k1": 10,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf3-decisions-repeat",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-decisions-repeat.json\u0022}",
-  "rulesSha256": "b640f8e76c7aed033be392e78a8d27c42f1069f7c14e965597d8b5d619bff813",
+  "rulesSha256": "f8cc73d433cd8cc331b17c7eb386161a388ff44bb2458e67f904df2979c5fd76",
   "counts": {
     "roots": 1,
     "k1": 3,

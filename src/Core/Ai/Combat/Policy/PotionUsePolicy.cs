@@ -47,21 +47,15 @@ internal static class PotionUsePolicy
         return true;
     }
 
-    /// <summary>Share of its strategic cost each optional potion beyond the dearest one is priced at.</summary>
-    public const decimal AdditionalPotionPriceFactor = 0.5m;
-
     /// <summary>
-    /// The strategic price of a route's optional potions: the dearest at its full cost, every other one at
-    /// <see cref="AdditionalPotionPriceFactor"/>. A single potion keeps its full price; further potions
-    /// cost less, so a second potion pays off once it saves half its own price. The price never falls as
-    /// a route drinks more, and it does not depend on the drinking order.
+    /// The strategic price of a route's optional potions: every potion at its full cost, the player's
+    /// 用药门槛 for that potion. Each potion has to save its own cost, so a route drinks one more potion
+    /// only when that saves at least its cost; the price never falls as a route drinks more, and it does
+    /// not depend on the drinking order. (CombatSolver priced every potion after the dearest at half its
+    /// cost; Sts2Solver sums them so a threshold means the same for every bottle.)
     /// </summary>
-    public static int OptionalPotionPrice(int explicitPotionStrategicCost, int dearestPotionStrategicCost)
-    {
-        int total = Math.Max(0, explicitPotionStrategicCost);
-        int dearest = Math.Clamp(dearestPotionStrategicCost, 0, total);
-        return checked(dearest + (int)Math.Ceiling((total - dearest) * AdditionalPotionPriceFactor));
-    }
+    public static int OptionalPotionPrice(int explicitPotionStrategicCost)
+        => Math.Max(0, explicitPotionStrategicCost);
 
     /// <summary>Convert a strategic potion price to the route ordering's HP units.</summary>
     public static int HpEquivalentCost(int strategicHpCost, BossHpRelief bossHpRelief = BossHpRelief.None)

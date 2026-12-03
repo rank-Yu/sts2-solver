@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "r2-c-fiddle-draw",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r2-c-fiddle-draw.json\u0022}",
-  "rulesSha256": "a429d1c0b051b4d156522790741c5f161f0e9f03d92ab7072b21d3a01372d068",
+  "rulesSha256": "aa255ef6c5cd594b9a032c62fb779cbeff3fc2ac6f6f04b8654fc4a0cfae9b13",
   "counts": {
     "roots": 1,
     "k1": 11,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p9-replay-select",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-replay-select.json\u0022}",
-  "rulesSha256": "89239a777811ba36b8324a4b3c9ab582e97a0e62225cfd234a819b93b966b653",
+  "rulesSha256": "8056a63ee36c5f07ffbe4c550b947e86cf03fbfeccf5a249b6961ffbc9804633",
   "counts": {
     "roots": 1,
     "k1": 19,

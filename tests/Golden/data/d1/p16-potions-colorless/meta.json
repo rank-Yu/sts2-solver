@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p16-potions-colorless",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-potions-colorless.json\u0022}",
-  "rulesSha256": "9b726b7c1e433e277f528e624f8403c72341f3baf01dc5f7f9a631160d83173f",
+  "rulesSha256": "aac88f528173a0eaf64b04ca0071232a7a43f4a7f3bb9712726ee7a2ca7c10d4",
   "counts": {
     "roots": 1,
     "k1": 13,

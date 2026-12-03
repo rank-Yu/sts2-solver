@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "quality-IRONCLAD-006",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/IRONCLAD-006/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/IRONCLAD-006/request.json\u0022}",
-  "rulesSha256": "dbbdc513e349026c022fbfbf3ecff56a2790a2aed4595c4f6ae5265c132c8729",
+  "rulesSha256": "55fbc617b67e4bf3f28485da43e51a06273a96283367a6827d7556545e997c1c",
   "counts": {
     "roots": 1,
     "k1": 11,

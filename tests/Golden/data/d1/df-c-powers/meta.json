@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "df-c-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-c-powers.json\u0022}",
-  "rulesSha256": "70c754e8dee5d779faa6f67849f0244908d91bfaedd2655c7f68e23ba2263104",
+  "rulesSha256": "8c12e7d2bf7ab965ef11fa65bb319c0fad8ca8b91657c5838dd050a2ec689c8b",
   "counts": {
     "roots": 1,
     "k1": 11,

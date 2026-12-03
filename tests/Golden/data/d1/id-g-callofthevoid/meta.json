@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "id-g-callofthevoid",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-id-g-callofthevoid.json\u0022}",
-  "rulesSha256": "4749ffae40d2ceaaba1f1ef57f046e0316cced76aec4d00a6343bb9cf9dacc65",
+  "rulesSha256": "1547736560ffdbc7e8550c0a587890a420eaef9544af7fb070c33914f944cf99",
   "counts": {
     "roots": 1,
     "k1": 7,

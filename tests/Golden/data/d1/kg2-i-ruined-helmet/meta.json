@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-i-ruined-helmet",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-i-ruined-helmet.json\u0022}",
-  "rulesSha256": "d79554a87e173c93c432fc5724f5a2874fad2dbca13c51cedf6d84b484d28dcc",
+  "rulesSha256": "2f4d961cebd4372ff6f03c3d903c4bdcf0a63760c5c7a0f8f01a432eb85cad1a",
   "counts": {
     "roots": 1,
     "k1": 3,

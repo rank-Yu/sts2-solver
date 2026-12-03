@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p4-b-temporary-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p4-b-temporary-powers.json\u0022}",
-  "rulesSha256": "0804b7caf189300f04b7276a38c47c0f59233dec26417310d167c818acf04b0e",
+  "rulesSha256": "0dea2cfa4268af6babdddfd78ec5b41ca84f616820191fd0de3bd5f719bc29cc",
   "counts": {
     "roots": 1,
     "k1": 15,

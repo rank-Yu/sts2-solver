@@ -3817,8 +3817,7 @@ internal static partial class CombatControllerChecks
                         action.Kind == Sts2Solver.Simulation.Combat.PlayerActionKind.UsePotion
                         && action.PotionSlot == potion.Slot), "disabled potion used");
 
-                check("potion_all_disabled_cmd",
-                    CombatUiCommands.Instance.SetAllPotionDirectives(SolverPotionMode.Disabled));
+                check("potion_all_disabled_cmd", SetEveryPotion(SolverPotionMode.Disabled));
                 action("set_all_potions:disabled");
                 await NoSearchAsync("potion_all_disabled_no_search");
                 SearchCase allDisabled = await SearchAsync("potion_all_disabled");
@@ -3827,14 +3826,50 @@ internal static partial class CombatControllerChecks
                     allDisabled.Options.Potions.Strategy.Directives.Count == searchable,
                     $"{allDisabled.Options.Potions.Strategy.Directives.Count}!={searchable}");
 
-                check("potion_all_smart_cmd",
-                    CombatUiCommands.Instance.SetAllPotionDirectives(SolverPotionMode.Smart));
+                check("potion_all_smart_cmd", SetEveryPotion(SolverPotionMode.Smart));
                 action("set_all_potions:smart");
                 await NoSearchAsync("potion_all_smart_no_search");
                 SearchCase allSmart = await SearchAsync("potion_all_smart");
                 check("potion_all_smart_request",
                     allSmart.Options.Potions.Strategy.Directives.Count == 0,
                     allSmart.Options.Potions.Strategy.Directives.Count.ToString());
+
+                // 用药门槛 reach both cost tables of the request: the belt's in the score rules and
+                // generated potions' in the rule table.
+                check("potion_threshold_registered",
+                    Sts2Solver.Simulation.Combat.Registry.TryPotion(potion.PotionId, out ushort potionId),
+                    potion.PotionId);
+                bool free = PotionThresholds.IsFree(potion.PotionId, null);
+                string Costs(SearchCase search)
+                    => $"{search.Options.Scorer!.RulesForCodec.PotionStrategicCost[potionId]}/" +
+                        $"{search.Rules.Potion(potionId).StrategicCost}/" +
+                        $"{Snapshot().Strategy.Potions.First(item => item.Slot == potion.Slot).Threshold}";
+                int aggressive = free ? 0
+                    : PotionThresholds.PresetValue(potion.PotionId, SearchPotionThresholdPreset.Aggressive);
+                check("potion_threshold_preset_cmd",
+                    CombatUiCommands.Instance.SetPotionThresholdPreset(SearchPotionThresholdPreset.Aggressive));
+                action("set_potion_threshold_preset:aggressive");
+                await NoSearchAsync("potion_threshold_preset_no_search");
+                SearchCase aggressiveCase = await SearchAsync("potion_threshold_aggressive");
+                check("potion_threshold_aggressive_request",
+                    Costs(aggressiveCase) == $"{aggressive}/{aggressive}/{aggressive}", Costs(aggressiveCase));
+                if (!free)
+                {
+                    check("potion_threshold_cmd", CombatUiCommands.Instance.SetPotionThreshold(potion.PotionId, 23));
+                    action($"set_potion_threshold:{potion.PotionId}=23");
+                    await NoSearchAsync("potion_threshold_no_search");
+                    SearchCase thresholdCase = await SearchAsync("potion_threshold_single");
+                    check("potion_threshold_single_request", Costs(thresholdCase) == "23/23/23"
+                        && Snapshot().Strategy.PotionThresholdsCustom, Costs(thresholdCase));
+                }
+                check("potion_threshold_reset_cmd",
+                    CombatUiCommands.Instance.SetPotionThresholdPreset(SearchPotionThresholdPreset.Balanced));
+                action("set_potion_threshold_preset:balanced");
+                SearchCase balancedCase = await SearchAsync("potion_threshold_balanced");
+                int balanced = free ? 0 : PotionThresholds.Default(potion.PotionId);
+                check("potion_threshold_balanced_request",
+                    Costs(balancedCase) == $"{balanced}/{balanced}/{balanced}"
+                    && !Snapshot().Strategy.PotionThresholdsCustom, Costs(balancedCase));
             }
         }
 
@@ -3989,13 +4024,21 @@ internal static partial class CombatControllerChecks
         check("theft_absent", strategy.TheftPolicy == null, strategy.TheftPolicy ?? "-");
     }
 
+    /// <summary>Sets every potion the search can be told about to one mode, slot by slot.</summary>
+    private static bool SetEveryPotion(SolverPotionMode mode)
+        => CombatUiStore.Snapshot.Strategy.Potions
+            .Where(static potion => potion.CanAssignPolicy)
+            .ToArray()
+            .All(potion => CombatUiCommands.Instance.SetPotionDirective(potion.Slot, potion.PotionId, mode));
+
     /// <summary>The strategy panel driven through its controls, in manual mode so no search runs.</summary>
     private static async Task PanelStrategyAsync(NGame host, Check check, Action action)
     {
         check("mode_set", CombatSessionController.LeaveRunForTest(autoSearch: false), "manual");
         action("set_mode:manual");
         await WaitIdleAsync(host, "manual idle");
-        bool reset = CombatUiCommands.Instance.SetAllPotionDirectives(SolverPotionMode.Smart)
+        bool reset = SetEveryPotion(SolverPotionMode.Smart)
+            && CombatUiCommands.Instance.SetPotionThresholdPreset(SearchPotionThresholdPreset.Balanced)
             && CombatUiCommands.Instance.SetIgnoreGrowthRewards(false)
             && CombatUiCommands.Instance.SetBrightestFlameLimit(null)
             && CombatUiCommands.Instance.SetActTransitionBossHpStrategy(SearchBossHpStrategy.ProgressionFirst)

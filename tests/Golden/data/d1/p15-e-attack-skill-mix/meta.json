@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-e-attack-skill-mix",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-e-attack-skill-mix.json\u0022}",
-  "rulesSha256": "415ea00ee68e1e0c8022ae9cd34d58952ba2ff33dc5fb45d21efe14ddcccf945",
+  "rulesSha256": "a9d0b9636bf2c97005a843109e09345c83839fadce00883c6bfbc39dfb054bf7",
   "counts": {
     "roots": 1,
     "k1": 15,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "km-two-tailed-rats-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km-two-tailed-rats-normal.json\u0022}",
-  "rulesSha256": "d68ca18e0061ff46c4de44a8e4499c880d54f2d87807a91c576864ff764a9937",
+  "rulesSha256": "bd86d5f5f70f2246755d4b2ee5884e67c978eb109b9ae4582f7a947dba49879c",
   "counts": {
     "roots": 1,
     "k1": 15,

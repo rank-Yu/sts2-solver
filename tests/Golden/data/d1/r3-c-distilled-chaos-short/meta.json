@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "r3-c-distilled-chaos-short",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r3-c-distilled-chaos-short.json\u0022}",
-  "rulesSha256": "cbda69496968f9d6b7b439b02ceb58d51ad2b6457b01008a1e13314181fe09bc",
+  "rulesSha256": "0d48c22d2938c236217fb5aa96cd433c48cace8de3353a541f9d3e4004fe38e8",
   "counts": {
     "roots": 1,
     "k1": 10,

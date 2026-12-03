@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf3-mangle-plow",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-mangle-plow.json\u0022}",
-  "rulesSha256": "bf5a3049cc9919e6b1abba46d5e2f52d56182a26b54ef39640155508393a0c00",
+  "rulesSha256": "1b5645bdecf1efb75abe4c7967195f82b3fb7f0e81fbdec52e41f5cebcce4e6c",
   "counts": {
     "roots": 1,
     "k1": 2,

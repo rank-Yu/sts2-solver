@@ -30,7 +30,9 @@ internal interface ICombatUiCommands
 
     bool SetPotionDirective(int slot, string potionId, SolverPotionMode mode);
 
-    bool SetAllPotionDirectives(SolverPotionMode mode);
+    bool SetPotionThresholdPreset(SearchPotionThresholdPreset preset);
+
+    bool SetPotionThreshold(string potionId, int value);
 
     bool SetGrowthBudget(GrowthSource source, int value);
 
@@ -76,8 +78,11 @@ internal static class CombatUiCommands
         public bool SetPotionDirective(int slot, string potionId, SolverPotionMode mode)
             => CombatSessionController.SetPotionDirective(slot, potionId, mode);
 
-        public bool SetAllPotionDirectives(SolverPotionMode mode)
-            => CombatSessionController.SetAllPotionDirectives(mode);
+        public bool SetPotionThresholdPreset(SearchPotionThresholdPreset preset)
+            => CombatSessionController.SetPotionThresholdPreset(preset);
+
+        public bool SetPotionThreshold(string potionId, int value)
+            => CombatSessionController.SetPotionThreshold(potionId, value);
 
         public bool SetGrowthBudget(GrowthSource source, int value)
             => CombatSessionController.SetGrowthBudget(source, value);

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "id-e-vambrace-lamp",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-id-e-vambrace-lamp.json\u0022}",
-  "rulesSha256": "a7ad821bb6e5ea957e102d46189d0ef5c3c147d9d50f89a07c117cde367afdc3",
+  "rulesSha256": "2889a29290cf61232a14436c810392879287505ba2b805a8af168bab865f0d9f",
   "counts": {
     "roots": 1,
     "k1": 8,

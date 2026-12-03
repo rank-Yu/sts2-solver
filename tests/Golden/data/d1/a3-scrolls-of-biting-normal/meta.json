@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "a3-scrolls-of-biting-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-scrolls-of-biting-normal.json\u0022}",
-  "rulesSha256": "27730f4a66a2c3d075ba3e7fa8d8fa5a17217bd615024621b064186da0e6322f",
+  "rulesSha256": "707ed03c4290ea53cd47e23e912d774cbc664b8d7a828bc78e94ba7a7a5770f4",
   "counts": {
     "roots": 1,
     "k1": 16,

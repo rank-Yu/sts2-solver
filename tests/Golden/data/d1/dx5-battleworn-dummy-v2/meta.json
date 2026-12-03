@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx5-battleworn-dummy-v2",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx5-battleworn-dummy-v2.json\u0022}",
-  "rulesSha256": "71422781eb035454fc96e45f6fd8a894d100d19d2ea7b4a7d0da25d6a6dff81b",
+  "rulesSha256": "7682cb342b0a72d464c83ddf545ed628dcdab1fb0f6b7fb2c4b6abe1d5e21e8a",
   "counts": {
     "roots": 1,
     "k1": 3,

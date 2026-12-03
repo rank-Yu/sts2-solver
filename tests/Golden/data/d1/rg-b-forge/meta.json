@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "rg-b-forge",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-rg-b-forge.json\u0022}",
-  "rulesSha256": "3b20df1ee6a05ab92baccee41e3aa1fb6f954b3c270aa941aea81548e050d74b",
+  "rulesSha256": "a44a762c7cb2bb873afc88857bf157d977e0f40decde98676a8c095a7c5beaa6",
   "counts": {
     "roots": 1,
     "k1": 11,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "quality-REGENT-008",
   "input": "{\u0022kind\u0022:\u0022quality\u0022,\u0022spec\u0022:\u0022coverage/corpora/flash-quality/REGENT-008/spec.json\u0022,\u0022request\u0022:\u0022coverage/corpora/flash-quality/REGENT-008/request.json\u0022}",
-  "rulesSha256": "038678a9012424116d14c259078cc3248e2c03b555aa32757a78eafcca93801c",
+  "rulesSha256": "0e77a3b49361aae7ccc20b8383553b2294a6d6ba270bffc60bb006527d713f4c",
   "counts": {
     "roots": 1,
     "k1": 75,

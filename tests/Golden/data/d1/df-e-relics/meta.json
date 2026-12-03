@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "df-e-relics",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-e-relics.json\u0022}",
-  "rulesSha256": "d6067d9478335453d62d7ff575e9463f279acaa92c6f7d0d2d5e615e1e670402",
+  "rulesSha256": "65f947cd9db19b7fea0f2b743ff3bb310b488cad89d3ce859f8b701ae5ff7a92",
   "counts": {
     "roots": 1,
     "k1": 5,

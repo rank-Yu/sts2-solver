@@ -242,6 +242,15 @@ internal sealed record StrategyUiSnapshot
 {
     public PotionSlotUi[] Potions { get; init; } = [];
 
+    /// <summary>The saved 用药门槛 preset.</summary>
+    public SearchPotionThresholdPreset PotionThresholdPreset { get; init; } = SearchPotionThresholdPreset.Balanced;
+
+    /// <summary>True when some potion type has its own threshold, so no preset is lit.</summary>
+    public bool PotionThresholdsCustom { get; init; }
+
+    /// <summary>The current act, counted from 1; 0 outside a run.</summary>
+    public int ActNumber { get; init; }
+
     public SearchGrowthBudget GrowthBudgets { get; init; }
 
     /// <summary>考虑成长性卡牌收益 switched off.</summary>
@@ -308,6 +317,12 @@ internal sealed record PotionSlotUi
 
     /// <summary>False for potions the search never offers explicitly (for example Fairy in a Bottle).</summary>
     public bool CanAssignPolicy { get; init; }
+
+    /// <summary>The 用药门槛 the next search uses for this potion type.</summary>
+    public int Threshold { get; init; }
+
+    /// <summary>True when the threshold is fixed at 0 (token potions, Potion-shaped Rock with Petrified Toad).</summary>
+    public bool ThresholdFixed { get; init; }
 }
 
 /// <summary>The projected values of the most recent complete search result.</summary>

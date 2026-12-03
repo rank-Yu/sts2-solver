@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx3-gigantification-pending",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-gigantification-pending.json\u0022}",
-  "rulesSha256": "62b397c255e6c0dee0050505f8b3a67c4e1190b9af0ba77a36386c7618bf2342",
+  "rulesSha256": "0dbb635346694f84b93178829256c0ea0df88d0da477acdf8f9a0d6d5d4e15fd",
   "counts": {
     "roots": 1,
     "k1": 2,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "tw-thieving-hopper",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-tw-thieving-hopper.json\u0022}",
-  "rulesSha256": "f5b391bd41a4b3e78f95033d17168433326fa28502f29d151768198dae63f8d0",
+  "rulesSha256": "43e3247ee573b6018c3c9b1787a387fb642eb462b33b667a88206c20a2b39db8",
   "counts": {
     "roots": 1,
     "k1": 7,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "a3-frog-knight-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-frog-knight-normal.json\u0022}",
-  "rulesSha256": "19765e28642e6114d8e03c7ffb76d49087be779ccbe96f5e7ab97efbd4ab8206",
+  "rulesSha256": "83df55f3f8eb2fe94bb79bf5c207c4c3f8fa8933a37d6405b05415d7b59ff1ab",
   "counts": {
     "roots": 1,
     "k1": 7,

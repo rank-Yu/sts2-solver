@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "k3-basic-potions",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-k3-basic-potions.json\u0022}",
-  "rulesSha256": "cbc8293e056f9c3506a256f55300c357e05a1a497d07a8964455ddaf80f86486",
+  "rulesSha256": "a28b8fa5bccc3c7552a90f51982f3511f1174cf48f247ba7cb522fc9049d1852",
   "counts": {
     "roots": 1,
     "k1": 16,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p12-soul-fysh-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p12-soul-fysh-boss.json\u0022}",
-  "rulesSha256": "afd109798af8b9a19d6b54e2a44bddcd4c1855c429024773d604cbb547438aa0",
+  "rulesSha256": "743b80524dd8233dea906e1f0e1ee286eec66fb5e7c94cc730136919b309bf45",
   "counts": {
     "roots": 1,
     "k1": 7,

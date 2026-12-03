@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ec-a-event-attacks",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ec-a-event-attacks.json\u0022}",
-  "rulesSha256": "1a35574ba663f653a19f3fc2d63d94abab443fd98c2f51e1ea5075626190109b",
+  "rulesSha256": "4a7a91d9eac2230b162fe2a099a7c911261de88af9240e1d19655c72fe4a19fe",
   "counts": {
     "roots": 1,
     "k1": 13,

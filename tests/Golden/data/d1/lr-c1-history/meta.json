@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "lr-c1-history",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-lr-c1-history.json\u0022}",
-  "rulesSha256": "d055be1a2bff15d478fd704e7c5bcfe55e3c9880f07716e5f42bb4753e56b362",
+  "rulesSha256": "04a47237916a6979afac4c28afd7da168b721ba31089e352facacd0ac9bb142b",
   "counts": {
     "roots": 1,
     "k1": 13,

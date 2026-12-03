@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p1-nibbits-weak",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p1-nibbits-weak.json\u0022}",
-  "rulesSha256": "55d55c679718ec80161f04962ecf114d6764529061d9edb8a917df44cc60e8d6",
+  "rulesSha256": "bd129d18caeccacc66744e95664122fc7fbdd9c434f398c52c2c1e78348f51de",
   "counts": {
     "roots": 1,
     "k1": 7,

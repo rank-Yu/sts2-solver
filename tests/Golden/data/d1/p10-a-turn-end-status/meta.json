@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p10-a-turn-end-status",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p10-a-turn-end-status.json\u0022}",
-  "rulesSha256": "7b2282e516f1987a8d2f459462bbbfe2a899e00004c7251bdbc86935d8d56331",
+  "rulesSha256": "c58b7c9f0dadfee2c6a2248f148c6956444e6ac65c268d6778b655997ba00f35",
   "counts": {
     "roots": 1,
     "k1": 3,

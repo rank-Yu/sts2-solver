@@ -828,7 +828,9 @@ public static partial class RulesCompiler
                 ? EngineTargetType.AllEnemies
                 : (EngineTargetType)(byte)canonical.TargetType,
             Rarity = (EnginePotionRarity)(byte)canonical.Rarity,
-            StrategicCost = PotionStrategicCost(canonical),
+            StrategicCost = PotionThresholds.IsFree(canonical.Id.Entry, player: null)
+                ? 0
+                : PotionThresholds.Default(canonical.Id.Entry),
             Vars = vars,
             VarProps = props,
         };
@@ -859,23 +861,6 @@ public static partial class RulesCompiler
         return vars;
     }
 
-    /// <summary>
-    /// <c>PotionUsePolicy.StrategicHpCost</c> at a62f1850. The cost is a solver policy, not native
-    /// data; values are the same frozen weights the reference rules compiler records.
-    /// </summary>
-    private static int PotionStrategicCost(PotionModel potion)
-    {
-        if (potion.Rarity == NativePotionRarity.Token)
-            return 0;
-        return potion.Id.Entry switch
-        {
-            "GLOWWATER_POTION" or "SWIFT_POTION" or "GAMBLERS_BREW" or "DUPLICATOR"
-                or "OROBIC_ACID" or "POT_OF_GHOULS" => 18,
-            "DISTILLED_CHAOS" or "CLARITY" or "RADIANT_TINCTURE" or "CURE_ALL"
-                or "LIQUID_MEMORIES" or "BOTTLED_POTENTIAL" or "TOUCH_OF_INSANITY" => 14,
-            _ => 9,
-        };
-    }
 
     internal static MonsterRules CompileMonster(MonsterModel monster, Creature creature,
         bool rootPowerAmountsFromCreature, int[]? initialAiRegistersOverride = null,

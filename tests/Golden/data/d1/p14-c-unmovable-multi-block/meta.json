@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p14-c-unmovable-multi-block",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p14-c-unmovable-multi-block.json\u0022}",
-  "rulesSha256": "31eb6fa0a15649f6f290c4a5906f054e91e2bf156d4973183d82c4b906aacc63",
+  "rulesSha256": "cb5d3b0c47e0e06a4fede5f9e16e4c1efa48b801c66e9e482c54d7d2aab0b161",
   "counts": {
     "roots": 1,
     "k1": 9,

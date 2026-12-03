@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "hs4-dread-root-dexterity",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-hs4-dread-root-dexterity.json\u0022}",
-  "rulesSha256": "a62fea251cc6d24f6d306f29d879fbf6007e0fb4716a11339b056a09b41730ea",
+  "rulesSha256": "646329da40876d9336057fd1e52fa66134ea0a818fecb5db7e4098ed0e8dc75f",
   "counts": {
     "roots": 1,
     "k1": 1,

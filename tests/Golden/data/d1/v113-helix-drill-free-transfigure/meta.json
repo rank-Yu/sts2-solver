@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "v113-helix-drill-free-transfigure",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-v113-helix-drill-free-transfigure.json\u0022}",
-  "rulesSha256": "cc18477fa29b88217a19c42d003017bcca60b33a773bcb0ec9877ac07b6d0478",
+  "rulesSha256": "c352d7753f1946f9bab8d03e424b37dd5c980f804b4980a3111caa9b27b35ab1",
   "counts": {
     "roots": 1,
     "k1": 7,

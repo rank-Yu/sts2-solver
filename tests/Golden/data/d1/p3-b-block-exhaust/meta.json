@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p3-b-block-exhaust",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p3-b-block-exhaust.json\u0022}",
-  "rulesSha256": "06a52f21a148c71644a9cd410b008be2d3a4a692fb194facc505f88cccc461ce",
+  "rulesSha256": "e616981f8ca09c951d57fd428b3fdf416b19e60017dd6456074d7baea7fd4dc3",
   "counts": {
     "roots": 1,
     "k1": 11,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-j-ghost-seed",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-j-ghost-seed.json\u0022}",
-  "rulesSha256": "88c0cfba231e5f3e72eb98126c8c28a7bcae3be84ceb7d593e2f78469ac7ca17",
+  "rulesSha256": "2f9e4479acbf212982fb86d4bef12879dd2262a424e907497b2a05dd40aefc1d",
   "counts": {
     "roots": 1,
     "k1": 7,

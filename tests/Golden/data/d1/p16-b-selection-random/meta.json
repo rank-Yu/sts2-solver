@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p16-b-selection-random",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-b-selection-random.json\u0022}",
-  "rulesSha256": "5da020898218e7453a72879a9180f860f23ce7a3d6b7988a8a19d67af102cd45",
+  "rulesSha256": "279749840a04a9925a7ed754469308eb8d960b355353df5a08e946fd51964d7c",
   "counts": {
     "roots": 1,
     "k1": 25,

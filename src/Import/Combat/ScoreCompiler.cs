@@ -70,7 +70,7 @@ internal static class ScoreCompiler
 
         CardScore?[][] cards = CompileCards(player, rules);
         PowerScore[] powers = CompilePowers(policy.Act3BossStrategy);
-        int[] potionCosts = CompilePotionCosts(player);
+        int[] potionCosts = PotionThresholds.Table(player, policy);
         ValidateAdmittedCards(root, cards);
         PostCombatRelicHealProfile postCombatHeal = CompilePostCombatRelicHeal(player);
         BossHpRelief bossHpRelief = ResolveBossHpRelief(state, policy);
@@ -457,38 +457,6 @@ internal static class ScoreCompiler
         DemonFormPower or CreativeAiPower => SetupTraits.RecurringScaling,
         _ => SetupTraits.None,
     };
-
-    private static int[] CompilePotionCosts(Player player)
-    {
-        bool renewablePotionShapedRock = player.Relics
-            .OfType<PetrifiedToad>().Any(static relic => !relic.IsMelted);
-        int[] costs = new int[Registry.PotionCount];
-        foreach (PotionModel model in RulesCompiler.CanonicalPotionModels.Values)
-        {
-            if (!Registry.TryPotion(model.Id.Entry, out ushort id))
-                continue;
-            costs[id] = StrategicCost(model, renewablePotionShapedRock);
-        }
-        return costs;
-    }
-
-    /// <summary><c>PotionValuationRegistry.Default.StrategicHpCost</c> at a62f1850.</summary>
-    private static int StrategicCost(PotionModel potion, bool renewablePotionShapedRock)
-    {
-        if (potion.Rarity == MegaCrit.Sts2.Core.Entities.Potions.PotionRarity.Token
-            || renewablePotionShapedRock && potion is PotionShapedRock)
-        {
-            return 0;
-        }
-        return potion.Id.Entry switch
-        {
-            "GLOWWATER_POTION" or "SWIFT_POTION" or "GAMBLERS_BREW" or "DUPLICATOR"
-                or "OROBIC_ACID" or "POT_OF_GHOULS" => 18,
-            "DISTILLED_CHAOS" or "CLARITY" or "RADIANT_TINCTURE" or "CURE_ALL"
-                or "LIQUID_MEMORIES" or "BOTTLED_POTENTIAL" or "TOUCH_OF_INSANITY" => 14,
-            _ => 9,
-        };
-    }
 
     private static void ValidateAdmittedCards(Battle root, CardScore?[][] cards)
     {

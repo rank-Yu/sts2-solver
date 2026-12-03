@@ -150,14 +150,20 @@ internal static partial class CombatSessionController
                     continue;
                 PotionDirective directive = search.Potions
                     .ResolveDirective(slot, potion.Id.Entry);
-                bool canAssign = Registry.TryPotion(potion.Id.Entry, out ushort id)
-                    && Registry.Potion(id).Searchable;
+                bool registered = Registry.TryPotion(potion.Id.Entry, out ushort id);
+                bool canAssign = registered && Registry.Potion(id).Searchable;
+                bool free = registered && PotionThresholds.IsFree(potion.Id.Entry, _player);
                 potions.Add(new PotionSlotUi
                 {
                     Slot = slot,
                     PotionId = potion.Id.Entry,
                     Mode = directive.ToString().ToLowerInvariant(),
                     CanAssignPolicy = canAssign,
+                    Threshold = registered
+                        ? PotionThresholds.Resolve(potion.Id.Entry, _player,
+                            search.Potions.ThresholdPreset, search.Potions.Thresholds)
+                        : 0,
+                    ThresholdFixed = free,
                 });
             }
         }
@@ -185,6 +191,9 @@ internal static partial class CombatSessionController
         return new StrategyUiSnapshot
         {
             Potions = [.. potions],
+            PotionThresholdPreset = search.Potions.ThresholdPreset,
+            PotionThresholdsCustom = search.Potions.Thresholds.Count != 0,
+            ActNumber = _state == null ? 0 : _state.RunState.CurrentActIndex + 1,
             GrowthBudgets = search.GrowthBudgets.ToPolicy(),
             IgnoreGrowthRewards = search.IgnoreGrowthRewards,
             RelicCounters = [.. relics],

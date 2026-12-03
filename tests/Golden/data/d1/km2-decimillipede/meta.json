@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "km2-decimillipede",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-decimillipede.json\u0022}",
-  "rulesSha256": "9c99244e8bc788e01b730aa5b057969e35e6cd602a43bc09979bf2ee72e4dfbd",
+  "rulesSha256": "b043c1f915ff3eb9dd3222305052bc56a716b818be3d1b97d12e95ac1c1a97ff",
   "counts": {
     "roots": 1,
     "k1": 15,

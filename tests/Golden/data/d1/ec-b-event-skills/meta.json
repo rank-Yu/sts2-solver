@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "ec-b-event-skills",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ec-b-event-skills.json\u0022}",
-  "rulesSha256": "c124b9b232ebdd323488babe270c1a57d6087acbf5b08b0572568c035ddefc07",
+  "rulesSha256": "a3d11e27d9d8eca0e4fec7b2edf7e92bcb831ea6ad2f98562ca923d0b21e1fd4",
   "counts": {
     "roots": 1,
     "k1": 12,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p9-defensive-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-defensive-powers.json\u0022}",
-  "rulesSha256": "65c4740b1e645c27e019d4b4ab098b52450df2ec2e92d97f3013f30b9835bd24",
+  "rulesSha256": "dbe89122e1829e76361ff8fad26ec50e0766d292803bea3bab9aa49eec8f6b69",
   "counts": {
     "roots": 1,
     "k1": 6,

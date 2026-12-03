@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx7-droplet-fetched-power",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx7-droplet-fetched-power.json\u0022}",
-  "rulesSha256": "2e75960240e5b9d769fb3685e5c5c83d4a5a707fb33c6191e9cb6e74fe8e13f9",
+  "rulesSha256": "53a9bf7106aef439b5e6d251884191d7ecdc92fd10dc116bef73e742cb96f0eb",
   "counts": {
     "roots": 1,
     "k1": 15,

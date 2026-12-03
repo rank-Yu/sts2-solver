@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf5-anger-dampen-clone",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf5-anger-dampen-clone.json\u0022}",
-  "rulesSha256": "c46dd885db2152a06db8c5e6220ab590dddeffc1c3245d71fb16a1ea56d5c8e8",
+  "rulesSha256": "d189233677dd10df25be2d21c2634076f8f3677e32e83d8bbf8aabc84b5d7743",
   "counts": {
     "roots": 1,
     "k1": 8,

@@ -22,6 +22,9 @@ internal static class SolverSearchPolicy
             FinalBossHpStrategy = search.FinalBossHpStrategy,
             PotionDefaultMode = ToPolicy(search.Potions.DefaultMode),
             PotionDirectives = MapPotionDirectives(search.Potions.Directives),
+            PotionThresholdPreset = search.Potions.ThresholdPreset,
+            PotionThresholdOverrides = new Dictionary<string, int>(search.Potions.Thresholds,
+                StringComparer.Ordinal),
             TheftPolicy = theftPolicy,
             RelicCounterAllowances = search.RelicCounterRelics.ToDictionary(
                 static relicId => relicId,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "pr-f-whispering",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-pr-f-whispering.json\u0022}",
-  "rulesSha256": "5f6a7c679921e77fd53c02b2d2b9d015aa641c0c4f949f52e0d885523b0d96cc",
+  "rulesSha256": "c386fa38097e70dd7ce3ab525d606c2993b8feb7d9dd8bbf3be2ff14e4d3c1ef",
   "counts": {
     "roots": 1,
     "k1": 1,

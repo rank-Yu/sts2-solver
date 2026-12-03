@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "kg2-b-stomp",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-b-stomp.json\u0022}",
-  "rulesSha256": "b3166179f47528050b4759259625aa484866e3b26bc6a1d949608716616d7d5e",
+  "rulesSha256": "70745cf4e6fca50602b8fe09dff315287b2846a67d4a5a5acdf072db23ad0bdf",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p13-exoskeletons-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-exoskeletons-normal.json\u0022}",
-  "rulesSha256": "ce70031177c1d841d9bac19b93eaec42ef55cb9accf75dfe9cf6e54d2f11a8d6",
+  "rulesSha256": "31c325fa6351d4c50ac49c8a58ba02df801edacd235bcea3bbdd2d6da4f9db44",
   "counts": {
     "roots": 1,
     "k1": 19,

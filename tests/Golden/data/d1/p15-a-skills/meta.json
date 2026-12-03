@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p15-a-skills",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p15-a-skills.json\u0022}",
-  "rulesSha256": "8e089b8a3a1efc37f59cc75367915a6556e04a0c93860bb7557272cdcedfec0c",
+  "rulesSha256": "cb5f55f648c779ac1091366a1140ec6e5c8f6d36d6edd22aab40e7e03129bb12",
   "counts": {
     "roots": 1,
     "k1": 13,

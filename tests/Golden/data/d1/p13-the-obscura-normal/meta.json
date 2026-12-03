@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p13-the-obscura-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-the-obscura-normal.json\u0022}",
-  "rulesSha256": "ddb75407e69b03130219524647a61346b3fee5870373049ab70a73ce834ae280",
+  "rulesSha256": "fc8da8373d68a3c18633d3854f3b2cbaee897dfec3cef9274603cb40c749e458",
   "counts": {
     "roots": 1,
     "k1": 7,

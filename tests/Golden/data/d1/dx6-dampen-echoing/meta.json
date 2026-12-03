@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "dx6-dampen-echoing",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx6-dampen-echoing.json\u0022}",
-  "rulesSha256": "416f7479c303be2b3c757256f6fb3b615514e98cacbe1c9057e868fb44fb791b",
+  "rulesSha256": "ebf3e4339f599f7755906afd98b4f517aa094fd1c1003f997c55bd7102a2e818",
   "counts": {
     "roots": 1,
     "k1": 6,

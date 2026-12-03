@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "p13-ovicopter-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p13-ovicopter-normal.json\u0022}",
-  "rulesSha256": "40337c3b4ed518d5641fb470df422f2f06e05f71d7ea8370c6e86d77b64bf2ff",
+  "rulesSha256": "29ee6a4ebd67047dfd6b10b6c076409e19eda353a8df049bec7c8bc44fd116f9",
   "counts": {
     "roots": 1,
     "k1": 7,

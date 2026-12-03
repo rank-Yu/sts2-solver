@@ -1610,7 +1610,7 @@ internal sealed partial class BeamSolver
 
     /// <summary>The strategic price of the optional potions a state has drunk (see <see cref="PotionUsePolicy.OptionalPotionPrice"/>).</summary>
     private static int OptionalPotionPrice(in PotionUsage usage)
-        => PotionUsePolicy.OptionalPotionPrice(usage.ExplicitStrategicCost, usage.DearestExplicitStrategicCost);
+        => PotionUsePolicy.OptionalPotionPrice(usage.ExplicitStrategicCost);
 
     /// <summary>The potion price converted to the route key's HP units.</summary>
     private int PotionHpCost(int optionalPotionPrice)

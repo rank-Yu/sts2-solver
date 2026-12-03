@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "qf-fisticuffs-replay",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf-fisticuffs-replay.json\u0022}",
-  "rulesSha256": "973de443d1f5be9a012e268d1f8faf2f7b55e5e00ebb9cf39692b19fbd47c587",
+  "rulesSha256": "ab9d153844e572cd11543c5033bd8d54c9e27c2ebeddcfa4e0ee4695fb8c2040",
   "counts": {
     "roots": 1,
     "k1": 2,

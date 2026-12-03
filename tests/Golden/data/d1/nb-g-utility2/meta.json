@@ -3,7 +3,7 @@
   "battleSize": 32632,
   "root": "nb-g-utility2",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-g-utility2.json\u0022}",
-  "rulesSha256": "0f6c24fb343292afb310be4a5a8dd6661ed69fb4a97f0888ac4b221f8ebab264",
+  "rulesSha256": "77343ab9d12c1c68b3e24b410e4e0c91a31153d1a66d8959f65600c5e50bb2a9",
   "counts": {
     "roots": 1,
     "k1": 10,

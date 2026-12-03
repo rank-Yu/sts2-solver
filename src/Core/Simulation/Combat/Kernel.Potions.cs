@@ -49,7 +49,7 @@ public static partial class Kernel
             x.B.SetCounter(Counter.EntropicFreePotionMask, freeMask & ~slotBit);
         // SimulatedCombatState.PotionUses records every use; a potion that is not the root potion of
         // this slot was generated in combat and its use is invisible to the root-slot diff.
-        if (stored != x.R.RootPotion(action.PotionSlot))
+        if (!x.B.HoldsOriginalPotion(action.PotionSlot, x.R.RootPotion(action.PotionSlot)))
         {
             x.B.AddCounter(Counter.GeneratedPotionUseCount, 1);
             RecordGeneratedPotionStrategicCost(ref x.B,
@@ -58,6 +58,7 @@ public static partial class Kernel
 
         // Prepare: ConsumePotion (the slot empties; the use record only feeds search scoring), then
         // BeforePotionUsed, which has no supported listeners yet.
+        x.B.SameTypeRefillMask &= (ushort)~slotBit;
         x.B.Potions[action.PotionSlot] = 0;
         x.Target = action.Target;
         x.Card = default;
@@ -201,6 +202,8 @@ public static partial class Kernel
             if (battle.Potions[slot] != 0)
                 continue;
             battle.Potions[slot] = (ushort)(potionId + 1);
+            if (battle.Potions[slot] == rules.RootPotion(slot))
+                battle.SameTypeRefillMask |= (ushort)(1 << slot);
             if (freeFromEntropic)
                 battle.SetCounter(Counter.EntropicFreePotionMask,
                     battle.Counter(Counter.EntropicFreePotionMask) | (1 << slot));

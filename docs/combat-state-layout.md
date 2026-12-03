@@ -238,7 +238,7 @@ Osty 死亡后保留本体和 DieForYouPower，其它能力按原版死亡清理
 | 本侧回合 | `SkillPlayedThisSideTurn`（原引擎 `_skillsPlayedThisTurn`，苦难归一化用；不同于 `SkillCardsPlayedThisTurn`） | 本侧回合末 |
 | 整场 | 累计失血、回复量、玩家未格挡受伤事件数（TearAsunder）；`FinishedCardPlays`（GoldAxe，含根历史）；`CardsDrawn`（Murder，含根历史）；`LightningChannels`（Voltaic，导入原版历史）；`OrbChannels`（预测期充能次数，对应原引擎 1000 次充能的安全上限）；`EtherealPlays`（BansheesCry、PullFromBelow，含根历史）；`CardsGeneratedThisCombat`（Supermassive，含战斗结束时被拒绝加入的生成卡） | 不清零 |
 | 评分用的路线计数 | `LongTermResourceValue`、`AngerCopiesGenerated`、死亡保护回复量（遗物、药水）与次数、`AutomaticPotionUseCount` | 不清零 |
-| 药水 | `GeneratedPotionUseCount`：本场生成后又被使用的药水数（“生成”指使用时槽里的药水不是根药水；评分计入用药数）。`GeneratedPotionStrategicCost`：低 16 位是显式用药的战略成本，高 16 位是自动用药（Fairy in a Bottle）的成本。`EntropicFreePotionMask`：12 个槽位的免费位，第 i 位对应槽 i，使用该槽时清除，免费药水成本为 0 | — |
+| 药水 | `GeneratedPotionUseCount`：本场生成后又被使用的药水数（包括原槽重新生成的同种药水，由 16 位的 `SameTypeRefillMask` 标识，使用后清位；评分计入用药数）。`GeneratedPotionStrategicCost`：低 16 位是显式用药的战略成本，高 16 位是自动用药（Fairy in a Bottle）的成本。`EntropicFreePotionMask`：12 个槽位的免费位，第 i 位对应槽 i，使用该槽时清除，免费药水成本为 0 | — |
 | 偷窃 | `OutstandingStolenGold`（`ThieveryPower` 的金币账本加所有 `HeistPower` 层数）、`OutstandingStolenCards`（每个持有被偷卡的 `SwipePower` 一张） | — |
 | 其它 | `VitalSparkNormalizedAmount`（原引擎 `_lastNormalizedVitalSparkAmount`，`int.MinValue` 表示 null）；`DampenCasterMask`（MagiKnight 对玩家施加 DampenPower 的施法者位集，按敌人 owner 下标一位一个） | — |
 | 成长 | 前十个来源共用五个打包计数，每个来源占 16 位；炫技使用头部的 `ShowOffRewards` | — |

@@ -74,7 +74,7 @@ internal static class ScoreCompiler
         ValidateAdmittedCards(root, cards);
         PostCombatRelicHealProfile postCombatHeal = CompilePostCombatRelicHeal(player);
         BossHpRelief bossHpRelief = ResolveBossHpRelief(state, policy);
-        ushort[] rootPotions = RootPotions(root);
+        ushort[] rootPotions = RootPotions(root, rules);
         RelicCounterTarget[] relicTargets = CompileRelicTargets(state, player, root, rules, policy);
 
         GremlinGoldReward gremlinGold = GremlinGoldReward.NotApplicable;
@@ -586,11 +586,15 @@ internal static class ScoreCompiler
                 : BossHpRelief.None;
     }
 
-    private static ushort[] RootPotions(Battle root)
+    private static ushort[] RootPotions(in Battle root, Rules rules)
     {
         ushort[] potions = new ushort[Limits.PotionSlots];
         for (int slot = 0; slot < Limits.PotionSlots && slot < root.PotionSlotCount; slot++)
-            potions[slot] = root.Potions[slot];
+        {
+            ushort original = rules.RootPotion(slot);
+            if (root.HoldsOriginalPotion(slot, original))
+                potions[slot] = original;
+        }
         return potions;
     }
 

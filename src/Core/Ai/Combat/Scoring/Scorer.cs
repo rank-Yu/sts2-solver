@@ -436,7 +436,7 @@ internal sealed partial class Scorer
             ushort rootPotion = _score.RootPotions[slot];
             if (rootPotion == 0)
                 continue;
-            if (slot >= battle.PotionSlotCount || battle.Potions[slot] != rootPotion)
+            if (slot >= battle.PotionSlotCount || !battle.HoldsOriginalPotion(slot, rootPotion))
             {
                 int cost = _score.PotionStrategicCost[rootPotion - 1];
                 potionUseCount = checked(potionUseCount + 1);

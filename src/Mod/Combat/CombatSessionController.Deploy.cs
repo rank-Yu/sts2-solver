@@ -113,9 +113,9 @@ internal static partial class CombatSessionController
         bool endedTurn = false;
         try
         {
-            CombatTurnDeployer deployer = new(host, _state!, _player!, _rules!, _tracker!);
+            CombatTurnDeployer deployer = new(host, _state!, _player!, result.Plan.Rules, _tracker!);
             CombatTurnDeployment outcome = await deployer.DeployTurnAsync(
-                result.Plan, turn, BeforeEndTurnAsync,
+                result.Plan, turn, (endTurn, hpLost) => BeforeEndTurnAsync(endTurn, hpLost, result.Plan.Rules),
                 action =>
                 {
                     _currentActionIndex = action.Index;
@@ -405,7 +405,7 @@ internal static partial class CombatSessionController
     }
 
     private static async ValueTask<CombatPause?> BeforeEndTurnAsync(ReplayedAction endTurn,
-        IReadOnlyDictionary<int, int> hpLostByTurn)
+        IReadOnlyDictionary<int, int> hpLostByTurn, Rules rules)
     {
 #if !STS2_SOLVER_TESTING
         await ValueTask.CompletedTask;
@@ -428,9 +428,9 @@ internal static partial class CombatSessionController
                 await hook(_state, _player);
 #endif
             _tracker.Refresh(_state);
-            Battle live = _tracker.ImportForComparison(_state, _player, _rules, endTurn.Before);
+            Battle live = _tracker.ImportForComparison(_state, _player, rules, endTurn.Before);
             LiveEndTurnRiskProjection risk =
-                LiveEndTurnRiskEvaluator.Evaluate(live, endTurn, _rules);
+                LiveEndTurnRiskEvaluator.Evaluate(live, endTurn, rules);
             CombatPauseCode? code = CombatFullAutoPausePolicy.LiveEndTurn(
                 plannedHpLost, risk.HpLost, risk.PlayerDead);
             if (code == null)

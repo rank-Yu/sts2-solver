@@ -3859,6 +3859,9 @@ internal static partial class CombatControllerChecks
                     action($"set_potion_threshold:{potion.PotionId}=23");
                     await NoSearchAsync("potion_threshold_no_search");
                     SearchCase thresholdCase = await SearchAsync("potion_threshold_single");
+                    check("potion_threshold_replay_rules",
+                        ReferenceEquals(CombatSessionController.RetainedPlanForTest?.Rules, thresholdCase.Rules),
+                        "所选路线回放与搜索应使用同一份用药门槛");
                     check("potion_threshold_single_request", Costs(thresholdCase) == "23/23/23"
                         && Snapshot().Strategy.PotionThresholdsCustom, Costs(thresholdCase));
                 }

@@ -228,7 +228,7 @@ public enum Counter : byte
 
     /// <summary>
     /// Packed strategic cost of generated potion uses: low 16 bits explicit uses, high 16 bits
-    /// automatic uses. <c>generated = the slot's potion is not the root potion for that slot</c>;
+    /// automatic uses. A refilled slot holds a generated bottle even if the potion type matches the original;
     /// <c>freeFromEntropic</c> potions cost zero. The split keeps automatic uses out of
     /// <c>ExplicitPotionStrategicCost</c> exactly as the root-slot diff does.
     /// </summary>
@@ -334,7 +334,11 @@ public struct Battle
     /// header byte image so both the fingerprint and equality cover it.
     /// </summary>
     public DetachedCardArray DetachedCards;
-    private ushort _paddingAfterDetached;
+    /// <summary>Slots refilled with a new bottle of the original potion type.</summary>
+    public ushort SameTypeRefillMask;
+
+    public readonly bool HoldsOriginalPotion(int slot, ushort original)
+        => original != 0 && Potions[slot] == original && (SameTypeRefillMask & (1 << slot)) == 0;
 
     /// <summary>
     /// Exact decimal card-variable deltas (Thrash). A card references a slot through

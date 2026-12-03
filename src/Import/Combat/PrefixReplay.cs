@@ -140,10 +140,8 @@ public static class PrefixReplay
         for (int slot = 0; slot < root.PotionSlotCount; slot++)
         {
             ushort before = root.Potions[slot];
-            if (before == 0)
-                continue;
-            ushort after = slot < end.PotionSlotCount ? end.Potions[slot] : (ushort)0;
-            if (after == before)
+            if (!root.HoldsOriginalPotion(slot, rules.RootPotion(slot))
+                || slot < end.PotionSlotCount && end.HoldsOriginalPotion(slot, before))
                 continue;
             int strategic = rules.Potion((ushort)(before - 1)).StrategicCost;
             uses++;

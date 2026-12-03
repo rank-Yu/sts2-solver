@@ -152,6 +152,12 @@ internal static class NativeEffectChecks
                 CheckGenerationClosure(
                     RulesCompiler.CompileAfterPrefix(state, player, (RunState)state.RunState, current), current);
             }
+            else if (fields is ["outstanding-gold", var expected])
+            {
+                int actual = current.Counter(Counter.OutstandingStolenGold);
+                if (actual != int.Parse(expected, CultureInfo.InvariantCulture))
+                    throw new InvalidDataException($"Outstanding stolen gold {actual}, expected {expected}.");
+            }
             else if (fields is ["recapture"])
             {
                 rules = RulesCompiler.Compile(state, player, (RunState)state.RunState);

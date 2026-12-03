@@ -356,7 +356,7 @@ public sealed class EnvenomPower : PowerDef
         if (dealer != self.Owner || !result.Props.IsPoweredAttack() || result.UnblockedDamage <= 0)
             return;
         Kernel.ApplyPowerWithoutCardSource(ref x, result.Receiver, Registry.PowerId<PoisonPower>(),
-            x.B.Powers[self.Index].Amount, self.Owner);
+            x.B.Powers[self.Index].Amount, self.Owner, resolveOnHit: true);
     }
 }
 

@@ -129,7 +129,7 @@ public static partial class Kernel
     }
 
     private static int ApplyPowerInternal(ref Exec x, byte target, ushort powerId, int amount,
-        byte applier, byte powerTarget)
+        byte applier, byte powerTarget, bool resolveOnHit = false)
     {
         // PowerCmd.Apply refuses while CombatManager.IsEnding is true: CombatManager.IsCombatEnding
         // covers both PendingLoss (the player died) and no living primary enemy with no
@@ -185,7 +185,7 @@ public static partial class Kernel
             if (amount != resulting) ApplyPower(ref x, target, thorns, amount, applier);
             return applied;
         }
-        return AddPowerAmount(ref x, target, powerId, def, amount, applier, out _, powerTarget);
+        return AddPowerAmount(ref x, target, powerId, def, amount, applier, out _, powerTarget, resolveOnHit);
     }
 
     /// <summary>
@@ -195,12 +195,12 @@ public static partial class Kernel
     /// (Envenom/ReaperForm doom and MonarchsGaze's temporary Strength loss).
     /// </summary>
     public static int ApplyPowerWithoutCardSource(ref Exec x, byte target, ushort powerId, int amount,
-        byte applier)
+        byte applier, bool resolveOnHit = false)
     {
         bool active = x.CardPowerSourceActive;
         int serial = x.CardPowerSourceSerial;
         x.CardPowerSourceActive = false;
-        int applied = ApplyPower(ref x, target, powerId, amount, applier);
+        int applied = ApplyPowerInternal(ref x, target, powerId, amount, applier, Limits.NoOwner, resolveOnHit);
         x.CardPowerSourceActive = active;
         x.CardPowerSourceSerial = serial;
         return applied;
@@ -409,7 +409,7 @@ public static partial class Kernel
 
     /// <summary>The counter update of <c>ApplyWithBeforeApplied</c> after its guards and Artifact check.</summary>
     private static int AddPowerAmount(ref Exec x, byte target, ushort powerId, PowerDef def, int amount,
-        byte applier, out int resulting, byte powerTarget = Limits.NoOwner)
+        byte applier, out int resulting, byte powerTarget = Limits.NoOwner, bool resolveOnHit = false)
     {
         ref Battle battle = ref x.B;
         int index;
@@ -441,9 +441,14 @@ public static partial class Kernel
         }
         if (power.Amount == 0)
             RemovePowerAt(ref battle, index);
-        // RecordPowerAmountChange: resolved later by ResolvePowerAmountChanges at the same points as
-        // the existing engine (after card effects, turn phases, enemy moves and enemy death powers).
-        x.RecordPowerAmountChange(powerId, applied, applier, target);
+        if (resolveOnHit)
+        {
+            // The hit's debuff and its reactions finish before the target's AfterDamageReceived.
+            if (applied != 0)
+                DispatchPowerAmountChange(ref x, powerId, applied, applier, target);
+        }
+        else
+            x.RecordPowerAmountChange(powerId, applied, applier, target);
         return applied;
     }
 
@@ -469,18 +474,17 @@ public static partial class Kernel
             for (int index = 0; index < count; index++)
             {
                 PowerAmountChange change = drained[index];
-                AfterPowerAmountChangedHook hook = new()
-                {
-                    PowerId = change.PowerId,
-                    Delta = change.Delta,
-                    Applier = change.Applier,
-                    Target = change.Target,
-                };
-                HookDispatch.DispatchPowerHook(ref x, ref hook);
+                DispatchPowerAmountChange(ref x, change.PowerId, change.Delta, change.Applier, change.Target);
                 if (x.NeedsChoice)
                     return;
             }
         }
+    }
+
+    private static void DispatchPowerAmountChange(ref Exec x, ushort powerId, int delta, byte applier, byte target)
+    {
+        AfterPowerAmountChangedHook hook = new() { PowerId = powerId, Delta = delta, Applier = applier, Target = target };
+        HookDispatch.DispatchPowerHook(ref x, ref hook);
     }
 
     /// <summary>Mirrors <c>SimulatedCombatState.ApplyFromMonster&lt;T&gt;</c>.</summary>

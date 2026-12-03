@@ -444,3 +444,15 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 检查随机能力牌、其施加的能力以及后续生成的牌和卡池，同时覆盖战斗开始和前缀重放两种规则导入路径：
 
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/abundance-generation-closure.json generation-closure
+
+女王的束缚计数只记录本回合成功施加的次数。抽到已经被束缚的牌后，再抽一张普通牌核对剩余次数：
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/redraw-bound-card.json play:0:255 play:0:255
+
+荆棘在佣兵攻击期间将其击杀后，重新导入战斗并核对尚未追回的金币：
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/thorns-gremlin-merc-theft.json potion:0:255 end recapture outstanding-gold:0
+
+攻击命中触发灾厄或中毒时，额外伤害在滑溜消耗层数前结算：
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/on-hit-debuff-slippery.json play:0:2

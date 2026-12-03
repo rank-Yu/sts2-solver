@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "redraw-bound-card",
+  "characterId": "IRONCLAD",
+  "encounterId": "QUEEN_BOSS",
+  "seed": "BOUND23",
+  "clearPlayerPiles": true,
+  "initialPlayerEnergy": 8,
+  "cards": [
+    {
+      "cardId": "SHRUG_IT_OFF",
+      "pile": "Hand",
+      "count": 2
+    },
+    {
+      "cardId": "STRIKE_IRONCLAD",
+      "pile": "Draw",
+      "afflictionId": "BOUND"
+    },
+    {
+      "cardId": "DEFEND_IRONCLAD",
+      "pile": "Draw"
+    }
+  ],
+  "powers": [
+    {
+      "powerId": "CHAINS_OF_BINDING_POWER",
+      "target": "Player",
+      "amount": 3
+    }
+  ]
+}

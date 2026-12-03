@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "thorns-gremlin-merc-theft",
+  "characterId": "IRONCLAD",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "POTION24S8",
+  "initialPlayerHp": 90,
+  "initialPlayerMaxHp": 90,
+  "enemyCurrentHp": 1,
+  "clearPlayerPiles": true,
+  "cards": [],
+  "potions": [
+    {
+      "potionId": "LIQUID_BRONZE"
+    }
+  ]
+}

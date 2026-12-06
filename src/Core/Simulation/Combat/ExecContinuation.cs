@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace Sts2Solver.Simulation.Combat;
 
 /// <summary>
@@ -12,7 +14,15 @@ namespace Sts2Solver.Simulation.Combat;
 /// continuation entry, and <see cref="Exec.TakingExtraTurn"/> is false on any shared prefix (extra
 /// turns are not shared).
 /// </summary>
-internal readonly struct ExecContinuation
+internal readonly struct ExecContinuation(ExecValues values, CardStats? stats)
+{
+    internal readonly ExecValues Values = values;
+    internal readonly CardStats? Stats = stats;
+}
+
+// Reference-free portion shared by player-start restoration and exact repeat-boundary comparison.
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+internal readonly struct ExecValues
 {
     internal readonly bool HistoryRisk;
     internal readonly int AttackUnblockedHits;
@@ -23,7 +33,6 @@ internal readonly struct ExecContinuation
     internal readonly int LastDamageTotal;
     internal readonly int LastDamageOverkill;
     internal readonly Card Card;
-    internal readonly CardStats? Stats;
     internal readonly byte Target;
     internal readonly int XValue;
     internal readonly int StarValue;
@@ -62,11 +71,11 @@ internal readonly struct ExecContinuation
     internal readonly int CurrentPlayEnergySpent;
     internal readonly int BrightestFlameMaxHpSpent;
 
-    internal ExecContinuation(
+    internal ExecValues(
         bool historyRisk, int attackUnblockedHits, int attackSuckHitLists, int cardDamageTotal,
         bool cardKilledTarget,
         int lastDamageKills, int lastDamageTotal, int lastDamageOverkill, in Card card,
-        CardStats? stats, byte target, int xValue, int starValue, int playIndex, int playPosition,
+        byte target, int xValue, int starValue, int playIndex, int playPosition,
         int drawnCardPosition, bool intrinsicDrawHandled, in GeneratedChoiceOptions generatedOptions,
         int generatedOptionCount, in PowerAmountChanges pendingPowerChanges, int pendingPowerChangeCount,
         in CardPlayPairs cardPlayPairs, int cardPlayPairCount, in MonologuePendingArray monologuePending,
@@ -88,7 +97,6 @@ internal readonly struct ExecContinuation
         LastDamageTotal = lastDamageTotal;
         LastDamageOverkill = lastDamageOverkill;
         Card = card;
-        Stats = stats;
         Target = target;
         XValue = xValue;
         StarValue = starValue;

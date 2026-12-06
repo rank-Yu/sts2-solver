@@ -487,4 +487,11 @@ record_game_exit
 game_exit=$game_exit_status
 (( game_exit == 0 )) || die "无头游戏异常退出（${game_exit_description}）"
 (( failed == 0 )) || exit 1
+if awk '
+    detached && /at: grab_focus \(/ { found = 1 }
+    { detached = index($0, "ERROR: Condition \"!is_inside_tree()\" is true.") != 0 }
+    END { exit !found }
+' "$log_path"; then
+    die "UI 控件在离开场景树后仍请求焦点"
+fi
 exit 0

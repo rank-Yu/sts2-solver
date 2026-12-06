@@ -53,10 +53,15 @@ public sealed class DecisionsDecisions : CardDef
         try
         {
             int repeats = (int)CardEffects.Var(x, 1);
+            int repeatStart = x.ChoicesTaken;
             for (int index = 0; index < repeats; index++)
             {
                 if (Kernel.IsOverOrEnding(x.B) || x.B.Player.IsDead)
                     return;
+                if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed
+                    && x.EffectDepth == 1 && !x.CurrentPlayIsAutoPlay && x.PlayIndex == 0)
+                    checkpoint.Observe(ref x, RepeatLoop.SelectedSkill, repeatStart, index, repeats,
+                        repeated, leftCombat);
                 bool played;
                 Card playedCard;
                 Pile resultPile;

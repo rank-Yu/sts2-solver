@@ -357,6 +357,7 @@ public ref struct Exec
     /// native setup task is paused. Null for every ordinary action.
     /// </summary>
     internal SetupPauseHandler? SetupPause;
+    internal RepeatCheckpoint? RepeatCheckpoint;
 
     /// <summary>
     /// True while replaying a captured <c>SetupPlayerTurn</c> page, where native
@@ -502,9 +503,13 @@ public ref struct Exec
     internal ExecContinuation CaptureContinuation()
     {
         AssertPlayerStartBoundary();
-        return new ExecContinuation(
+        return new ExecContinuation(CaptureValues(), Stats);
+    }
+
+    internal readonly ExecValues CaptureValues()
+        => new ExecValues(
             HistoryRisk, AttackUnblockedHits, AttackSuckHitLists, CardDamageTotal, CardKilledTarget,
-            LastDamageKills, LastDamageTotal, LastDamageOverkill, Card, Stats, Target, XValue,
+            LastDamageKills, LastDamageTotal, LastDamageOverkill, Card, Target, XValue,
             StarValue, PlayIndex, CurrentPlayGainedBlock, PlayPosition, DrawnCardPosition, IntrinsicDrawHandled,
             GeneratedOptions, GeneratedOptionCount, PendingPowerChanges, PendingPowerChangeCount,
             CardPlayPairs, CardPlayPairCount, MonologuePending, MonologuePendingCount,
@@ -515,11 +520,11 @@ public ref struct Exec
             PlayIdentityCounter, MusicBoxPlayIdentity, CurrentPlayIsAutoPlay,
             CurrentPlayIsHistoryCourseDupe, CurrentPlayEnergyValue, CurrentPlayEnergySpent, BrightestFlameMaxHpSpent,
             PreviousHistoryCourseCard, HasPreviousHistoryCourseCard);
-    }
 
     /// <summary>Restores a prefix snapshot into a freshly constructed action execution context.</summary>
-    internal void RestoreContinuation(in ExecContinuation continuation)
+    internal void RestoreContinuation(in ExecContinuation saved)
     {
+        ref readonly ExecValues continuation = ref saved.Values;
         HistoryRisk = continuation.HistoryRisk;
         AttackUnblockedHits = continuation.AttackUnblockedHits;
         AttackSuckHitLists = continuation.AttackSuckHitLists;
@@ -529,7 +534,7 @@ public ref struct Exec
         LastDamageTotal = continuation.LastDamageTotal;
         LastDamageOverkill = continuation.LastDamageOverkill;
         Card = continuation.Card;
-        Stats = continuation.Stats;
+        Stats = saved.Stats;
         Target = continuation.Target;
         XValue = continuation.XValue;
         StarValue = continuation.StarValue;

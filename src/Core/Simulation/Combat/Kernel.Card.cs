@@ -350,12 +350,16 @@ public static partial class Kernel
         if (savedGeneratedOptions != 0)
             savedOptionCards = x.GeneratedOptions;
         bool completed = true;
+        int repeatStart = x.ChoicesTaken;
         for (int index = 0; index < playCount; index++)
         {
             if (IsOverOrEnding(x.B))
                 break;
             if (index > 0)
                 SyncCurrentPlayCard(ref x);
+            if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed
+                && x.EffectDepth == 1 && !isAutoPlay)
+                checkpoint.Observe(ref x, RepeatLoop.CardPlay, repeatStart, index, playCount, card);
             x.CardDamageTotal = 0;
             x.CardKilledTarget = false;
             x.PlayIndex = index;

@@ -23,6 +23,7 @@ try
             RulesCodecContract.Run();
             SearchContracts.Run();
             BrightestFlameContracts.Run();
+            RepeatChoiceContracts.Run();
             SearchProgressContracts.Run();
             SearchResumeContracts.Run();
             PowerEvidenceContracts.Run();

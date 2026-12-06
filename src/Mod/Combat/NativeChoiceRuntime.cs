@@ -848,7 +848,7 @@ internal static class NativeChoiceSurface
                 NPlayerHand? hand = surface as NPlayerHand;
                 bool handUnhandledInput = hand?.IsProcessingUnhandledInput() ?? false;
                 hand?.SetProcessUnhandledInput(false);
-                blocker.CallDeferred(Control.MethodName.GrabFocus);
+                blocker.GrabFocus();
                 return new NativeChoiceSurfaceLock(request, surface, blocker, hand, handUnhandledInput);
             }
             if (state != previousState)

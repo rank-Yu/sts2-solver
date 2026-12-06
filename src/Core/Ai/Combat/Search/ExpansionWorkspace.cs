@@ -112,7 +112,7 @@ internal sealed partial class BeamSolver
     /// a full chunk is committed before its arrays are reused for the next part of the parent.
     /// Choice recursion remains on the producer's stack while publishing a chunk.
     /// </summary>
-    private sealed class ExpansionWorkspace
+    private sealed partial class ExpansionWorkspace
     {
         private const int InitialEventCapacity = 1024;
         private const int InitialChildCapacity = 256;
@@ -227,7 +227,7 @@ internal sealed partial class BeamSolver
         }
 
         internal static long FixedBytes => 2L * Kernel.MaxLegalActions * Unsafe.SizeOf<PlayerAction>()
-            + 4L * Unsafe.SizeOf<Battle>() + Unsafe.SizeOf<EndTurnPrefix>() + 4096;
+            + 4L * Unsafe.SizeOf<Battle>() + Unsafe.SizeOf<EndTurnPrefix>() + RepeatBytes + 4096;
 
         internal long GrowableBytes => _growableBytes;
         internal long ParentPeakUsedBytes => _parentPeakUsedBytes;
@@ -317,7 +317,7 @@ internal sealed partial class BeamSolver
                     + (long)_fetched.Length * Unsafe.SizeOf<FetchedRecord>()
                     + _stateBytes.Length
                     + 4L * Unsafe.SizeOf<Battle>()
-                    + Unsafe.SizeOf<EndTurnPrefix>();
+                    + Unsafe.SizeOf<EndTurnPrefix>() + RepeatBytes;
                 return bytes;
             }
         }
@@ -662,6 +662,8 @@ internal sealed partial class BeamSolver
             }
             try
             {
+                bool compareRepeats = action.Kind == PlayerActionKind.PlayCard && action.ChoiceCount > 0
+                    && !fetchedParent && selectedPowers.IsEmpty;
                 StepResult stepResult;
                 ChoiceRequest request;
                 bool historyRisk;
@@ -690,12 +692,20 @@ internal sealed partial class BeamSolver
                     }
                     else
                     {
+                        if (compareRepeats)
+                            _repeatCheckpoint.Begin();
                         stepResult = Kernel.Step(ref _draft, action, _solver._rules,
-                            out request, out historyRisk, out _, out actionBrightestFlameSpent);
+                            out request, out historyRisk, out _, out actionBrightestFlameSpent,
+                            compareRepeats ? _repeatCheckpoint : null);
                     }
                 }
                 if (stepResult == StepResult.NeedsChoice)
                 {
+                    if (action.Kind == PlayerActionKind.PlayCard && action.ChoiceCount == 0 && !fetchedParent)
+                        BeginRepeatAction();
+                    if (compareRepeats && _repeatCheckpoint.Observed
+                        && HasExpandedRepeat(in parent, action, primaryEffect, in routing, in request))
+                        return;
                     ExpandChoice(in parent, fetchedParent, parentNodeKey, parentDepth, parentFacts,
                         parentRank, parentScore, hasParentCommitment, parentCommitment,
                         parentBrightestFlameSpent, parentProgress, parentEnemyHighs, action,

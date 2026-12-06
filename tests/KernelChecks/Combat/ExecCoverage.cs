@@ -110,6 +110,7 @@ internal static class ExecCoverage
     [
         nameof(Exec.B),
         nameof(Exec.R),
+        nameof(Exec.RepeatCheckpoint),
         "_choices",
         "_choiceCount",
         "_orderedChoices",
@@ -123,6 +124,9 @@ internal static class ExecCoverage
             .ToHashSet(StringComparer.Ordinal);
         HashSet<string> continuationFields = typeof(ExecContinuation)
             .GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .SelectMany(static field => field.FieldType == typeof(ExecValues)
+                ? field.FieldType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                : [field])
             .Select(static field => field.Name)
             .ToHashSet(StringComparer.Ordinal);
 

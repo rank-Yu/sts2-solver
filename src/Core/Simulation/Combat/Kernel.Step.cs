@@ -38,11 +38,11 @@ public static partial class Kernel
     /// </summary>
     internal static StepResult Step(ref Battle battle, in PlayerAction action, Rules rules,
         out ChoiceRequest request, out bool historyRisk, out bool enemySideTurnEndReached,
-        out int brightestFlameMaxHpSpent)
+        out int brightestFlameMaxHpSpent, RepeatCheckpoint? repeatCheckpoint = null)
     {
         if (!IsInProgress(battle))
             throw new InvalidOperationException("战斗已经结束，不能再执行动作。");
-        Exec x = new(ref battle, rules, action);
+        Exec x = new(ref battle, rules, action) { RepeatCheckpoint = repeatCheckpoint };
         switch (action.Kind)
         {
             case PlayerActionKind.PlayCard:

@@ -6,8 +6,8 @@
     "d2": "75217006903195bc94654680423bb9ca580ec48a",
     "d1Config": "66a43838d89e7a03b05c0f04d5e4941ff555baec",
     "formatMigration": "\u6E38\u620F 0.113.0 Beta (16ac0fe3)\uFF1ARules/Battle \u683C\u5F0F 5\u21927\uFF0C\u5916\u90E8\u5173\u952E\u8BCD\u3001\u4E09\u5B57\u8282\u8D39\u7528\u4FEE\u6B63\u3001\u611A\u8005\u548C\u6A21\u5F0F\u72B6\u6001\u3002D1 \u5168\u90E8\u4ECE\u65B0\u7248\u539F\u5F15\u64CE\u91CD\u6355\u83B7\u5E76\u6309\u65E7\u6E38\u8D70\u79CD\u5B50\u91CD\u5F55\uFF1B\u4E24\u6761\u5931\u6548\u524D\u7F00\u6539\u4E3A\u56FA\u5B9A\u8F93\u5165\uFF0C\u4E24\u4E2A\u65B0\u589E\u51C6\u5907\u9009\u9879\u590D\u7528\u9996\u6839\u79CD\u5B50\uFF0C\u65B0\u589E\u611A\u8005\u3001\u6050\u60E7\u3001\u6781\u901F\u548C\u5173\u952E\u8BCD\u7528\u4F8B\u3002D2 \u91CD\u65B0\u6355\u83B7\u5F53\u524D\u751F\u4EA7\u534F\u8C03\u5668\u8BF7\u6C42\uFF0C\u524D\u7F00\u53CA\u51C6\u5907\u6839\u53E6\u52A0\u56FA\u5B9A\u9884\u7B97\u641C\u7D22\uFF0C\u6309\u5F53\u524D\u6C42\u89E3\u5668\u751F\u6210\u671F\u671B\u7ED3\u679C\u3002\u539F\u63D0\u4EA4\u54C8\u5E0C\u4FDD\u7559\u4E3A\u8BED\u6599\u7956\u5148\uFF1B\u5177\u4F53\u53D8\u66F4\u539F\u56E0\u53CA\u5185\u5BB9\u54C8\u5E0C\u89C1 d1Rerecord/refreeze\u3002\u683C\u5F0F 9 \u4F7F\u7528\u5F53\u524D 64 \u5B57\u8282\u5361\u724C\u4E0E 43856 \u5B57\u8282 Battle\uFF0C\u56FA\u5B9A\u9057\u7269\u6E05\u5355\u72EC\u7ACB\u7F16\u7801\uFF1BRULE \u5220\u9664\u6D3E\u751F\u7B14\u5C16\u4E0B\u6807\uFF0CSREQ 12 \u5220\u9664\u5931\u6548\u57FA\u7EBF\u5E76\u56FA\u5B9A\u9009\u9879\u987A\u5E8F\u3002\u8FC1\u79FB\u7528\u6E05\u7406\u524D\u5185\u6838\u56DE\u653E\u6838\u5BF9\u65E7\u72B6\u6001\u54C8\u5E0C\uFF0C\u4EC5\u6539\u5361\u724C\u54C8\u5E0C\u4EE5\u8F6C\u6362\u8BC4\u5206\u8868\u793A\uFF1B\u5168\u90E8\u5F55\u5236\u52A8\u4F5C\u3001\u4E0B\u754C\u3001\u8DEF\u7EBF\u7279\u5F81\u4E0E SRES 6 \u671F\u671B\u4FDD\u6301\u4E0D\u53D8\u3002\u683C\u5F0F 10 \u65B0\u589E\u62C7\u6307\u5939\uFF0C\u6309\u9057\u7269\u8EAB\u4EFD\u8FC1\u79FB\u5171\u4EAB\u6E05\u5355\u3001\u53D8\u91CF\u8868\u548C\u4E0B\u754C\u8868\u4E2D\u7684\u7F16\u53F7\uFF1BBattle \u6253\u5305\u524D\u7F00\u3001\u5168\u90E8\u72B6\u6001\u4E0E\u7279\u5F81\u54C8\u5E0C\u3001\u52A8\u4F5C\u548C SRES 6 \u671F\u671B\u9010\u5B57\u8282\u4E0D\u53D8\u3002\u683C\u5F0F 11 \u540C\u65F6\u65B0\u589E\u8BB2\u8FF0\u8005\uFF08STORYTELLER\uFF09\u548C\u9ED1\u66DC\u77F3\u94B3\u5B50\uFF08OBSIDIAN_VICE\uFF09\uFF0C\u6309\u9057\u7269\u8EAB\u4EFD\u7EDF\u4E00\u8FC1\u79FB\u5171\u4EAB\u6E05\u5355\u3001\u53D8\u91CF\u8868\u3001UnsettlingLampRelicId \u548C\u4E0B\u754C\u8868\u4E2D\u7684\u7F16\u53F7\uFF1BBattle \u6253\u5305\u524D\u7F00\u3001\u5168\u90E8\u72B6\u6001\u4E0E\u7279\u5F81\u54C8\u5E0C\u3001\u52A8\u4F5C\u548C SRES 6 \u671F\u671B\u9010\u5B57\u8282\u4E0D\u53D8\uFF0CSRES \u53EA\u968F\u8BF7\u6C42\u54C8\u5E0C\u6539\u540D\u3002\u683C\u5F0F 12 \u8865\u9F50 0.113.0/0.113.1 \u4E8B\u4EF6\u5361\u724C\u3001\u80FD\u529B\u548C\u9057\u7269\uFF0C\u6309\u539F\u751F\u5185\u5BB9\u540D\u8FC1\u79FB\u6240\u6709\u7F16\u53F7\u5F15\u7528\u3002Wuppy \u590D\u7528\u5934\u90E8 16 \u5B57\u8282\u586B\u5145\uFF0CBattle \u603B\u5927\u5C0F\u4E0D\u53D8\uFF1B404 \u4E2A\u539F\u573A\u666F\u6309\u65E7\u79CD\u5B50\u91CD\u5F55\uFF0C\u65B0\u589E 9 \u4E2A\u539F\u751F\u573A\u666F\u3002\u539F\u573A\u666F\u6839\u72B6\u6001\u7ECF 0.113.1 \u539F\u751F\u5BFC\u5165\u9010\u4E00\u6838\u5BF9\uFF1B2094 \u4EFD\u641C\u7D22\u671F\u671B\u91CD\u7B97\u540E\u8DEF\u7EBF\u548C\u7EDF\u8BA1\u9010\u5B57\u8282\u4E0D\u53D8\u3002D1 \u6587\u4EF6 404\u2192413\u3001\u6839 414\u2192423\u3001K1 5070\u21925110\u3001\u6E38\u8D70 14928\u219215072\u3001\u72B6\u6001 473898\u2192477092\u3001\u8F6C\u6362 461415\u2192464465\u3002\u683C\u5F0F 13 \u5C06\u6BCF\u5361\u8D39\u7528\u4FEE\u9970\u5BB9\u91CF\u7531 10 \u7F29\u4E3A 4\uFF1ACard 64\u219246 \u5B57\u8282\uFF0CBattle 43856\u219232264 \u5B57\u8282\uFF0C\u5934\u90E8 2896\u21922824 \u5B57\u8282\u3002\u6309\u5B57\u6BB5\u8FC1\u79FB\u5168\u90E8\u6839\u4E0E\u9009\u724C\u8F7D\u8377\uFF0C\u4FDD\u7559\u8F93\u5165\u3001\u89C4\u5219\u6570\u503C\u548C\u52A8\u4F5C\uFF1B\u65E7\u69FD\u5C3E\u90E8\u5FC5\u987B\u4E3A\u7A7A\u3002D1 \u6309\u539F\u6E38\u8D70\u79CD\u5B50\u91CD\u5F55\u72B6\u6001\u53CA\u5361\u724C\u6307\u7EB9\uFF0CD2 \u4FDD\u7559\u539F\u641C\u7D22\u9884\u7B97\u91CD\u7B97\u671F\u671B\uFF0C\u5177\u4F53\u9A8C\u8BC1\u4E0E\u8BA1\u6570\u89C1 d1Rerecord/refreeze\u3002\u683C\u5F0F 14 \u5C06\u80FD\u529B\u5BB9\u91CF\u7531 28 \u63D0\u9AD8\u5230 32\uFF0CBattle 32264\u219232360\u3001\u5934\u90E82824\u21922920\u5B57\u8282\u3002\u5168\u90E8\u6839\u6309\u5B57\u6BB5\u8FC1\u79FB\uFF0C\u4EC5\u8865\u5165\u7A7A\u80FD\u529B\u69FD\uFF1B\u8FD0\u884C\u65F6\u548C\u641C\u7D22\u5B58\u50A8\u5747\u4FDD\u7559\u8FDE\u7EED\u7684\u5B9A\u957F\u80FD\u529B\u6570\u7EC4\u3002\u683C\u5F0F 15 \u5C06\u836F\u6C34\u69FD\u7531 5 \u63D0\u9AD8\u5230 12\uFF0CBattle 32360\u219232376\u3001\u5934\u90E82920\u21922936\u5B57\u8282\uFF1B\u65B0\u589E\u69FD\u6E05\u96F6\uFF0C\u4FDD\u7559\u539F\u52A8\u4F5C\u548C\u641C\u7D22\u9884\u7B97\u3002\u683C\u5F0F 16 \u5220\u9664 Rules.RootLostHpMask\uFF1B\u989D\u5916\u56DE\u5408\u6309\u539F\u751F\u73A9\u5BB6\u56DE\u5408\u7F16\u53F7\u6E05\u7A7A\u5931\u8840\u6807\u8BB0\u3002\u53D8\u724C\u533A\u5206\u5404\u89D2\u8272\u539F\u751F\u5361\u6C60\uFF0C\u89C4\u5219\u8868\u7531\u5F53\u524D\u539F\u7248\u91CD\u65B0\u6355\u83B7\uFF1BBattle \u5E03\u5C40\u3001\u5F55\u5236\u52A8\u4F5C\u548C\u641C\u7D22\u9884\u7B97\u4E0D\u53D8\u3002\u683C\u5F0F 17 \u6309\u6E38\u620F 0.114.0 Beta\uFF08a7b9a9c0\uFF09\u91CD\u65B0\u6355\u83B7\u5361\u724C\u3001\u80FD\u529B\u53CA\u5176\u7F16\u53F7\u548C\u6218\u6597\u521D\u6001\uFF0C\u6309\u5386\u53F2\u79CD\u5B50\u91CD\u5F55\u968F\u673A\u8DEF\u7EBF\u3002\u7528\u836F\u95E8\u69DB\uFF08\u683C\u5F0F\u4E0D\u53D8\uFF09\uFF1ARULE \u5BF9\u8C61\u3001D1 \u914D\u7F6E\u548C SREQ \u7684\u836F\u6C34\u6218\u7565\u6210\u672C\u8868\u6309 18\u219212\u300114\u219210\u30019\u21928 \u8FC1\u79FB\uFF080 \u4E0D\u53D8\uFF09\uFF0CRULE \u968F\u5185\u5BB9\u54C8\u5E0C\u6539\u540D\uFF1BSREQ \u80DC\u5229\u76EE\u6807\u6309\u8FC1\u79FB\u540E\u7684\u8BF7\u6C42\u91CD\u7B97\uFF0C\u8FC1\u79FB\u524D\u5148\u7528\u65E7\u5185\u6838\u9010\u4E2A\u590D\u73B0\u539F\u51BB\u7ED3\u503C\uFF1B\u53EF\u559D\u4E24\u74F6\u53CA\u4EE5\u4E0A\u6216\u4F1A\u751F\u6210\u836F\u6C34\u7684\u8BF7\u6C42\u53BB\u6389\u6309\u65E7\u534A\u4EF7\u7B97\u51FA\u7684\u73B0\u4EFB\u79CD\u5B50\u3002D1 \u5168\u90E8\u6309\u5F53\u524D\u5185\u6838\u91CD\u5F55\uFF0CD2 \u5168\u90E8\u91CD\u51BB\u3002",
-    "refreeze": "\u7528\u836F\u95E8\u69DB\uFF1A\u836F\u6C34\u6218\u7565\u6210\u672C 18/14/9 \u6539\u4E3A 12/10/8 \u5E76\u9010\u74F6\u76F8\u52A0\uFF1B\u8BF7\u6C42\u6210\u672C\u8868\u968F\u4E4B\u8FC1\u79FB\uFF0C\u80DC\u5229\u76EE\u6807\u6309\u65B0\u6210\u672C\u91CD\u7B97\uFF0C\u591A\u836F\u8BF7\u6C42\u53BB\u6389\u65E7\u534A\u4EF7\u79CD\u5B50 sha256=4520cd1039a8de6ee7143b27c3dc4bac9e6b48b58bba3c9346c919ab89004c03",
-    "d1Rerecord": "roots=a3-aeonglass-boss,a3-axebots-normal,a3-construct-menagerie-normal,a3-devoted-sculptor-weak,a3-fabricator-normal,a3-frog-knight-normal,a3-globe-head-normal,a3-knights-elite,a3-mecha-knight-elite,a3-owl-magistrate-normal,a3-queen-boss,a3-queen-chains,a3-scrolls-of-biting-normal,a3-scrolls-of-biting-weak,a3-slimed-berserker-normal,a3-soul-nexus-elite,a3-test-subject-boss,a3-the-lost-and-forgotten-normal,a3-turret-operator-weak,blitz-fool,c1-choice-cards,cx-a-enchantments,cx-b-melancholy,dampen-ghost-seed,df-a-orbs,df-b-attacks,df-c-powers,df-d-generation,df-e-relics,df-f-starters,df-g-extra,df-h-creator,dread-knowledge-demon,dread-queen,dt-doom-fatal-timing,dx3-axebot-stock,dx3-chains-clone,dx3-dampen-level-zero,dx3-galvanic,dx3-gigantification-pending,dx3-hellraiser-infinite,dx3-hellraiser-revive,dx3-lamp-envenom,dx3-rampage-dampen,dx3-rampart-offroster,dx3-scythe-dampen,dx3-spawn-initial-log,dx3-vambrace-sly,dx4-drain-upgrade-ending,dx4-dread-baseline,dx4-sly-identity,dx5-battleworn-dummy-v1,dx5-battleworn-dummy-v2,dx5-battleworn-dummy-v3,dx5-history-course,dx5-history-course-choice,dx5-pen-nib-sly,dx6-dampen-echoing,dx7-distilled-chaos,dx7-droplet-fetched-power,dx7-duplicate-stomp,dx7-end-of-days-shroud,ec-a-event-attacks,ec-b-event-skills,ec-c-ancient,ec-d-quest-token,ec-e-mad-science,event-equipment-upgraded,fool-arrow-shooter-death,fool-moon-upgraded,fool-mythic-form,fool-rain-shot,fool-show-off-instances,hs-chains-turn-reset,hs2-sword-sage-forge,hs3-calamity-nested,hs3-regent13-rolling,hs3-stoke-hand-cost,hs3-stoke-identity,hs4-dread-root-dexterity,hs4-testsubject-multiclaw,id-a-monologue-swordsage,id-b-nightmare-phantom,id-c-instanced-powers,id-d-fetch-delay,id-e-vambrace-lamp,id-f-generation,id-g-callofthevoid,k2-temporary-strength-artifact,k3-basic-potions,k4-player-plating-thorns,k5-intangible,ka-ceremonial-beast-boss,ka-infested-prisms-elite,ka-living-fog-normal,ka-mystic-lighter,ka-vine-shambler-normal,kb-a-thrash-decimal,kb-b-thrash-decimal-upgraded,kb-c-beatdown-relocate,kb-d-beatdown-relocate-upgraded,kg1-a-autoplay,kg1-b-autoplay-piles,kg1-c-transform-jackpot,kg2-a-corruption-unrelenting,kg2-b-stomp,kg2-c-one-two-punch,kg2-d-duplicator,kg2-e-vicious,kg2-f-the-abacus,kg2-g-chemical-x,kg2-h-ice-cream,kg2-i-ruined-helmet,kg2-j-ghost-seed,kg2-k-tear-asunder,kg2-l-unrelenting,kg2-m-thrash,km-fogmog-normal,km-two-tailed-rats-normal,km2-bowlbugs-normal,km2-bowlbugs-weak,km2-decimillipede,km2-hunter-killer,km2-kaiser-crab,km2-louse-progenitor,km2-phrog-parasite,km2-slumbering-beetle,ks-corpse-slugs-normal,ks-corpse-slugs-weak,ks-lagavulin-matriarch-boss,ks-terror-eel-elite,lr-a-choices,lr-b-decisions,lr-c1-history,lr-c2-generation,ls-a-silent-attacks,ls-b-silent-powers,ls-c-the-hunt,ls-d-necro,ls-e-defect,ls-g-mirage,ls-h-reptile,mb-entropic-brew,mb-insatiable,mb-knowledge-demon,nb-a-osty,nb-b-doom,nb-c-utility,nb-d-powers,nb-g-utility2,nb-h-powers3,nb-i-sacrifice,nb-j-eidolon,nb-k-doomkill,nb-l-osty-defense,p1-fuzzy-wurm-weak,p1-nibbits-normal,p1-nibbits-weak,p10-a-turn-end-status,p10-b-turn-end-curses,p10-c-empty-status,p10-d-empty-curses,p11-a-beating-remnant,p11-b-lizard-tail,p11-c-red-skull,p11-d-potions,p11-e-status-cards,p11-f-enthralled,p11-g-normality,p11-h-bygone-effigy-kill,p12-phantasmal-gardeners-elite,p12-skulking-colony-elite,p12-soul-fysh-boss,p12-the-kin-boss,p12-vantom-boss,p13-chompers-normal,p13-entomancer-elite,p13-exoskeletons-normal,p13-exoskeletons-weak,p13-mytes-normal,p13-ovicopter-normal,p13-spiny-toad-normal,p13-the-obscura-normal,p13-tunneler-weak,p14-a-power-cards,p14-b-aggression-discard,p14-c-unmovable-multi-block,p14-d-rupture,p15-a-skills,p15-b-draw-search,p15-c-turn-powers,p15-d-attacks,p15-e-attack-skill-mix,p15-f-powers-block,p15-g-hand-conditions,p15-h-restlessness,p16-a-damage-history,p16-b-selection-random,p16-c-instanced-powers,p16-d-entropy,p16-potions-character,p16-potions-colorless,p16-potions-gigantification,p2-a-basic-attacks,p2-b-calculated,p2-c-powers,p2-d-x-random,p3-a-power-cards,p3-b-block-exhaust,p3-c-self-damage,p3-d-feed-fatal,p4-a-power-cards,p4-b-temporary-powers,p4-c-attacks,p4-d-exhaust-draw,p7-class1-a,p7-class1-b,p7-class2,p7-class3-cards,p7-class3-empty-hand,p7-class3-turn2,p7-class3-turn3,p7-class3-turn7,p8-a-counters,p8-b-turn-relics,p8-c-rage-juggling-dark-embrace,p8-d-crimson-inferno,p9-card-flow,p9-damage,p9-debuff-damage,p9-defensive-powers,p9-draw,p9-heal,p9-heal-block,p9-offensive-powers,p9-replay-select,p9-stat-powers,p9-temp-powers,p9-upgrade,p9-utility-powers,pr-a-potions,pr-b-potions2,pr-c-relics,pr-d-inert,pr-e-osty-doom,pr-f-whispering,pr-g-orbs,pr-h-potions3,qf-fisticuffs-replay,qf-misery-roster,qf-negative-pulse-roster,qf-nightmare-detached,qf-seance-soul,qf-turn-start-choice-forge,qf2-gradient-failure,qf3-burrowed-compensation,qf3-decisions-duplicate,qf3-decisions-repeat,qf3-defect-endturn-orbs,qf3-hellraiser-entropy,qf3-mangle-plow,qf3-mayhem-summon-forth,qf3-seeking-edge-order,qf4-touch-of-insanity-xcost,qf5-anger-dampen-clone,qp1-ashwater,qp1-gamblers-brew,qp1-liquid-memories,qp1-touch-of-insanity,qt2-art-of-war-endturn,qt2-kusarigama-endturn,quality-DEFECT-000,quality-DEFECT-001,quality-DEFECT-002,quality-DEFECT-003,quality-DEFECT-004,quality-DEFECT-005,quality-DEFECT-006,quality-DEFECT-007,quality-DEFECT-008,quality-DEFECT-009,quality-DEFECT-010,quality-DEFECT-011,quality-DEFECT-012,quality-DEFECT-013,quality-DEFECT-014,quality-DEFECT-015,quality-DEFECT-016,quality-DEFECT-018,quality-DEFECT-019,quality-DEFECT-021,quality-DEFECT-022,quality-IRONCLAD-000,quality-IRONCLAD-001,quality-IRONCLAD-002,quality-IRONCLAD-003,quality-IRONCLAD-004,quality-IRONCLAD-005,quality-IRONCLAD-006,quality-IRONCLAD-007,quality-IRONCLAD-008,quality-IRONCLAD-009,quality-IRONCLAD-010,quality-IRONCLAD-011,quality-IRONCLAD-012,quality-IRONCLAD-013,quality-IRONCLAD-014,quality-IRONCLAD-015,quality-IRONCLAD-016,quality-IRONCLAD-018,quality-IRONCLAD-019,quality-IRONCLAD-021,quality-IRONCLAD-022,quality-NECROBINDER-000,quality-NECROBINDER-001,quality-NECROBINDER-002,quality-NECROBINDER-003,quality-NECROBINDER-004,quality-NECROBINDER-005,quality-NECROBINDER-006,quality-NECROBINDER-007,quality-NECROBINDER-008,quality-NECROBINDER-009,quality-NECROBINDER-010,quality-NECROBINDER-011,quality-NECROBINDER-012,quality-NECROBINDER-013,quality-NECROBINDER-014,quality-NECROBINDER-015,quality-NECROBINDER-016,quality-NECROBINDER-018,quality-NECROBINDER-019,quality-NECROBINDER-021,quality-NECROBINDER-022,quality-REGENT-000,quality-REGENT-001,quality-REGENT-002,quality-REGENT-003,quality-REGENT-004,quality-REGENT-005,quality-REGENT-006,quality-REGENT-007,quality-REGENT-008,quality-REGENT-009,quality-REGENT-010,quality-REGENT-011,quality-REGENT-012,quality-REGENT-013,quality-REGENT-014,quality-REGENT-015,quality-REGENT-016,quality-REGENT-018,quality-REGENT-019,quality-REGENT-021,quality-REGENT-022,quality-SILENT-000,quality-SILENT-001,quality-SILENT-002,quality-SILENT-003,quality-SILENT-004,quality-SILENT-005,quality-SILENT-006,quality-SILENT-007,quality-SILENT-008,quality-SILENT-009,quality-SILENT-010,quality-SILENT-011,quality-SILENT-012,quality-SILENT-013,quality-SILENT-014,quality-SILENT-015,quality-SILENT-016,quality-SILENT-018,quality-SILENT-019,quality-SILENT-021,quality-SILENT-022,r2-a-relic-combat,r2-b-relic-turns,r2-c-fiddle-draw,r2-d-no-combat,r2-e-no-combat,r2-f-no-combat,r2-g-no-combat,r3-a-distilled-chaos,r3-b-distilled-chaos-shuffle,r3-c-distilled-chaos-short,relic-byrdine,relic-byrdpip,relic-mighty-wings,relic-ringing-triangle,relic-wuppy-overkill-ironclad,relic-wuppy-overkill-necrobinder,rg-a-star,rg-b-forge,rg-c-powers,rg-d-forge-create,sk-a-discard-sly,sk-b-shiv,sk-c-poison,sk-d-simple,sk-e-powers,sk-f-xcalc,sk-g-starters-upgraded,sw2-entropy-transform,sw2-smart-bound-relic,ts-a-toasty,ts-b-toolbox,tw-gremlin-merc,tw-thieving-hopper,tw-thieving-hopper-recover,tw-waterfall-giant,v113-helix-drill-free-transfigure,v113-hopper-quest reason=\u7528\u836F\u95E8\u69DB\uFF1A\u836F\u6C34\u6218\u7565\u6210\u672C 18/14/9 \u6539\u4E3A 12/10/8\uFF0CD1 \u89C4\u5219\u5BF9\u8C61\u4E0E\u914D\u7F6E\u6210\u672C\u8868\u8FC1\u79FB\u540E\u91CD\u5F55 sha256=ba87198367a72f10c40acfbf61668bdd60dbb976be52a488270100f75d4e49a8"
+    "refreeze": "\u6309\u539F\u751F\u591A\u9009\u987A\u5E8F\u5C55\u5F00\u68C0\u7D22\u548C\u72E1\u733E\u5F03\u724C\uFF0C\u4FEE\u6B63\u878D\u5316\u7EB8\u9E64\u548C\u5D4C\u5957\u81EA\u52A8\u51FA\u724C\u6062\u590D\u5347\u7EA7\u3002 sha256=4d09400b11e7b8ef17d83c3437381b8aa24dc31dd48226ea5c38e928797ee96d",
+    "d1Rerecord": "roots=mb-entropic-brew,quality-DEFECT-016,quality-IRONCLAD-004,quality-NECROBINDER-005,quality-NECROBINDER-008,quality-SILENT-014 reason=\u6DF7\u6C8C\u836F\u6C34\u751F\u6210\u7684\u836F\u6C34\u5728\u6D88\u8017\u65F6\u6309\u6863\u4F4D\u8BA1\u4EF7\uFF1B\u5DF2\u7528\u539F\u7248\u50A8\u541B\u5077\u724C\u602A\u6218\u6597\u6838\u5BF9\u751F\u6210\u4E0E\u6D88\u8017\u3002 sha256=dc919edf55dfb2dd6843ba6168e1704b698a362173548a76ddcf1eedca35a143"
   },
   "compression": "brotli",
   "counts": {
@@ -29,7 +29,7 @@
       "timeAffected": 0
     }
   },
-  "totalBytes": 32090462,
+  "totalBytes": 32091979,
   "targetBytes": 52428800,
   "files": [
     {
@@ -2169,8 +2169,8 @@
     },
     {
       "path": "d1/mb-entropic-brew/golden.br",
-      "bytes": 29278,
-      "sha256": "00b8548f78a7911a0186987e722336872c54a357ee3785cfe3effd6e6e4caf31"
+      "bytes": 29524,
+      "sha256": "49d3a85be55e1d31aded9bb22b5d3c4fb86b042aac3fd115f2b74d93863c681c"
     },
     {
       "path": "d1/mb-entropic-brew/meta.json",
@@ -4344,8 +4344,8 @@
     },
     {
       "path": "d1/quality-DEFECT-016/golden.br",
-      "bytes": 20436,
-      "sha256": "b34cb5c1b552c61523883bc5e5684fb681ae91d058b59b4c3302b7960352ea80"
+      "bytes": 20796,
+      "sha256": "4539bb0cfb6b73605b1b00b388e9429f70ef128b6b3f368dfdd72b413a46f9ac"
     },
     {
       "path": "d1/quality-DEFECT-016/meta.json",
@@ -4479,8 +4479,8 @@
     },
     {
       "path": "d1/quality-IRONCLAD-004/golden.br",
-      "bytes": 20905,
-      "sha256": "71c731e4f9f9126f7de7e3013f1563c90701b67efc6fbcd0495b09aee0fcf435"
+      "bytes": 21090,
+      "sha256": "245044c8ededfa00f25efc4522582d44417bea2e0798c75d614aae46af6893d1"
     },
     {
       "path": "d1/quality-IRONCLAD-004/meta.json",
@@ -4809,8 +4809,8 @@
     },
     {
       "path": "d1/quality-NECROBINDER-005/golden.br",
-      "bytes": 43087,
-      "sha256": "18a4a5062a40ffc17047dfd6429be1434dfa6aca49de06a8959b81cdab7838b8"
+      "bytes": 43355,
+      "sha256": "ba340ebdf7a98f04a21651dc72c5076ea44b7217e0921973d2d27d134ed8d3c1"
     },
     {
       "path": "d1/quality-NECROBINDER-005/meta.json",
@@ -4854,8 +4854,8 @@
     },
     {
       "path": "d1/quality-NECROBINDER-008/golden.br",
-      "bytes": 32950,
-      "sha256": "e523cc0f5a562cf9f0dc607d89303fdc9bbd4ce1ca4d55c4b0a3488211535935"
+      "bytes": 33144,
+      "sha256": "89aa1ae4da09a9b2cae16e324fe229987dc13675813f2c68bc1238fcdeb1d447"
     },
     {
       "path": "d1/quality-NECROBINDER-008/meta.json",
@@ -5574,8 +5574,8 @@
     },
     {
       "path": "d1/quality-SILENT-014/golden.br",
-      "bytes": 45630,
-      "sha256": "059cf5e808b9cd1fdbc46a173858782ed30388e9c93d113d7cc88a4a80e2e3b9"
+      "bytes": 45808,
+      "sha256": "63e0d223afdab8b2d56d9f81ae3c50077b465e22d41f42bfbfb49aee200ae240"
     },
     {
       "path": "d1/quality-SILENT-014/meta.json",
@@ -6295,7 +6295,7 @@
     {
       "path": "d2/expected/01e820b9909dc2cb690e163b3934401ad9260d83ff1f0a8a712958813f705865.result.br",
       "bytes": 80,
-      "sha256": "a3e31eec1a4bd81711ba9e18a3b4b446c66a6b5bfcee733217def8a0ef138b02"
+      "sha256": "638aa612e24625bd3c5f85cdcdbe541f5ad6d54ee2a229d6797bc1ce851943d3"
     },
     {
       "path": "d2/expected/01e9ea3fb8d1cbfe8c98c8d2dc3735f8671a011b9ce9c66a7e14ad88491951a7.result.br",
@@ -6405,7 +6405,7 @@
     {
       "path": "d2/expected/03c14caf59c3119aa8005ddb8ead083fdeb3e7f3eefdb0b903bd18408095923c.result.br",
       "bytes": 45,
-      "sha256": "d69df6a07d1021b8d95267389bd60f3b460cf9859cbb84764c420913f0591774"
+      "sha256": "b6be087c1aebf4f4580adf2f73d2428c55b019b53eeed2e43f49cfd4bb65b9f6"
     },
     {
       "path": "d2/expected/03c627dc0afadd23e8b928b13935bfb298a33c5b0e8b34d8a6e7519b1af942d0.result.br",
@@ -6679,8 +6679,8 @@
     },
     {
       "path": "d2/expected/0c42021bcd2e7784b6092c268e1562f9636be13c170e4348310de1bac7b5db30.result.br",
-      "bytes": 130,
-      "sha256": "92e1b1ef80389ef88c0b3870e435fe8b5d281a0529581c65fa841f3659129764"
+      "bytes": 129,
+      "sha256": "c870a23c396391487b775d73028e343edaaf8fe6b324582b7792650e569126af"
     },
     {
       "path": "d2/expected/0c7762ad25cb70ce67969bdc9a7413e218e8a033479c1dfcb0ff854568663041.result.br",
@@ -6754,8 +6754,8 @@
     },
     {
       "path": "d2/expected/0de76cfdba04cb777054bdf98633d9f074ca634010b5cc5c2787d82e5a250d6a.result.br",
-      "bytes": 140,
-      "sha256": "0787e5ad14d3559785a2b7db6f726d57f7c504dca0a77264b42d5735d731a9ba"
+      "bytes": 144,
+      "sha256": "859e9927f92d133f675b340b45df68da0ad7988444348d9d8567cb83da1e456b"
     },
     {
       "path": "d2/expected/0de7b4e494ce4480df3f28ea79a1c757ffbb302cfa92fbc5a9b6a7b17cad70e2.result.br",
@@ -6789,8 +6789,8 @@
     },
     {
       "path": "d2/expected/0ea56fdb853522c9c56f353278378957c81ee84264433a40d47f639ea4c8bf4a.result.br",
-      "bytes": 133,
-      "sha256": "4225483d7e5f2e1584e9071f05bada61dda255a8ee059c840bbbe31386f118d1"
+      "bytes": 135,
+      "sha256": "f13bd5e548ef0a6a304a9134afd2ae6daa67e4cea706d5fd86822ad90dcba559"
     },
     {
       "path": "d2/expected/0ea5ca858c8138deee9d597f2d8746bb9e771306f8426545e2b9335c046a3f99.result.br",
@@ -6800,7 +6800,7 @@
     {
       "path": "d2/expected/0eb0256d00be794eb0fb468325f3ccd14ee5433cf3684c7762fd7c5d630ada6e.result.br",
       "bytes": 96,
-      "sha256": "04acb116e7611cbc5bdc1904616d11ae1cc473d5b6bf188f7d9be6feb239e367"
+      "sha256": "d3de14b35d88c0fb3f1738b4c638e86d66d6f80e0ffffd557109494b13081a9a"
     },
     {
       "path": "d2/expected/0f09eaac3dd6f491afb05f8a9260859dc31e3088939e84d6a8a40f94c4aaa4bd.result.br",
@@ -6844,8 +6844,8 @@
     },
     {
       "path": "d2/expected/10963634780d593c41bfcea01cf7956f93a79a8ff15a7b2bd652986cf81348a7.result.br",
-      "bytes": 141,
-      "sha256": "e33125380b7f85b364fe70aebf98a7c067da24d25621cc634b9a129d72d6d52e"
+      "bytes": 140,
+      "sha256": "b117b12e4ad4d60a2a4d4ad1bba067d495889e069521c21f084dac3357ebc8ad"
     },
     {
       "path": "d2/expected/10b6ba702fc2d4502f5a5074bd4f8f1649978d97733ddf03f6d17bbb99b321cf.result.br",
@@ -6969,8 +6969,8 @@
     },
     {
       "path": "d2/expected/1425c10cf90aec722fde2c98f21d71c97cc1b1e59e785a60ce2b07d455cabb3b.result.br",
-      "bytes": 88,
-      "sha256": "ef18bf3e96bc497b6f07c95e4f98c0779ba5cdfc950b5a3b8ffa352ea53ced6c"
+      "bytes": 79,
+      "sha256": "de7098d936878a5521b2ed53ba04f9595813b429368f4816f3363706a036165a"
     },
     {
       "path": "d2/expected/1448fdb189cf56b3da35af2a1441ac852aef95300668b0d8aaa09d9c3e410326.result.br",
@@ -7049,8 +7049,8 @@
     },
     {
       "path": "d2/expected/1605b20f001b8cc7dfd87066c143ab2569b533219d9103ab54c0817c69f6306d.result.br",
-      "bytes": 139,
-      "sha256": "6bcd155c40c9b9193aeb7d52aab9e0ed521e024aef4bb12c1d5cff6500a551dd"
+      "bytes": 142,
+      "sha256": "267474340f51a5ad05f0ec260713a3e411e552b05948ec8074e94ca4164c4d74"
     },
     {
       "path": "d2/expected/164268d68b1a65eac299277c8b859b28ef6b60091b31fad785fe5d16c4656afc.result.br",
@@ -7284,8 +7284,8 @@
     },
     {
       "path": "d2/expected/1ae9ab4085f9c67494c6dba63500b8aeed10a8835ee5d78dee062f91375681ca.result.br",
-      "bytes": 79,
-      "sha256": "5da9b293cd849cb2469f619d7daa898420084da160946b0d467b811e54238370"
+      "bytes": 80,
+      "sha256": "4e1105c7ea008b6b7216f441d59d16803b8d7d1b10b8a00026592f9745b11ab0"
     },
     {
       "path": "d2/expected/1af225d2f575da5e4ce2070f8153f10928a95cd1920c02819c1ef6313c697a23.result.br",
@@ -7389,8 +7389,8 @@
     },
     {
       "path": "d2/expected/1cc5718904b2b0433a0a7394826cbc03675713c3c7fc4aa268234fc4db1b4620.result.br",
-      "bytes": 48,
-      "sha256": "d431b0e66d8fd2e3cdd88a0ec9e810b176f6a120c941beaaccb8d4fa572e3463"
+      "bytes": 49,
+      "sha256": "2ef592013c6f0ddf329c34d8cad843327bbb5a60f9777586707b37f0b51d776f"
     },
     {
       "path": "d2/expected/1d1ffbaec0d1fcfdf9834e464a528cf9390f9e10bc6e76581898c793348fc9a3.result.br",
@@ -7435,7 +7435,7 @@
     {
       "path": "d2/expected/1df51d801af070132d8d3fd7d356ff6f9186b739663b8781a976ec143c108801.result.br",
       "bytes": 170,
-      "sha256": "7b739c209539ac15fbd4ff78144e2411f744fccb04c8a396cf31255eebac4ef9"
+      "sha256": "ad543764805a7bed939863cd99b60b296171bd6361af87aef8cd5ee8a9f93254"
     },
     {
       "path": "d2/expected/1dfb627ec379a757fa5cec566401c7e61b735220f751e28e101c6743c6598e27.result.br",
@@ -7454,8 +7454,8 @@
     },
     {
       "path": "d2/expected/1e7c38de557ceb7bf0d358bf8979969904fcfae78cce709873e80d7db9ff3b21.result.br",
-      "bytes": 50,
-      "sha256": "88db3b1333a452f99c5988aed453ba80e744347d9b97f319bca6858ddf41cf46"
+      "bytes": 48,
+      "sha256": "3b0cfd7c3988dd155ed8f940f69372a5fe8e589caa2d19d8605ff36464b296ef"
     },
     {
       "path": "d2/expected/1e830171682e72f8b24f638c976e4847b9e207e82906b696ccbb6fbc0ff84339.result.br",
@@ -7534,8 +7534,8 @@
     },
     {
       "path": "d2/expected/2005ed2b011d2aa2ac1b316e1c666984642d7912ec275012bd7528648e7988e9.result.br",
-      "bytes": 130,
-      "sha256": "76de21d6ec3185f4957bfbf9e9d4a5112b4ae606f703fb58cb11f39b5c9aa733"
+      "bytes": 138,
+      "sha256": "d4277f0f016ba10435c693ac785cc7f66c09084ed3e5929a8f7f044640b9cce2"
     },
     {
       "path": "d2/expected/200cfa61cbf565387eb88f63d0aa5780e753e47c4977f6e42c6f41fcb849c85f.result.br",
@@ -8299,8 +8299,8 @@
     },
     {
       "path": "d2/expected/2fdd43d9986af888bfb1e575ce7b1943a88618d85bb49e837d981dd5ea671413.result.br",
-      "bytes": 49,
-      "sha256": "3caff2e03a4f35ce2acd743e86110871585ee79c1338e1788423aa3b26d50e76"
+      "bytes": 48,
+      "sha256": "5d35629bedfc7f9c766ceb1ac4a5b9ab7c59c13cd1ef0c7ebe2067d064013b9f"
     },
     {
       "path": "d2/expected/3053e42c8720c53e319ef86cf1fdf79471afe95fefa3f788de1a65c137a65315.result.br",
@@ -8594,8 +8594,8 @@
     },
     {
       "path": "d2/expected/372708c47a485e3255670cb6ea95758b51b1338bb72d4cea7f914d25c1e2a4ba.result.br",
-      "bytes": 45,
-      "sha256": "924760756b459ad028f23e73c7c55f247999f35d233ad5d34d432404abf7e681"
+      "bytes": 48,
+      "sha256": "df806b7c8fdba6a4964f20fbe684c6b901e023c794b7a3d50fbca5e62a424dea"
     },
     {
       "path": "d2/expected/373f0def7483e189d8c567f71b54982fa5731c61be380b3e4d740786cb55c34e.result.br",
@@ -8615,7 +8615,7 @@
     {
       "path": "d2/expected/37bf245c7e39279473f8df10409cf85ab52b31fc9cd66398a0ed1faa5fc00646.result.br",
       "bytes": 141,
-      "sha256": "5a552022448a597ccb10519ebdf620d791044f2ef7d044e2905106c08878bbf4"
+      "sha256": "b80b5c1743e3df29d4f80ca3689299cb1c7f7870cd3762f28fdcfaab4c764f75"
     },
     {
       "path": "d2/expected/37c924b54dd45c1810c38a66a6133ea53d51915bfbe76e0d7c0458be9f1e56aa.result.br",
@@ -8759,8 +8759,8 @@
     },
     {
       "path": "d2/expected/3bc42e1ea77c3f522cd8413fe8f3cc5bcf8c8955ee32e2f21922a88e08c57fc7.result.br",
-      "bytes": 141,
-      "sha256": "0cd7cf90baf76770298384bc7dd53b3cd370d46c1edd4896d3830c3c268bcc1f"
+      "bytes": 137,
+      "sha256": "1b4ae33de1e3afd527f2fb6ef48c9cac4f5793c8287964942cd2ab2ad1f0ce1d"
     },
     {
       "path": "d2/expected/3c25a5c42893de9c7832c8996c3cdcf8d4e26426182aadf7df184f819644bb17.result.br",
@@ -9214,8 +9214,8 @@
     },
     {
       "path": "d2/expected/4739fa39c5df4da2b0f6c6f5a4d2282b7c1a53ddded8c3aad244785d6a24eae1.result.br",
-      "bytes": 93,
-      "sha256": "5323fc4b56deffb4452a01cd2bdf110a2b3820f31744d527231724a3c10de4e0"
+      "bytes": 94,
+      "sha256": "15727581519c9e22cd5d3bcf43740b624ddca1340962f6f35014972010eee7fb"
     },
     {
       "path": "d2/expected/4768592c57c3f40a2585f08fa95c742a05e8b95d3e0be93332232e9db8d29dca.result.br",
@@ -9299,8 +9299,8 @@
     },
     {
       "path": "d2/expected/4914e16405da10849152c01a1dcf3989f76a3adb8f83be8e3cb5aa09bcb5acea.result.br",
-      "bytes": 134,
-      "sha256": "71f2d93ffe8071d24a92a00b807e65d260a26c9b6898f2fd733caac9fd35e8a6"
+      "bytes": 131,
+      "sha256": "0a867b1445d6d8eea9f87ec33411ae79ea55b5b6a7bc204bf3b0a57476bb5048"
     },
     {
       "path": "d2/expected/491716005e3233c6402ab9dc97ad56bbabf3c7f1212d405802ba7560a5173cb1.result.br",
@@ -9349,8 +9349,8 @@
     },
     {
       "path": "d2/expected/49e1df1c3af9b8c7e29d0e550994d2de796ca533c526770199290c8b64292bdb.result.br",
-      "bytes": 79,
-      "sha256": "f4308c78fef7258b64b37cca763f564e24ada70e69c66fdd8487f57fb87c7d23"
+      "bytes": 74,
+      "sha256": "d5fb6eb06596cfc609643a5aee4fa92b841974a71160c20f47aedf6e03a18584"
     },
     {
       "path": "d2/expected/49fdfb3ce131e3a4b2ed17f2a9b575296905decb9468c61a5309e9013ccf8560.result.br",
@@ -9394,8 +9394,8 @@
     },
     {
       "path": "d2/expected/4b2a72a50560351e8d2e7574a3c3b6ddd6fbbbc2a6cbe7074390262d148e9d89.result.br",
-      "bytes": 45,
-      "sha256": "3344434cd65d2d9be3b5d2b70c0f2ab9b70c498c27f15d1d05b4ee9b30da841f"
+      "bytes": 47,
+      "sha256": "b9ad8cdc39e911ac467ae3b77c2e4ebeb147d6f2804c6a7ece44bac85869f271"
     },
     {
       "path": "d2/expected/4b32d37825fc13fef8d2b72e3f4af015ee8d7d652fd05b4167b0c4bf9f6b147a.result.br",
@@ -9479,8 +9479,8 @@
     },
     {
       "path": "d2/expected/4d32c5e5e2c1a86a0ac9083b707caf562fed3445dc953d8af6b22cf5c73e1615.result.br",
-      "bytes": 130,
-      "sha256": "2fa149ed0d24fb2ff4ce2485df8ec434e029a548fd2e631093e47798e781b3db"
+      "bytes": 133,
+      "sha256": "32983132b1b6525135a3722d728e0f76368dcf2b0427109b8ccf98fb56a6f820"
     },
     {
       "path": "d2/expected/4d3df826720d3a054c8a6529f21f7a519f571bc22cae843fceac27774e5d6dbf.result.br",
@@ -9514,8 +9514,8 @@
     },
     {
       "path": "d2/expected/4e0741be10e453decd30a058c54f7c6ba49f3b24f11e2877a99bfa2cfb6847e6.result.br",
-      "bytes": 81,
-      "sha256": "60a095f09be20abc2b3ce6551c31ee52fb4202206536e5bebb8bb820e7180ed5"
+      "bytes": 79,
+      "sha256": "5da7eefadf86da904742c9c81836e28afb75049b6ead6e7043e6281658055ef1"
     },
     {
       "path": "d2/expected/4e2b2170886bec4b90dfc6e36581f5b96f32a4214b92a2056b565e6d629d36c1.result.br",
@@ -9894,8 +9894,8 @@
     },
     {
       "path": "d2/expected/57d7e3617251174e4f84223ecc90d7e98540d9edfd0c43880ea2bc3533448579.result.br",
-      "bytes": 49,
-      "sha256": "e5813f98abecd7b225f62dcc800f4f94c7c5c60cf96b6c30d8f64d82e9a6bba0"
+      "bytes": 48,
+      "sha256": "f24f7edfb827648bd83131122c94ee4cff012023874c2241e4e185970b5cd8dd"
     },
     {
       "path": "d2/expected/57d8e0c608f316ee265f87623cea87dde26485cbd77059c553578894a9de02f2.result.br",
@@ -10249,8 +10249,8 @@
     },
     {
       "path": "d2/expected/6039ad247e395de4ecbcc3943417506a71170442b8209c9392d72c2108671356.result.br",
-      "bytes": 79,
-      "sha256": "2342093727fb652d69b94a045e885abc9e0915d12030c00e2ffffb6044384584"
+      "bytes": 123,
+      "sha256": "0955d46f7dbf296731465fbc1479a6c3361a0ebf14c7d16d637323f772e99b30"
     },
     {
       "path": "d2/expected/60627573756a1879bed33f04561f96f362ccc5a47d1424ff98e30e1da76c77a3.result.br",
@@ -10974,8 +10974,8 @@
     },
     {
       "path": "d2/expected/71719d6572ebbe9c54b598823c51f2d21e59acfe5b6291033908231af8b3368e.result.br",
-      "bytes": 77,
-      "sha256": "ad1f9719b7cd46f43f58fd9c9bdb013f13d6b8c6eaf2d6705ff5f408e1b56135"
+      "bytes": 80,
+      "sha256": "bf1967e53b3f4aec2e20ecff00988972fd73f624318d2e4c65a03abebb2b4378"
     },
     {
       "path": "d2/expected/718ef4439ac93b4ae04f31ac5fbfec776e9f0e814e8a96130eb38b4644edc5d2.result.br",
@@ -11079,8 +11079,8 @@
     },
     {
       "path": "d2/expected/73ab87f9552915a0edf5f4442e8ae8b3b6cdaf749399597b4b4fc53baa184755.result.br",
-      "bytes": 94,
-      "sha256": "ae1d96fa2fe27d51682de8509dd2e40af3ebf798ea184bd312f63028e2e782f0"
+      "bytes": 92,
+      "sha256": "5f72de4a5a828ad94031f59855bb18753c1bb9203a089366737b27433da40000"
     },
     {
       "path": "d2/expected/73bb69b5c24015b42aa45c6ae783c17672995f30b23fc348c29bff3d0362a652.result.br",
@@ -11334,8 +11334,8 @@
     },
     {
       "path": "d2/expected/79ca348c9da70604e793fd8ecd4316546f711be3d3b90e338136d17ba7c05974.result.br",
-      "bytes": 130,
-      "sha256": "e0f4abb974654fa9ccf6454ffa6a27ec19c986d78e83ebd123cd180870e4e76a"
+      "bytes": 132,
+      "sha256": "7796d6d60fb5ae3e5149a906880c47138b6302bee0e591d46358f871857b6983"
     },
     {
       "path": "d2/expected/79da4e60b8b957ec158869fb2b64fa70ee28b470aea161945a6e4c72e65c3197.result.br",
@@ -11614,8 +11614,8 @@
     },
     {
       "path": "d2/expected/805f15d436f1c4a8b4423e0967cfc582f00011e477520a5a285522e8486b67c6.result.br",
-      "bytes": 45,
-      "sha256": "b72230df670b33017ccd38867929ff6ade661b55161ccc158ded2c378f18be25"
+      "bytes": 48,
+      "sha256": "98b42386b1b247538bd5fc5afab5c34a68b33afe85d35e682db8baff74fd5168"
     },
     {
       "path": "d2/expected/80701ff6c5ba43ea7d6254f9c66c4b0b300408ed74091d1d1b2a2891ad4ee555.result.br",
@@ -11914,8 +11914,8 @@
     },
     {
       "path": "d2/expected/86c29964b12b87ef5eb135a01549d7e3279c52cddcd71c8ea3d13744a2c14a5e.result.br",
-      "bytes": 77,
-      "sha256": "16588fdc803ee68df412f35953b24f5eaeb69431f70dc3b40d49303d84c9c149"
+      "bytes": 81,
+      "sha256": "44da54e2528bd22e9a2a9886d739beaec700505eafebe013ebeaa753aa593987"
     },
     {
       "path": "d2/expected/86c66e35bdf78e68b1d1c99915cf821cfef03173a8815fc66045ddcc4ff5228c.result.br",
@@ -11954,8 +11954,8 @@
     },
     {
       "path": "d2/expected/87bd6cff768377b6369af51108d321f553b3252a2d7735b2365f927d7dd84ffb.result.br",
-      "bytes": 319,
-      "sha256": "66eebcb09df2147e4eb6252273408749f8f8ce0cf54b3dbd7782424af9da9e29"
+      "bytes": 326,
+      "sha256": "86094fbd1382cfbe2f17e87cfb78dfc1204ab38b3fb49e83455a67d14a233308"
     },
     {
       "path": "d2/expected/87bd7fa6f4b198d1a305300e45d3b7bc694f4b44e0e988d13f8696687a1f4f99.result.br",
@@ -12254,8 +12254,8 @@
     },
     {
       "path": "d2/expected/8f6f45e8f804ff43cba76cd2f5758263dd3059187e81f0cedf4c8a9d61b253ed.result.br",
-      "bytes": 43,
-      "sha256": "4801dd4da46d30048b8a829062466fd7c11f7e0ec54e28bc22e200aa4821e99c"
+      "bytes": 49,
+      "sha256": "ae645ac38974ecf698d501331dcec0b9a7cd3eb503e60e948d527121d790f891"
     },
     {
       "path": "d2/expected/8f800d4a0d322cc90726d6e2ae174f59d86ccba14057edabf61a065750ada24b.result.br",
@@ -12574,8 +12574,8 @@
     },
     {
       "path": "d2/expected/98650d80340f0c435cdc123618dee6905c2c6cb91051ab8a548e230764cac417.result.br",
-      "bytes": 189,
-      "sha256": "623be86c96561e581518144502ac3a56893eff5661972ab8d220d0c569ccb00a"
+      "bytes": 192,
+      "sha256": "4e7001d8db493132f6fbaf56059aeaa8e9545f9711e13ab2e6f6a525d9b35f83"
     },
     {
       "path": "d2/expected/9886e0cc676989c53dddd1fa9f9e16bd0ebf4e059ddc27e0b9602b15637237f0.result.br",
@@ -13154,8 +13154,8 @@
     },
     {
       "path": "d2/expected/a590f5b3dceb893c962016226451f8a77e5fd927daa01f7c53f1629c62a9f214.result.br",
-      "bytes": 138,
-      "sha256": "4d40fb90492518822ebbba4d7ee194bfd2bb6c9f8f61d55944957938ca5d4fb6"
+      "bytes": 132,
+      "sha256": "76c02e01d1bcbc414aecceb3ca0f0cbdef461f9d99a3d2dd8f67163c5600e28c"
     },
     {
       "path": "d2/expected/a5ad2634106948d28ebcb8661b3acc505ee3eca3944511fac3fafe09359b7f5a.result.br",
@@ -13169,8 +13169,8 @@
     },
     {
       "path": "d2/expected/a60431bdaab43b315cf09e9dabbad13dcb25d10dabc7d5aa899063f4103a9c6b.result.br",
-      "bytes": 77,
-      "sha256": "9d16fc1eb7e45e405757085146fe2f319ef79bf20fbc68dc74c8d587d4ebc34c"
+      "bytes": 82,
+      "sha256": "c0c73c6b282d07d976f9f61cca9c12c019ba34f14a244c9110ef2845fe59c7b6"
     },
     {
       "path": "d2/expected/a60942eb5209efc5fef36113ed3eb3a4614cf64744d68b56636877d4d4edd334.result.br",
@@ -13545,7 +13545,7 @@
     {
       "path": "d2/expected/af4183263918332dedd4dfa88cde17ad83a8343ef46132d714fbc9ef19a0feba.result.br",
       "bytes": 60,
-      "sha256": "22f7b6a4526e7091886b4ab8d105347bb43a95f91e0c22b61b22e984491106b8"
+      "sha256": "623ab397d52059c280da2624eb8e16b3930f627d7f845ba5a9c67f0c8e54a277"
     },
     {
       "path": "d2/expected/af4bccddf2be301daf1be6906e0aa1ec5088ce60868f417f3e4e93b9aa8791fd.result.br",
@@ -13694,8 +13694,8 @@
     },
     {
       "path": "d2/expected/b1768407843ba4f5bfbecc4d1e85288989beb8af950262082f98daf13da4bff5.result.br",
-      "bytes": 44,
-      "sha256": "a2cc24ecf639ac2e92220082d0cd61bd561bd23d14b2d3fa09dbf2d0b0a297c0"
+      "bytes": 46,
+      "sha256": "887fc916a04644825e531892acc8f3e9ce20c1fc0e0d554698b8286e4e50b712"
     },
     {
       "path": "d2/expected/b1e17f679d8a76d5c4a82d1de23a4ccd4c5d71a9abf93dc6d952172671f2bc85.result.br",
@@ -13760,7 +13760,7 @@
     {
       "path": "d2/expected/b3c9d35649301dc3535eb46b51f012ffb8e6645dad2933fcae1c7b3f60a0e9a5.result.br",
       "bytes": 107,
-      "sha256": "02a2ba565839b0538579bae9608bf25f907368c0ed078a26d6b1b67f563d2175"
+      "sha256": "2d326ea69da4f2e9fb464f56b4b7bb766e190a78a45481fa4515bfeef96598d0"
     },
     {
       "path": "d2/expected/b4366e9032c3cb02f87705316031666ded78e639e4582187ba916bc398b2bc55.result.br",
@@ -13775,7 +13775,7 @@
     {
       "path": "d2/expected/b45c8fcfeacc6bda47a1d6194edd7740e339c99ead72ba4b15987f4702de2fb5.result.br",
       "bytes": 83,
-      "sha256": "e022a0795c6c5b3643ea8b58149f4e6ef1bfe8a1b7d37e71035428fc0072ec36"
+      "sha256": "f4e121a6e25e81d27a316279a6dd3179d4b02fe1e02a6a8576f3b3a33c0c7cf1"
     },
     {
       "path": "d2/expected/b4d4acf2a08c9a902ab13504403b4b03e8807f20c3e21eb1117f2f666e7c038e.result.br",
@@ -13909,8 +13909,8 @@
     },
     {
       "path": "d2/expected/b7552298d2586f6937bc810a8b65b66a3144c38441966a8b0846542261b36a6f.result.br",
-      "bytes": 79,
-      "sha256": "a0ecfe05846adbce4117610d7fb4261d74f71472163f9ecd0e42f2987eacef96"
+      "bytes": 76,
+      "sha256": "ae1820a8327aa775f6427b463bda0d7c92fca46573860b259166df7c7347aaa1"
     },
     {
       "path": "d2/expected/b7693b8021e5705353669415a7c43124d626106445d618c5c9e4e7f1a2f2ffac.result.br",
@@ -14154,8 +14154,8 @@
     },
     {
       "path": "d2/expected/bc482284a27bb20394a1af184c2c77febe689ef1eda5be46c9d67b59513b84af.result.br",
-      "bytes": 79,
-      "sha256": "3ea22ce37f66ac339ba94b670675242b85b0d681b200b3eaf24ecf97551b45ed"
+      "bytes": 83,
+      "sha256": "00e3115c4c4b12f2f1f87168acdb651bf5fef1f71096561fa8e8c49496403fe6"
     },
     {
       "path": "d2/expected/bc5acf35a3a4527c6d0141476231d2fe9da07a3ee0b3b2105b2c7217f46211db.result.br",
@@ -14214,8 +14214,8 @@
     },
     {
       "path": "d2/expected/bdc51b5000cf1de83568d765e1c14d70d27bb99086e84e5267136dd2ba62411c.result.br",
-      "bytes": 155,
-      "sha256": "a33a669cd1fda6209b0139d4d46238286ae3e477ba95d2e5d736b272912647cf"
+      "bytes": 132,
+      "sha256": "40473e4300e9ba8b4214c49c956d7c5b43e55487a552b497eba4477d1e10424b"
     },
     {
       "path": "d2/expected/bdd277e8cb86c0be390b37c736eb049b3d51be4d7e3fb87f58ffd01fd7b7ccb7.result.br",
@@ -14355,7 +14355,7 @@
     {
       "path": "d2/expected/c079d168dd1f6d4ea1b41034f6d49f70abdadddba3d14f3b44b8056812a41aa5.result.br",
       "bytes": 153,
-      "sha256": "77cc5970a6aaee2a007264eaed6c74cf9174c2b959e23d6c4e9456e749d36f87"
+      "sha256": "870ea7e86f8d12db11ac16b54f7c58c95b5e81cf41d4fa0dfef3f2641fea3b61"
     },
     {
       "path": "d2/expected/c07af37f2059326ec62c7be760563a566521efa61789f8a407ee1eda032e797b.result.br",
@@ -14524,8 +14524,8 @@
     },
     {
       "path": "d2/expected/c506fc024ece7d06723bc92d2654aded2868b1f4cc07cd2f3b53b6dccf11cd55.result.br",
-      "bytes": 49,
-      "sha256": "e210d128a7bb78fd7097c260605fb527aad9ebe70f08c2cb21a10a508ff0366e"
+      "bytes": 48,
+      "sha256": "9143279c7e41efcd92aa05d7145f25b0d80bd03c92c74f88daf8ee9b7cea83ea"
     },
     {
       "path": "d2/expected/c530e2bfd18cd723d477a76517d43ed4e7cde0a5c235d51c6344aa7c2c19facb.result.br",
@@ -14749,8 +14749,8 @@
     },
     {
       "path": "d2/expected/cb6b2577c3664fae54999cdabf0226418fb090c84f0f3508efd187085ad96912.result.br",
-      "bytes": 78,
-      "sha256": "999966cc4e226b26ecbd6f3733abcde0adfbea3e9063c7489ed2c9e2c3b444f8"
+      "bytes": 79,
+      "sha256": "4df6920c1274e6c969a98d68c9c2e9beffbfc886d3bd317d99f79b1878213355"
     },
     {
       "path": "d2/expected/cb871f24d10a0c0c9e24e0bc6b1631fe057bd63326c6922e6497151b9030649e.result.br",
@@ -14764,8 +14764,8 @@
     },
     {
       "path": "d2/expected/cb922a9261da4cd62134bc07ea0446be4509868dd2e1f50afdb515b880a23f6e.result.br",
-      "bytes": 79,
-      "sha256": "5a995d06b94222fcb13e31bb1001eaa3371cc88e1922c949fb4f89a6bec830fb"
+      "bytes": 78,
+      "sha256": "febc22121bd0014d5f26be50a60176517e989715ea6977eff9d504ececc6bffb"
     },
     {
       "path": "d2/expected/cbbc467d7a907ad39f289a650105eeae0113e8d9afaa7af1a228b38b6262c56f.result.br",
@@ -14854,8 +14854,8 @@
     },
     {
       "path": "d2/expected/ce501fe84b7d894026ded569058947f20820064acc64f1b00572c286d7e882df.result.br",
-      "bytes": 75,
-      "sha256": "59df6a02a0a3d40bd2646d08587359c50ccb0e09372373d10ce24bd043596095"
+      "bytes": 87,
+      "sha256": "dbfc28a15f2d3f0b002db7d4fdd35cfda125e138899a7a769555a34169ec6bc2"
     },
     {
       "path": "d2/expected/ce50c9aca63bc111af2111acdb06c05a3e75e5fed19c51597f8124d624fe0087.result.br",
@@ -14914,8 +14914,8 @@
     },
     {
       "path": "d2/expected/cf862b34a7316f64465768cf40dd408e6120dfa228f945d6dca1ceec9f7defe1.result.br",
-      "bytes": 77,
-      "sha256": "c6845f137af3a458edf1ca1aeba28105ec3b3a57030cc076265cc37196425860"
+      "bytes": 83,
+      "sha256": "0f357e9edf50b4776a474d8bfca2d534135bbd2bc335a74830e69e62665cfa06"
     },
     {
       "path": "d2/expected/cf8a7d8147bd4f51475e8adc0d15be09b1f59ea21d2aaeb2086d054b652ce3bd.result.br",
@@ -14979,8 +14979,8 @@
     },
     {
       "path": "d2/expected/d0905e7bd41fed251feedf943c6b4bf80045ee780fd05b2b66291dac8911594b.result.br",
-      "bytes": 45,
-      "sha256": "bee6d3b4e9974145f6443bc7e273ee5aacd16cceaabf4c1c6dce86244db3d03c"
+      "bytes": 46,
+      "sha256": "47ccb4fd4db3de706ff5b2a1e8402be8d5f0d151038c82c629b74469f2764b0f"
     },
     {
       "path": "d2/expected/d0f100e7bfa3b14c61b5b9a15804a8d8bb900583628eafe8ee9d09386805f8c1.result.br",
@@ -15470,7 +15470,7 @@
     {
       "path": "d2/expected/dc5ba23d608e4f371db1df5c73930c52cd7d48c8d0544be8002d5c7f48022799.result.br",
       "bytes": 48,
-      "sha256": "48911286c13a3ab29fd7803db82bdb7b4041bb483c1080dc072557382fdb4336"
+      "sha256": "3f566fa57cb1590db22dc34fdf37147933015cc3f6a9b56fbbcda2f9506a65c5"
     },
     {
       "path": "d2/expected/dc6385e988617c2eef2409af01edec83afe00cdb9ea5b42c3765d7cce45d8af6.result.br",
@@ -15654,8 +15654,8 @@
     },
     {
       "path": "d2/expected/e0d7637c45d98be6012dfe31d36ca00f4ed33918bfce10c889180866fb7e6703.result.br",
-      "bytes": 46,
-      "sha256": "a5d927005019b7b6b89417894efae3978679ff58c73af29c1d8dc62a6439e159"
+      "bytes": 47,
+      "sha256": "5556b345b7358f9ff24b45a4069250c2c65707cbfc2d994233baeaec65c84785"
     },
     {
       "path": "d2/expected/e0ebd417f29433fb7dfd96b99514c4f63169da6927db26e2e291527a1e01496f.result.br",
@@ -15749,8 +15749,8 @@
     },
     {
       "path": "d2/expected/e24355e8214a3b14bc2a7e72530c069adb158c1140eb2f210b4cf157d0abf65c.result.br",
-      "bytes": 136,
-      "sha256": "545609304c455f265046a80f91760e41de001d7c68ebcdbac57acfd57ebc2d5a"
+      "bytes": 143,
+      "sha256": "42be95730d5b1f60a0709df9057664d3cef9292349f73e7a102a8c90161827f1"
     },
     {
       "path": "d2/expected/e27b5dbb4cbc24c44acb0ed643daec43f8232d4d30e7f1765c512d717e42b1bb.result.br",
@@ -15864,8 +15864,8 @@
     },
     {
       "path": "d2/expected/e4c6e2fd09ce21def04d2d50526fe072932a0629e0d48eca712be68634c434aa.result.br",
-      "bytes": 132,
-      "sha256": "da932be271e7a78edb3bfc5a3f088c30520c84f9d17957672faa3721aae94ee3"
+      "bytes": 144,
+      "sha256": "f5f0d01946a6b47f3aea52849e5d4913e136848a967deae1d2cd8cc7104a9a69"
     },
     {
       "path": "d2/expected/e4d6c35f5b9a579b63e65fc84f9c07196e04711e0a0a9f4d950f4f67f2482c11.result.br",

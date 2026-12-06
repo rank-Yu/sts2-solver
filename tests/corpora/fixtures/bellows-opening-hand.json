@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "BELLOWS-OPENING-HAND",
+  "characterId": "DEFECT",
+  "encounterId": "SLIMES_WEAK",
+  "seed": "BELLOWSOPEN",
+  "preserveNativeCombatStateForTest": true,
+  "clearRunDeck": true,
+  "runCards": [
+    {
+      "cardId": "CHILL"
+    },
+    {
+      "cardId": "ZAP"
+    },
+    {
+      "cardId": "DEFEND_DEFECT"
+    },
+    {
+      "cardId": "STRIKE_DEFECT"
+    },
+    {
+      "cardId": "DUALCAST"
+    }
+  ],
+  "relics": [
+    {
+      "relicId": "BELLOWS"
+    },
+    {
+      "relicId": "TOOLBOX"
+    }
+  ],
+  "potions": [
+    {
+      "potionId": "ENTROPIC_BREW"
+    }
+  ]
+}

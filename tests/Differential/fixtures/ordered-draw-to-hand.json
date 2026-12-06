@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "characterId": "REGENT",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "ORDER",
+  "initialPlayerMaxHp": 500,
+  "initialPlayerHp": 500,
+  "initialEnemyMaxHps": [
+    400,
+    400
+  ],
+  "initialEnemyCurrentHps": [
+    400,
+    400
+  ],
+  "clearPlayerPiles": true,
+  "clearPlayerHand": true,
+  "clearRunDeck": true,
+  "clearAllPowers": true,
+  "cards": [
+    {
+      "cardId": "STRIKE_REGENT",
+      "pile": "Draw"
+    },
+    {
+      "cardId": "DEFEND_REGENT",
+      "pile": "Draw"
+    },
+    {
+      "cardId": "FALLING_STAR",
+      "pile": "Draw"
+    },
+    {
+      "cardId": "CLOAK_OF_STARS",
+      "pile": "Draw"
+    }
+  ],
+  "scenarioId": "ordered-draw-to-hand",
+  "powers": [
+    {
+      "powerId": "FOREGONE_CONCLUSION_POWER",
+      "target": "Player",
+      "amount": 2
+    }
+  ]
+}

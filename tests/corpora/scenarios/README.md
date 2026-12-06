@@ -18,7 +18,7 @@
 
 | 场景 | 根 | 输入 |
 | --- | --- | --- |
-| `turn_setup_carry` | `ts-a-toasty` | 第 1 回合生命 1/80、敌人 120、注入 `BLOOD_POTION`（智能策略在第 1 回合使用），全自动 + 接管；`RecoveredHp=16` |
+| `turn_setup_carry` | `ts-a-toasty` | 第 1 回合生命 1/400、敌人 26、注入 `BLOOD_POTION`（智能策略在第 1 回合使用），全自动 + 接管；`RecoveredHp=80` |
 | `turn_setup_continuation_*` | `ts-a-toasty` | 500/500 对 500，全自动或自动搜索 + 接管 |
 | `turn_setup_continuation_hatchet` | `ts-m-hatchet-return` | 跑 `turn_setup_continuation_full`：第 1 回合打出嗡鸣手斧，第 2、3 回合的准备页沿用计划、0 偏差（Start 根要带上“下回合回手”标记） |
 | `turn_setup_continuation_gap` | `ts-g-multi-choice` | 500/500 对 500，全自动 + 接管 |

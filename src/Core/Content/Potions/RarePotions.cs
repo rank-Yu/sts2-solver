@@ -161,20 +161,7 @@ public sealed class FairyInABottle : PotionDef
     public override void AfterPreventingDeath(ref Exec x, Listener self, byte creature)
     {
         // PotionOnUseMirrors consume the slot, then the native OnUse heals max(1, 30% max HP).
-        int freeMask = x.B.Counter(Counter.EntropicFreePotionMask);
-        int slotBit = 1 << self.Index;
-        bool freeFromEntropic = (freeMask & slotBit) != 0;
-        if (freeFromEntropic)
-            x.B.SetCounter(Counter.EntropicFreePotionMask, freeMask & ~slotBit);
-        ushort storedPotion = x.B.Potions[self.Index];
-        if (!x.B.HoldsOriginalPotion(self.Index, x.R.RootPotion(self.Index)))
-        {
-            x.B.AddCounter(Counter.GeneratedPotionUseCount, 1);
-            Kernel.RecordGeneratedPotionStrategicCost(ref x.B,
-                freeFromEntropic ? 0 : x.R.Potion((ushort)(storedPotion - 1)).StrategicCost, automatic: true);
-        }
-        x.B.SameTypeRefillMask &= (ushort)~slotBit;
-        x.B.Potions[self.Index] = 0;
+        Kernel.ConsumePotionSlot(ref x, self.Index, automatic: true);
         x.B.AddCounter(Counter.AutomaticPotionUseCount, 1);
         decimal amount = Math.Max(1m, x.B.Creature(creature).MaxHp * 0.3m);
         int hpBeforeRevive = x.B.Creature(creature).CurrentHp;
@@ -391,9 +378,7 @@ public sealed class SneckoOil : PotionDef
 /// <summary>
 /// Native <c>EntropicBrew</c>: while the player has an open potion slot, draw a random potion from
 /// <c>PotionFactory.CreateRandomPotionOutOfCombat</c> (the unfiltered character + shared pool) and
-/// procure it with <c>freeFromEntropic: true</c>; stop when procurement fails
-/// (<c>PotionOnUseSupport.Use</c> EntropicBrew case). The free flag matters only for the later
-/// use's strategic cost, so procurement marks the slot in <see cref="Counter.EntropicFreePotionMask"/>.
+/// procure it until procurement fails. Mark each output for pricing on consumption.
 /// </summary>
 [ContentId("ENTROPIC_BREW")]
 public sealed class EntropicBrew : PotionDef
@@ -416,7 +401,7 @@ public sealed class EntropicBrew : PotionDef
             if (!open)
                 return;
             ushort potion = Kernel.GenerateRandomPotionOutOfCombat(ref x.B, x.R);
-            if (!Kernel.TryProcurePotion(ref x, potion, freeFromEntropic: true))
+            if (!Kernel.TryProcurePotion(ref x, potion, fromEntropicBrew: true))
                 return;
         }
     }

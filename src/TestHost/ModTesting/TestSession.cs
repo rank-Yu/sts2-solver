@@ -87,6 +87,7 @@ internal static class TestSession
     {
         string resultRoot = Path.Combine(testRoot, "results");
         await WaitForMainMenuReadyAsync(host);
+        SaveManager.Instance.SetFtuesEnabled(false);
         ModLog.Info("[Sts2Solver] TEST_MAIN_MENU_READY");
         string[] files = Directory.GetFiles(requestDirectory, "*.json")
             .Where(path => !string.Equals(Path.GetFileName(path), "manifest.json", StringComparison.Ordinal))
@@ -134,6 +135,13 @@ internal static class TestSession
                 if (request.TurnSetupTakeoverForTest && request.FlashTurnSetupRootForTest)
                     request = request with { FlashTurnSetupRootForTest = false };
                 Validate(request);
+                // A fresh headless profile can open a main-menu popup before the fixture starts.
+                if (MegaCrit.Sts2.Core.Nodes.CommonUi.NModalContainer.Instance is
+                    { OpenModal: MegaCrit.Sts2.Core.Nodes.Screens.MainMenu.NEarlyAccessDisclaimer } menu)
+                {
+                    ModLog.Info($"[Sts2Solver] TEST_MENU_POPUP_DISMISSED type={menu.OpenModal.GetType().Name}");
+                    menu.Clear();
+                }
                 settingsChanged = ApplyTestSettings(request);
                 if (request.EnglishForTest)
                 {
@@ -221,7 +229,7 @@ internal static class TestSession
                     CombatControllerTestHooks.StopTurnSetupSearchOnStart = true;
                 if (scenarioName is "turn_setup_stop_keep" or "turn_setup_auto_execute_switch_stop")
                     CombatControllerTestHooks.AutoStopOnCandidate = true;
-                if (scenarioName == "turn_setup_stop_drive")
+                if (scenarioName is "turn_setup_stop_drive" or "turn_setup_resume_recalculate")
                     CombatControllerTestHooks.HoldTurnSetupDriverForTest = true;
                 if (scenarioName == "turn_setup_pause")
                     CombatControllerTestHooks.ForceProjectedDeathTurnSetup = true;
@@ -622,7 +630,7 @@ internal static class TestSession
         "turn_setup_auto_execute" or "turn_setup_auto_manual" or "turn_setup_full"
         or "turn_setup_auto_execute_switch" or "turn_setup_auto_execute_switch_coexist"
         or "turn_setup_auto_execute_switch_stop"
-        or "turn_setup_stop_keep" or "turn_setup_stop_drop" or "turn_setup_stop_drive"
+        or "turn_setup_stop_keep" or "turn_setup_stop_drop" or "turn_setup_stop_drive" or "turn_setup_resume_recalculate"
         or "turn_setup_fail" or "turn_setup_scene_exit" or "turn_setup_search_only"
         or "turn_setup_search_only_execute" or "turn_setup_search_only_execute_combat"
         or "turn_setup_implicit" or "turn_setup_manual" or "turn_setup_pause"

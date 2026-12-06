@@ -266,7 +266,9 @@ public static class GoldenData
         writer.Write(action.HandIndex);
         writer.Write(action.Target);
         writer.Write(action.PotionSlot);
-        writer.Write(action.ChoiceCount);
+        writer.Write((byte)(action.ChoiceCount | (action.OrderedChoices != 0 ? 0x80 : 0)));
+        if (action.OrderedChoices != 0)
+            writer.Write(action.OrderedChoices);
         for (int index = 0; index < action.ChoiceCount; index++)
             writer.Write(action.Choices[index]);
     }
@@ -281,6 +283,13 @@ public static class GoldenData
             PotionSlot = reader.ReadByte(),
         };
         int count = reader.ReadByte();
+        if ((count & 0x80) != 0)
+        {
+            count &= 0x7f;
+            action.OrderedChoices = reader.ReadByte();
+            if ((action.OrderedChoices >> count) != 0)
+                throw new InvalidDataException("有序选择标记超过动作的选择数。");
+        }
         if (count > Limits.MaxChoices)
             throw new InvalidDataException($"D1 动作选择数 {count} 超过上限。");
         action.ChoiceCount = (byte)count;

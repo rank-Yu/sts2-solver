@@ -17,8 +17,8 @@ public struct ChoiceSelections
 }
 
 /// <summary>
-/// One player action plus every choice its execution needs, as bit sets over the option list each
-/// choice request produces. Cards are referenced by hand position, never by identity.
+/// One player action plus every choice its execution needs, encoded against each request
+/// as a bit set, an option index, or a click-order rank. Cards are referenced by hand position, never by identity.
 /// </summary>
 [StructLayout(LayoutKind.Sequential)]
 public struct PlayerAction
@@ -31,7 +31,7 @@ public struct PlayerAction
 
     public byte PotionSlot;
     public byte ChoiceCount;
-    private byte _padding0;
+    public byte OrderedChoices;
     private short _padding1;
     public ChoiceSelections Choices;
 
@@ -44,11 +44,15 @@ public struct PlayerAction
     public static PlayerAction EndTurn()
         => new() { Kind = PlayerActionKind.EndTurn, HandIndex = byte.MaxValue, Target = Limits.NoOwner, PotionSlot = byte.MaxValue };
 
-    public readonly PlayerAction WithChoice(ulong selection)
+    public readonly bool IsOrdered(int index) => (OrderedChoices & (1 << index)) != 0;
+
+    public readonly PlayerAction WithChoice(ulong selection, bool ordered = false)
     {
         if (ChoiceCount >= Limits.MaxChoices)
             throw new CapacityException("Action.Choices", Limits.MaxChoices);
         PlayerAction next = this;
+        if (ordered)
+            next.OrderedChoices |= (byte)(1 << next.ChoiceCount);
         next.Choices[next.ChoiceCount] = selection;
         next.ChoiceCount++;
         return next;
@@ -229,6 +233,9 @@ public struct ChoiceRequest
     /// never part of a search or replay equivalence key.
     /// </summary>
     public ChoiceSource Origin;
+
+    /// <summary>The native resolution can observe the order of explicit picks.</summary>
+    public bool OrderMatters;
     public ChoiceOptions Options;
     public GeneratedChoiceOptions GeneratedOptions;
 
@@ -415,6 +422,9 @@ public ref struct Exec
     /// </summary>
     internal int BrightestFlameMaxHpSpent;
     private readonly ChoiceSelections _choices;
+    private readonly byte _orderedChoices;
+    internal readonly bool TookOrderedChoice => !SelectFirstOptions && _choicesTaken > 0
+        && (_orderedChoices & (1 << (_choicesTaken - 1))) != 0;
     private readonly int _choiceCount;
     private int _choicesTaken;
 
@@ -423,6 +433,7 @@ public ref struct Exec
         B = ref battle;
         R = rules;
         _choices = action.Choices;
+        _orderedChoices = action.OrderedChoices;
         _choiceCount = action.ChoiceCount;
         _choicesTaken = 0;
         NeedsChoice = false;
@@ -902,7 +913,12 @@ public ref struct Exec
         if (_choicesTaken < _choiceCount)
         {
             selection = _choices[_choicesTaken++];
-            if (request.UsesIndexSelection)
+            if (TookOrderedChoice)
+            {
+                if (!request.OrderMatters)
+                    throw new InvalidDataException("当前选择不接受有序选项。");
+            }
+            else if (request.UsesIndexSelection)
             {
                 if (selection >= request.OptionCount || request.MinCount != 1 || request.MaxCount != 1)
                     throw new InvalidOperationException(

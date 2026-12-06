@@ -27,7 +27,7 @@ public static partial class Kernel
     /// <paramref name="options"/> (indexes into <paramref name="pile"/>, in the existing engine's option
     /// order). Bounds are clamped to the option count as <c>CardChoiceSupport.BuildChoices</c> does; an
     /// empty option list still asks for an (empty) selection. Returns false when the action carried no
-    /// choice for it; the caller must unwind. Selected indexes are written in option order.
+    /// choice for it; the caller must unwind. Selected indexes follow click order when it affects resolution.
     /// </summary>
     public static bool ChooseCardsInRange(ref Exec x, ChoiceEffect effect, Pile pile, scoped ReadOnlySpan<int> options,
         int minCount, int maxCount, scoped Span<int> selected, out int selectedCount)
@@ -53,9 +53,30 @@ public static partial class Kernel
         int start = Piles.Start(x.B, pile);
         for (int index = 0; index < options.Length; index++)
             request.Options[index] = checked((ushort)(start + options[index]));
+        if (request.MaxCount >= 2 && request.MinCount < options.Length)
+        {
+            request.OrderMatters = effect == ChoiceEffect.MoveToHand && pile == Pile.Draw;
+            if (pile == Pile.Hand && effect is ChoiceEffect.Discard or ChoiceEffect.DiscardAndDraw)
+            {
+                int sly = 0;
+                foreach (int option in options)
+                    if (IsSlyThisTurn(x.B, x.B.Cards[start + option]) && ++sly == 2)
+                    {
+                        request.OrderMatters = true;
+                        break;
+                    }
+            }
+        }
         selectedCount = 0;
         if (!x.TryTakeChoice(request, out ulong selection))
             return false;
+        if (x.TookOrderedChoice)
+        {
+            selectedCount = OrderedCardChoice.Decode(request, selection, selected);
+            for (int i = 0; i < selectedCount; i++)
+                selected[i] = options[selected[i]];
+            return true;
+        }
         if (request.UsesIndexSelection)
         {
             if (selection >= (ulong)options.Length)

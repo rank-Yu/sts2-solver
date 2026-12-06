@@ -156,17 +156,7 @@ public sealed partial class Bellows : RelicDef
             return;
         int start = Piles.Start(x.B, Pile.Hand);
         for (int index = 0; index < x.B.HandCount; index++)
-        {
-            ref Card card = ref x.B.Cards[start + index];
-            int max = x.R.Card(card.Id, card.Upgrade).MaxUpgradeLevel;
-            if (card.Upgrade < max)
-            {
-                card.Upgrade = checked((byte)max);
-                CardStats upgraded = x.R.Card(card.Id, card.Upgrade);
-                card.BaseCost = checked((sbyte)upgraded.EnergyCost);
-                card.BaseStarCost = checked((sbyte)upgraded.StarCost);
-            }
-        }
+            Kernel.UpgradeCard(x.R, ref x.B.Cards[start + index]);
     }
 }
 

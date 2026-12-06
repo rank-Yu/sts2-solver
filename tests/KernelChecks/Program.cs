@@ -17,6 +17,7 @@ using Sts2Solver.Content.Relics;
 Registry.RegisterTestAssembly(Assembly.GetExecutingAssembly());
 CardCostModifierChecks.Run();
 RelicStorageChecks.Run();
+OrderedChoiceChecks.Run();
 
 Check(Unsafe.SizeOf<CostModifier>() == 3, "费用修饰应为 3 字节");
 Check(Unsafe.SizeOf<Card>() == 46, $"Card 应为 46 字节，实际 {Unsafe.SizeOf<Card>()}");
@@ -1127,7 +1128,7 @@ static void CheckDfKernel(Rules rules)
 
 // MB: contracts for the fixed-option choice protocol (Knowledge Demon's curse), the instanced
 // targeted SandpitPower (exact-instance decrement), and EntropicBrew's out-of-combat pool with the
-// freeFromEntropic slot mask and generated-use counter.
+// fromEntropicBrew slot mask and generated-use counter.
 static void CheckMbKernel(Rules battleRules)
 {
     Check(Registry.TryPower("SANDPIT_POWER", out ushort sandpit), "缺少 SANDPIT_POWER");
@@ -1183,22 +1184,22 @@ static void CheckMbKernel(Rules battleRules)
     }
     Check(rejected, "固定选项选择两个或零个选项应被拒绝");
 
-    // EntropicBrew: out-of-combat pool generation fills an open slot with freeFromEntropic set; using
-    // that generated potion records one generated use and clears the slot's free bit.
+    // EntropicBrew: out-of-combat pool generation fills an open slot with fromEntropicBrew set; using
+    // that generated potion records one generated use and clears the slot's origin bit.
     Rules rules = MbPotionRules();
     Rules refillRules = MbPotionRules(startWithFire: true);
     ushort fireId = (ushort)(refillRules.RootPotion(0) - 1);
-    foreach (bool free in new[] { false, true })
+    foreach (bool fromBrew in new[] { false, true })
     {
         Battle refill = NewBattle();
         refill.PotionSlotCount = 1;
         refill.Potions[0] = (ushort)(fireId + 1);
         Kernel.Step(ref refill, PlayerAction.UsePotion(0, 2), refillRules, out _);
-        Check(Kernel.TryProcurePotion(ref refill, refillRules, fireId, free), "原槽应能重新获得同种药水");
+        Check(Kernel.TryProcurePotion(ref refill, refillRules, fireId, fromBrew), "原槽应能重新获得同种药水");
         Check(!refill.HoldsOriginalPotion(0, refillRules.RootPotion(0)), "补回同种药水不能抵消第一瓶的门槛");
         Kernel.Step(ref refill, PlayerAction.UsePotion(0, 2), refillRules, out _);
         Check(refill.SameTypeRefillMask == 0 && refill.Counter(Counter.GeneratedPotionUseCount) == 1
-            && refill.Counter(Counter.GeneratedPotionStrategicCost) == (free ? 0 : 9),
+            && refill.Counter(Counter.GeneratedPotionStrategicCost) == (fromBrew ? 8 : 9),
             "同种补充药水应独立计次并按来源计价");
     }
     Check(Registry.TryPotion("ENTROPIC_BREW", out ushort brew), "缺少 ENTROPIC_BREW");
@@ -1212,24 +1213,40 @@ static void CheckMbKernel(Rules battleRules)
     Kernel.Step(ref potionBattle, PlayerAction.UsePotion(0, Limits.NoOwner), rules, out _);
     Check(potionBattle.Potions[0] == (ushort)(fire + 1) && potionBattle.Potions[0] != brew + 1,
         "EntropicBrew 应把随机战斗外药水放入空槽");
-    Check((potionBattle.Counter(Counter.EntropicFreePotionMask) & 0b1) != 0,
-        "EntropicBrew 生成的药水槽应标记为 free");
+    Check((potionBattle.Counter(Counter.EntropicPotionMask) & 0b1) != 0
+        && potionBattle.Counter(Counter.GeneratedPotionStrategicCost) == 0,
+        "EntropicBrew 生成的新药应标记来源，留在槽中不计消耗");
     int enemyHp = potionBattle.Enemies[0].Creature.CurrentHp;
     Kernel.Step(ref potionBattle, PlayerAction.UsePotion(0, Limits.FirstEnemyOwner), rules, out _);
     Check(potionBattle.Potions[0] == 0 && potionBattle.Counter(Counter.GeneratedPotionUseCount) == 1,
-        "使用免费药水应记录一次生成药水使用");
-    Check(potionBattle.Counter(Counter.GeneratedPotionStrategicCost) == 0,
-        "免费药水不应计入生成药水战略成本");
-    Check(potionBattle.Counter(Counter.EntropicFreePotionMask) == 0, "使用后应清除免费位");
-    Check(potionBattle.Enemies[0].Creature.CurrentHp < enemyHp, "免费药水效果应正常结算");
-    // Generated potions must retain their free-use bit beyond the old five-slot boundary.
+        "使用混沌药水生成的新药应记录一次生成药水使用");
+    Check(potionBattle.Counter(Counter.GeneratedPotionStrategicCost) == 8,
+        "使用新药应计入对应档位的门槛");
+    Check(potionBattle.Counter(Counter.EntropicPotionMask) == 0, "使用后应清除来源标记");
+    Check(potionBattle.Enemies[0].Creature.CurrentHp < enemyHp, "混沌药水生成的新药效果应正常结算");
+    Check(Registry.TryPotion("FAIRY_IN_A_BOTTLE", out ushort fairy), "缺少瓶中精灵");
+    Battle revived = NewBattle();
+    revived.Flags |= BattleFlags.PlayerHooksActive;
+    revived.Player.CurrentHp = 1;
+    revived.PotionSlotCount = 1;
+    Check(Kernel.TryProcurePotion(ref revived, rules, fairy, fromEntropicBrew: true), "应能生成瓶中精灵");
+    Exec lethal = new(ref revived, rules, default);
+    Kernel.Damage(ref lethal, [Limits.PlayerOwner], 10, ValueProps.Unblockable | ValueProps.Unpowered,
+        Limits.FirstEnemyOwner, hasCardSource: false, default);
+    Check(revived.Player.IsAlive && revived.Potions[0] == 0
+        && revived.Counter(Counter.EntropicPotionMask) == 0
+        && revived.Counter(Counter.AutomaticPotionUseCount) == 1
+        && revived.Counter(Counter.GeneratedPotionStrategicCost) == (8 << 16),
+        "混沌药水生成的瓶中精灵触发时只计入自动消耗");
+
+    // Generated potions must retain their origin bit beyond the old five-slot boundary.
     Battle wide = NewBattle();
     wide.PotionSlotCount = Limits.PotionSlots;
     for (int slot = 0; slot < Limits.PotionSlots; slot++)
-        Check(Kernel.TryProcurePotion(ref wide, rules, fire, freeFromEntropic: true),
-            $"应能向第 {slot + 1} 槽放入免费药水");
-    Check(wide.Counter(Counter.EntropicFreePotionMask) == (1 << Limits.PotionSlots) - 1,
-        "所有12个免费槽位均应保留");
+        Check(Kernel.TryProcurePotion(ref wide, rules, fire, fromEntropicBrew: true),
+            $"应能向第 {slot + 1} 槽放入混沌药水生成的新药");
+    Check(wide.Counter(Counter.EntropicPotionMask) == (1 << Limits.PotionSlots) - 1,
+        "所有12 个槽位的来源标记均应保留");
     Battle decoded = BattleCodec.Decode(BattleCodec.Encode(wide, rules.Relics), out _);
     Check(Fingerprint.Equal(wide, decoded), "12槽状态应可无损编解码");
     for (int slot = 5; slot < Limits.PotionSlots; slot++)
@@ -1240,10 +1257,10 @@ static void CheckMbKernel(Rules battleRules)
         Kernel.Step(ref child, PlayerAction.UsePotion(slot, Limits.FirstEnemyOwner), rules, out _);
         Check(child.Potions[slot] == 0 && child.Enemies[0].Creature.CurrentHp < beforeHp,
             $"第 {slot + 1} 槽药水应正常使用");
-        Check(child.Counter(Counter.EntropicFreePotionMask)
+        Check(child.Counter(Counter.EntropicPotionMask)
                 == (((1 << Limits.PotionSlots) - 1) & ~(1 << slot))
-            && child.Counter(Counter.GeneratedPotionStrategicCost) == 0,
-            $"第 {slot + 1} 槽应只清除自己的免费位");
+            && child.Counter(Counter.GeneratedPotionStrategicCost) == 8,
+            $"第 {slot + 1} 槽应只清除自己的来源标记");
     }
 
 }
@@ -1255,13 +1272,19 @@ static Rules MbPotionRules(bool startWithFire = false)
     Check(Registry.TryPotion("FIRE_POTION", out ushort fire), "缺少 FIRE_POTION");
     builder.SetPotion(brew, new PotionStats
     {
-        Target = TargetType.Self, Rarity = PotionRarity.Rare, StrategicCost = 0,
+        Target = TargetType.Self, Rarity = PotionRarity.Rare, StrategicCost = 1, EntropicOutputCost = 1,
         Vars = [], VarProps = [],
     });
     builder.SetPotion(fire, new PotionStats
     {
-        Target = TargetType.AnyEnemy, Rarity = PotionRarity.Common, StrategicCost = 9,
+        Target = TargetType.AnyEnemy, Rarity = PotionRarity.Common, StrategicCost = 9, EntropicOutputCost = 8,
         Vars = [20m], VarProps = [ValueProps.None],
+    });
+    Check(Registry.TryPotion("FAIRY_IN_A_BOTTLE", out ushort fairy), "缺少瓶中精灵");
+    builder.SetPotion(fairy, new PotionStats
+    {
+        Target = TargetType.Self, Rarity = PotionRarity.Rare, StrategicCost = 20, EntropicOutputCost = 8,
+        Vars = [], VarProps = [],
     });
     builder.SetPotionPool([fire]);
     builder.SetOutOfCombatPotionPool([fire]);

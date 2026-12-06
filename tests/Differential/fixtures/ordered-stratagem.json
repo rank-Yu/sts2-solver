@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "characterId": "IRONCLAD",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "ORDER",
+  "initialPlayerMaxHp": 500,
+  "initialPlayerHp": 500,
+  "initialEnemyMaxHps": [
+    400,
+    400
+  ],
+  "initialEnemyCurrentHps": [
+    400,
+    400
+  ],
+  "clearPlayerPiles": true,
+  "clearPlayerHand": true,
+  "clearRunDeck": true,
+  "clearAllPowers": true,
+  "cards": [
+    {
+      "cardId": "SHRUG_IT_OFF",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "STRIKE_IRONCLAD",
+      "pile": "Discard"
+    },
+    {
+      "cardId": "DEFEND_IRONCLAD",
+      "pile": "Discard"
+    },
+    {
+      "cardId": "BASH",
+      "pile": "Discard"
+    },
+    {
+      "cardId": "IRON_WAVE",
+      "pile": "Discard"
+    }
+  ],
+  "scenarioId": "ordered-stratagem",
+  "powers": [
+    {
+      "powerId": "STRATAGEM_POWER",
+      "target": "Player",
+      "amount": 2
+    }
+  ]
+}

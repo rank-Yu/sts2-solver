@@ -972,6 +972,8 @@ internal sealed partial class BeamSolver
                         optionCards, selections[..count], this);
                 }
             }
+            Span<ulong> orderedRanks = stackalloc ulong[request.OrderMatters ? MaxChoiceBranches : 0];
+            count = ChoiceEnumerator.AddOrders(request, selections, count, orderedRanks, out int canonical);
             bool captureFetchedPowers = allowFetchedPowerCommit && primaryEffect is null
                 && request.Timing == ChoiceTiming.Action
                 && _solver.IsPrimaryMoveToHandAction(in parent, action)
@@ -1045,7 +1047,9 @@ internal sealed partial class BeamSolver
                     EmitBranchDrop("Action.Choices");
                     continue;
                 }
-                PlayerAction withChoice = action.WithChoice(selections[index]);
+                PlayerAction withChoice = index < canonical
+                    ? action.WithChoice(selections[index])
+                    : action.WithChoice(orderedRanks[index - canonical], ordered: true);
                 ExpandAction(in parent, fetchedParent, parentNodeKey, parentDepth, parentFacts,
                     parentRank, parentScore, hasParentCommitment, parentCommitment,
                     parentBrightestFlameSpent, in parentProgress, in parentEnemyHighs, withChoice,

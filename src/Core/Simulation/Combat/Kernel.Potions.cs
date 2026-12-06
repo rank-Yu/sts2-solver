@@ -39,27 +39,7 @@ public static partial class Kernel
         if (stored == 0)
             throw new InvalidOperationException($"药水槽位 {action.PotionSlot} 为空。");
         PotionDef def = Registry.Potion((ushort)(stored - 1));
-        // SimulatedCombatState.ConsumePotion: a freeFromEntropic slot records a zero strategic cost and
-        // clears its free flag. The root-slot diff cannot see generated potions, so the scorer adds the
-        // generated-use counter; this explicit use is one of them.
-        int freeMask = x.B.Counter(Counter.EntropicFreePotionMask);
-        int slotBit = 1 << action.PotionSlot;
-        bool freeFromEntropic = (freeMask & slotBit) != 0;
-        if (freeFromEntropic)
-            x.B.SetCounter(Counter.EntropicFreePotionMask, freeMask & ~slotBit);
-        // SimulatedCombatState.PotionUses records every use; a potion that is not the root potion of
-        // this slot was generated in combat and its use is invisible to the root-slot diff.
-        if (!x.B.HoldsOriginalPotion(action.PotionSlot, x.R.RootPotion(action.PotionSlot)))
-        {
-            x.B.AddCounter(Counter.GeneratedPotionUseCount, 1);
-            RecordGeneratedPotionStrategicCost(ref x.B,
-                freeFromEntropic ? 0 : x.R.Potion(def.Id).StrategicCost, automatic: false);
-        }
-
-        // Prepare: ConsumePotion (the slot empties; the use record only feeds search scoring), then
-        // BeforePotionUsed, which has no supported listeners yet.
-        x.B.SameTypeRefillMask &= (ushort)~slotBit;
-        x.B.Potions[action.PotionSlot] = 0;
+        ConsumePotionSlot(ref x, action.PotionSlot, automatic: false);
         x.Target = action.Target;
         x.Card = default;
         x.Stats = null;
@@ -104,12 +84,29 @@ public static partial class Kernel
         AdvanceForcedTurnEnds(ref x);
     }
 
+    /// <summary>Record the cost of a generated bottle before clearing its slot and origin.</summary>
+    public static void ConsumePotionSlot(ref Exec x, int slot, bool automatic)
+    {
+        int bit = 1 << slot;
+        int fromBrew = x.B.Counter(Counter.EntropicPotionMask);
+        if (!x.B.HoldsOriginalPotion(slot, x.R.RootPotion(slot)))
+        {
+            PotionStats potion = x.R.Potion((ushort)(x.B.Potions[slot] - 1));
+            int cost = (fromBrew & bit) != 0 ? potion.EntropicOutputCost : potion.StrategicCost;
+            x.B.AddCounter(Counter.GeneratedPotionUseCount, 1);
+            RecordGeneratedPotionStrategicCost(ref x.B, cost, automatic);
+        }
+        x.B.SetCounter(Counter.EntropicPotionMask, fromBrew & ~bit);
+        x.B.SameTypeRefillMask &= (ushort)~bit;
+        x.B.Potions[slot] = 0;
+    }
+
     /// <summary>
     /// Accumulates the packed strategic cost of generated potion uses
     /// (<see cref="Counter.GeneratedPotionStrategicCost"/>): low 16 bits explicit, high 16 bits
-    /// automatic. Free-from-Entropic uses pass zero.
+    /// automatic.
     /// </summary>
-    public static void RecordGeneratedPotionStrategicCost(ref Battle battle, int cost, bool automatic)
+    private static void RecordGeneratedPotionStrategicCost(ref Battle battle, int cost, bool automatic)
     {
         if (cost < 0 || cost > 0xFFFF)
             throw new CapacityException("GeneratedPotionStrategicCost", 0xFFFF);
@@ -166,9 +163,9 @@ public static partial class Kernel
     }
 
     /// <summary>Procures a potion and runs the native AfterPotionProcured reactions.</summary>
-    public static bool TryProcurePotion(ref Exec x, ushort potionId, bool freeFromEntropic = false)
+    public static bool TryProcurePotion(ref Exec x, ushort potionId, bool fromEntropicBrew = false)
     {
-        if (!TryProcurePotion(ref x.B, x.R, potionId, freeFromEntropic))
+        if (!TryProcurePotion(ref x.B, x.R, potionId, fromEntropicBrew))
             return false;
         HookDispatch.AfterPotionProcured(ref x, potionId);
         return true;
@@ -180,14 +177,10 @@ public static partial class Kernel
     /// actual execution uses the Exec overload to dispatch <c>AfterPotionProcured</c>.
     /// </summary>
     public static bool TryProcurePotion(ref Battle battle, Rules rules, ushort potionId)
-        => TryProcurePotion(ref battle, rules, potionId, freeFromEntropic: false);
+        => TryProcurePotion(ref battle, rules, potionId, fromEntropicBrew: false);
 
-    /// <summary>
-    /// <see cref="TryProcurePotion(ref Battle, Rules, ushort)"/> with the native <c>freeFromEntropic</c>
-    /// flag: the slot is marked in <see cref="Counter.EntropicFreePotionMask"/> so a later use
-    /// records zero strategic cost.
-    /// </summary>
-    public static bool TryProcurePotion(ref Battle battle, Rules rules, ushort potionId, bool freeFromEntropic)
+    /// <summary>Marks a brew's output so consuming it uses the output threshold.</summary>
+    public static bool TryProcurePotion(ref Battle battle, Rules rules, ushort potionId, bool fromEntropicBrew)
     {
         for (int index = 0; index < rules.Relics.Count; index++)
         {
@@ -204,9 +197,9 @@ public static partial class Kernel
             battle.Potions[slot] = (ushort)(potionId + 1);
             if (battle.Potions[slot] == rules.RootPotion(slot))
                 battle.SameTypeRefillMask |= (ushort)(1 << slot);
-            if (freeFromEntropic)
-                battle.SetCounter(Counter.EntropicFreePotionMask,
-                    battle.Counter(Counter.EntropicFreePotionMask) | (1 << slot));
+            if (fromEntropicBrew)
+                battle.SetCounter(Counter.EntropicPotionMask,
+                    battle.Counter(Counter.EntropicPotionMask) | (1 << slot));
             return true;
         }
         return false;

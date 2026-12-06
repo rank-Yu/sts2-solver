@@ -229,17 +229,15 @@ public enum Counter : byte
     /// <summary>
     /// Packed strategic cost of generated potion uses: low 16 bits explicit uses, high 16 bits
     /// automatic uses. A refilled slot holds a generated bottle even if the potion type matches the original;
-    /// <c>freeFromEntropic</c> potions cost zero. The split keeps automatic uses out of
+    /// The split keeps automatic uses out of
     /// <c>ExplicitPotionStrategicCost</c> exactly as the root-slot diff does.
     /// </summary>
     GeneratedPotionStrategicCost,
 
     /// <summary>
-    /// Bit i set when potion slot i holds a potion procured with <c>freeFromEntropic: true</c>
-    /// (<c>SimulatedCombatState._freeEntropicPotions</c>). Consuming the slot clears the bit; a used
-    /// free potion contributes zero <c>PotionUsePolicy.StrategicHpCost</c>.
+    /// Bit i marks an unconsumed output of Entropic Brew in slot i.
     /// </summary>
-    EntropicFreePotionMask,
+    EntropicPotionMask,
 
     /// <summary>
     /// Stolen gold still held by a living thief (<c>SimulatedCombatState._outstandingStolenGold</c>):

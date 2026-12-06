@@ -185,6 +185,9 @@ internal static partial class CombatControllerChecks
                 case "turn_setup_fail":
                     await TurnSetupStopDropAsync(host, Check, Action, forcedFailure: true);
                     break;
+                case "turn_setup_resume_recalculate":
+                    await TurnSetupResumeRecalculateAsync(host, Check, Action);
+                    break;
                 case "turn_setup_stop_drive":
                     await TurnSetupStopDriveAsync(host, Check, Action);
                     break;
@@ -2233,6 +2236,37 @@ internal static partial class CombatControllerChecks
         check("no_setup_error", searched.ErrorCode == null, searched.ErrorCode);
     }
 
+    private static async Task TurnSetupResumeRecalculateAsync(NGame host, Check check, Action action)
+    {
+        await WaitSetupPageAsync(host);
+        await WaitSetupPlanAsync(host);
+        const string potion = "ENTROPIC_BREW";
+        PotionSlotUi slot = Snapshot().Strategy.Potions.Single(item => item.PotionId == potion);
+        check("disable_brew", CombatUiCommands.Instance.SetPotionDirective(slot.Slot, potion,
+            SolverPotionMode.Disabled));
+        check("change_threshold", CombatUiCommands.Instance.SetPotionThreshold(potion, 23));
+        await PressPanelButtonAsync(host, PanelButton.Search, "recalculate_setup");
+        await WaitSetupPlanAsync(host);
+        SearchCase request = CombatSessionController.LastSearchCaseForTest!;
+        ushort potionId = Sts2Solver.Simulation.Combat.Registry.TryPotion(potion, out ushort id) ? id : throw new InvalidDataException(potion);
+        check("recalculated_threshold", request.Rules.Potion(potionId).StrategicCost == 23);
+        check("recalculated_directive", request.Options.Potions.Strategy.Directives.Any(item =>
+            item.PotionId == potion && item.Slot == slot.Slot && item.Directive == PotionDirective.Disabled));
+        check("no_brew_action", !CombatSessionController.LastSearchRouteForTest.Any(step =>
+            step.Kind == Sts2Solver.Simulation.Combat.PlayerActionKind.UsePotion && step.PotionSlot == slot.Slot));
+        await PressPanelButtonAsync(host, PanelButton.Execute, "drive_setup");
+        await WaitAsync(host, _ => PlayerTurnSetupRuntime.TestBlockerActive, 600, "selection locked");
+        await PressPanelButtonAsync(host, PanelButton.Execute, "stop_setup");
+        check("surface_released", !PlayerTurnSetupRuntime.TestBlockerActive);
+        CombatControllerTestHooks.HoldTurnSetupDriverForTest = false;
+        int reused = Snapshot().ReusedTurns;
+        await PressPanelButtonAsync(host, PanelButton.Execute, "resume_setup");
+        await WaitAsync(host, state => state.ReusedTurns > reused, 2400, "recalculated route activated");
+        check("page_closed", !Snapshot().TurnSetupPageOpen);
+        check("no_error", Snapshot().ErrorCode == null);
+        action("resumed_recalculated_setup");
+    }
+
     private static async Task TurnSetupStopDriveAsync(NGame host, Check check, Action action)
     {
         check("mode_set", CombatSessionController.ArmRunForTest(), "full auto");
@@ -2555,10 +2589,6 @@ internal static partial class CombatControllerChecks
     /// Turn one uses the Blood Potion, so RecoveredHp is non-zero in the verified EndTurn
     /// boundary. Turn two's setup root, selected Play root and first deployment boundary must all
     /// carry the same value, and the predicted Start root must match the live import.
-    /// Request: <c>ts-a-toasty</c>, FullAuto takeover, <c>BLOOD_POTION</c> injected,
-    /// <c>initialPlayerHp=1</c> of 80, <c>enemyCurrentHp=120</c>. On the e527fdd3 baseline this
-    /// exact request passes with RecoveredHp=16; 40/80 (even with enemy 120) heals 0 on both the
-    /// baseline and this branch, so it is a route/config property, not a regression.
     /// </summary>
     private static async Task TurnSetupCarryAsync(NGame host, Check check, Action action)
     {
@@ -3879,6 +3909,7 @@ internal static partial class CombatControllerChecks
                     => $"{search.Options.Scorer!.RulesForCodec.PotionStrategicCost[potionId]}/" +
                         $"{search.Rules.Potion(potionId).StrategicCost}/" +
                         $"{Snapshot().Strategy.Potions.First(item => item.Slot == potion.Slot).Threshold}";
+                Sts2Solver.Simulation.Combat.Registry.TryPotion("SWIFT_POTION", out ushort swiftId);
                 int aggressive = free ? 0
                     : PotionThresholds.PresetValue(potion.PotionId, SearchPotionThresholdPreset.Aggressive);
                 check("potion_threshold_preset_cmd",
@@ -3887,7 +3918,9 @@ internal static partial class CombatControllerChecks
                 await NoSearchAsync("potion_threshold_preset_no_search");
                 SearchCase aggressiveCase = await SearchAsync("potion_threshold_aggressive");
                 check("potion_threshold_aggressive_request",
-                    Costs(aggressiveCase) == $"{aggressive}/{aggressive}/{aggressive}", Costs(aggressiveCase));
+                    Costs(aggressiveCase) == $"{aggressive}/{aggressive}/{aggressive}"
+                    && aggressiveCase.Rules.Potion(potionId).EntropicOutputCost == aggressive
+                    && aggressiveCase.Rules.Potion(swiftId).EntropicOutputCost == 6, Costs(aggressiveCase));
                 if (!free)
                 {
                     check("potion_threshold_cmd", CombatUiCommands.Instance.SetPotionThreshold(potion.PotionId, 23));
@@ -3898,6 +3931,8 @@ internal static partial class CombatControllerChecks
                         ReferenceEquals(CombatSessionController.RetainedPlanForTest?.Rules, thresholdCase.Rules),
                         "所选路线回放与搜索应使用同一份用药门槛");
                     check("potion_threshold_single_request", Costs(thresholdCase) == "23/23/23"
+                        && thresholdCase.Rules.Potion(potionId).EntropicOutputCost == PotionThresholds.Default(potion.PotionId)
+                        && thresholdCase.Rules.Potion(swiftId).EntropicOutputCost == 12
                         && Snapshot().Strategy.PotionThresholdsCustom, Costs(thresholdCase));
                 }
                 check("potion_threshold_reset_cmd",

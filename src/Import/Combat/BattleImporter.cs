@@ -247,7 +247,7 @@ public static partial class BattleImporter
             stolenGold += history.GoldStolenAfterMercDeath();
         battle.SetCounter(Counter.OutstandingStolenGold, stolenGold);
         battle.SetCounter(Counter.OutstandingStolenCards, stolenCards);
-        battle.SetCounter(Counter.EntropicFreePotionMask, 0);
+        battle.SetCounter(Counter.EntropicPotionMask, 0);
         // Growth counters start zero. The enum values are the existing engine's GrowthSource order.
         battle.SetCounter(Counter.GrowthRewardsHandOfGreedTheHunt, 0);
         battle.SetCounter(Counter.GrowthRewardsFeedRoyalties, 0);
@@ -967,8 +967,8 @@ public static partial class BattleImporter
             battle.Potions[slot] = (ushort)(id + 1);
         }
         // The simulator's PotionUses list starts empty at the captured root; pre-root uses belong to
-        // the fixed prefix and are not generated uses. Entropic free slots have no root projection.
-        battle.SetCounter(Counter.EntropicFreePotionMask, 0);
+        // the fixed prefix and are not generated uses. Entropic output slots have no root projection.
+        battle.SetCounter(Counter.EntropicPotionMask, 0);
         battle.SetCounter(Counter.GeneratedPotionUseCount, 0);
         battle.SetCounter(Counter.GeneratedPotionStrategicCost, 0);
         _ = rules;

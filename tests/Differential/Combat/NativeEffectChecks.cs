@@ -202,7 +202,19 @@ internal static class NativeEffectChecks
                     _ => throw new InvalidDataException($"Unknown effect command: {command}"),
                 };
                 for (int index = fields[0] == "end" ? 1 : 3; index < fields.Length; index++)
-                    action = action.WithChoice(ulong.Parse(fields[index], CultureInfo.InvariantCulture));
+                {
+                    if (!fields[index].Contains(','))
+                    {
+                        action = action.WithChoice(ulong.Parse(fields[index], CultureInfo.InvariantCulture));
+                        continue;
+                    }
+                    Battle partial = current;
+                    int[] order = fields[index].Split(',').Select(int.Parse).ToArray();
+                    if (Kernel.Step(ref partial, action, rules, out ChoiceRequest choice) != StepResult.NeedsChoice
+                        || !choice.OrderMatters || !OrderedCardChoice.TryEncode(choice, order, out ulong rank))
+                        throw new InvalidDataException("Action has no matching ordered choice: " + command);
+                    action = action.WithChoice(rank, ordered: true);
+                }
                 Battle after = current;
                 if (Kernel.Step(ref after, action, rules, out _) != StepResult.Completed)
                     throw new InvalidDataException("Effect command needs more choices: " + command);

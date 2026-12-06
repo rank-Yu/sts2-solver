@@ -223,6 +223,68 @@ internal static class ChoiceEnumerator
         return written;
     }
 
+    // Keep the same subset beam and share its existing branch budget with alternate click orders.
+    // Masks remain available to routing and power retention; only the carried action uses the rank.
+    internal static int AddOrders(in ChoiceRequest request, Span<ulong> masks, int count,
+        Span<ulong> ranks, out int canonical)
+    {
+        canonical = count;
+        if (!request.OrderMatters)
+            return count;
+        Span<ulong> alternateMasks = stackalloc ulong[masks.Length];
+        Span<int> picks = stackalloc int[request.MaxCount];
+        int added = 0;
+        int limit = masks.Length - Math.Min(count, (masks.Length + 1) / 2);
+        for (int i = 0; i < count && added < limit; i++)
+        {
+            ulong subset = masks[i];
+            int size = 0;
+            for (ulong bits = subset; bits != 0; bits &= bits - 1)
+                picks[size++] = BitOperations.TrailingZeroCount(bits);
+            Span<int> order = picks[..size];
+            while (added < limit && NextPermutation(order))
+            {
+                // Within a fixed size the rank increases in lexicographic order.
+                if (!OrderedCardChoice.TryEncode(request, order, out ulong rank))
+                    break;
+                ranks[added] = rank;
+                alternateMasks[added++] = subset;
+            }
+        }
+        canonical = Math.Min(count, masks.Length - added);
+        alternateMasks[..added].CopyTo(masks[canonical..]);
+        return canonical + added;
+    }
+
+    private static bool NextPermutation(Span<int> items)
+    {
+        int pivot = items.Length - 2;
+        while (pivot >= 0 && items[pivot] >= items[pivot + 1])
+            pivot--;
+        if (pivot < 0)
+            return false;
+        int swap = items.Length - 1;
+        while (items[swap] <= items[pivot])
+            swap--;
+        (items[swap], items[pivot]) = (items[pivot], items[swap]);
+        items[(pivot + 1)..].Reverse();
+        return true;
+    }
+
+    internal static long CountWithOrder(in ChoiceRequest request, int cap)
+    {
+        if (!request.OrderMatters)
+            return Count(request, (long)cap);
+        long total = 0, permutations = 1;
+        for (int size = 0; size <= request.MaxCount; size++)
+        {
+            if (size >= request.MinCount)
+                total = Math.Min(cap, total + permutations);
+            permutations = Math.Min(cap, permutations * (request.OptionCount - size));
+        }
+        return total;
+    }
+
     private static bool Contains(scoped ReadOnlySpan<ulong> selections, ulong mask)
     {
         for (int index = 0; index < selections.Length; index++)

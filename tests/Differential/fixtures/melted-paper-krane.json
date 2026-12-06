@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "characterId": "SILENT",
+  "encounterId": "SHRINKER_BEETLE_WEAK",
+  "seed": "CRANE",
+  "ascension": 0,
+  "initialPlayerMaxHp": 500,
+  "initialPlayerHp": 500,
+  "clearPlayerPiles": true,
+  "clearPlayerHand": true,
+  "clearRunDeck": true,
+  "clearAllPowers": true,
+  "cards": [],
+  "powers": [
+    {
+      "powerId": "WEAK_POWER",
+      "target": "Enemy",
+      "amount": 5
+    }
+  ],
+  "relics": [
+    {
+      "relicId": "PAPER_KRANE",
+      "addWithoutObtainedEffects": true,
+      "booleanMembers": {
+        "IsWax": true,
+        "IsMelted": true
+      }
+    }
+  ],
+  "scenarioId": "melted-paper-krane"
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "hidden-daggers-nested-dampen",
+  "characterId": "SILENT",
+  "encounterId": "KNIGHTS_ELITE",
+  "seed": "DAGGERS",
+  "ascension": 10,
+  "actIndexForTest": 2,
+  "initialPlayerMaxHp": 500,
+  "initialPlayerHp": 500,
+  "initialPlayerEnergy": 3,
+  "initialEnemyCurrentHps": [
+    108,
+    97,
+    1
+  ],
+  "initialEnemyMoveIds": [
+    "RAM_MOVE",
+    "HEX",
+    "DAMPEN_MOVE"
+  ],
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "clearRunDeck": true,
+  "clearAllPowers": true,
+  "timeoutSeconds": 180,
+  "cards": [
+    {
+      "cardId": "HIDDEN_DAGGERS",
+      "pile": "Draw",
+      "upgradeLevels": 1
+    },
+    {
+      "cardId": "FLICK_FLACK",
+      "pile": "Draw",
+      "upgradeLevels": 0
+    },
+    {
+      "cardId": "DEFEND_SILENT",
+      "pile": "Draw",
+      "upgradeLevels": 0
+    }
+  ]
+}

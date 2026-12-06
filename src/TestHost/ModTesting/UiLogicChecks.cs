@@ -418,6 +418,8 @@ internal static class UiLogicChecks
     /// </summary>
     private static void PotionThresholdSettings()
     {
+        foreach (SearchPotionThresholdPreset preset in Enum.GetValues<SearchPotionThresholdPreset>())
+            Require(PotionThresholds.PresetValue("ENTROPIC_BREW", preset) == 1, "entropic_threshold");
         Require(PotionThresholds.Default("FIRE_POTION") == 8 && PotionThresholds.Default("CLARITY") == 10
             && PotionThresholds.Default("DUPLICATOR") == 12, "threshold_tiers");
         Require(PotionThresholds.PresetValue("FIRE_POTION", SearchPotionThresholdPreset.Conservative) == 12

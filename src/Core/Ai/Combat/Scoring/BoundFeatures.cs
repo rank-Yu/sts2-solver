@@ -443,7 +443,7 @@ internal sealed class BoundFeatures
                 if (!open)
                     break;
                 ushort id = Kernel.GenerateRandomPotionOutOfCombat(ref preview, rules);
-                if (!Kernel.TryProcurePotion(ref preview, rules, id, freeFromEntropic: true))
+                if (!Kernel.TryProcurePotion(ref preview, rules, id, fromEntropicBrew: true))
                     break;
                 if (_config.RegenPotion[id])
                     regen += Math.Max(0, _config.RegenPotionAmount[id]);

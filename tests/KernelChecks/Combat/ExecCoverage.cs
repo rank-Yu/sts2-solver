@@ -111,6 +111,7 @@ internal static class ExecCoverage
         nameof(Exec.R),
         "_choices",
         "_choiceCount",
+        "_orderedChoices",
     ];
 
     internal static string? Validate()

@@ -891,7 +891,7 @@ internal static class UiPanelChecks
                 ? SolverText.Get("ui.this_potion_has_no_selectable_use_policy")
                 : potion.ThresholdFixed
                     ? SolverText.Get("ui.potion_threshold_fixed")
-                    : SolverPotionStrategyPage.ThresholdTooltip();
+                    : SolverPotionStrategyPage.ThresholdTooltip(potionId);
             if (slot != potion.Slot || potionId != potion.PotionId || canAssign != potion.CanAssignPolicy
                 || disabled.ButtonPressed != off || disabled.Disabled != !potion.CanAssignPolicy
                 || disabled.Text != SolverText.Get("ui.disable")

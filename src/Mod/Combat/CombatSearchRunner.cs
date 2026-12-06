@@ -323,13 +323,11 @@ internal static class CombatSearchRunner
         {
             string status = outcome.FailureStatus.Length > 0 ? outcome.FailureStatus : "failed";
             string error = outcome.FailureError ?? "搜索没有返回路线";
-            return SetupFailed(in startRoot, setupCase, turn, tier, profile, threads,
-                "turn_setup_failed", $"search {status}: {error}");
+            return FailedAfterSearch($"search {status}: {error}");
         }
         if ((uint)beam.BestRootIndex >= (uint)searchCase.Battles.Length)
         {
-            return SetupFailed(in startRoot, setupCase, turn, tier, profile, threads,
-                "turn_setup_failed", $"最优根下标 {beam.BestRootIndex} 超出 {searchCase.Battles.Length}。");
+            return FailedAfterSearch($"最优根下标 {beam.BestRootIndex} 超出 {searchCase.Battles.Length}。");
         }
         PlannedChoice[] choices = searchCase.TurnSetupPlans![beam.BestRootIndex];
         ReplayedRoute route;
@@ -340,23 +338,19 @@ internal static class CombatSearchRunner
         }
         catch (InvalidDataException error)
         {
-            return SetupFailed(in startRoot, searchCase, turn, tier, profile, threads,
-                "turn_setup_failed", $"准备路线无法回放：{error.Message}");
+            return FailedAfterSearch($"准备路线无法回放：{error.Message}");
         }
         catch (InvalidOperationException error)
         {
-            return SetupFailed(in startRoot, searchCase, turn, tier, profile, threads,
-                "turn_setup_failed", $"准备路线无法回放：{error.Message}");
+            return FailedAfterSearch($"准备路线无法回放：{error.Message}");
         }
         catch (UnsupportedException error)
         {
-            return SetupFailed(in startRoot, searchCase, turn, tier, profile, threads,
-                "turn_setup_failed", $"准备路线含有尚未支持的效果：{error.Message}");
+            return FailedAfterSearch($"准备路线含有尚未支持的效果：{error.Message}");
         }
         catch (CapacityException error)
         {
-            return SetupFailed(in startRoot, searchCase, turn, tier, profile, threads,
-                "turn_setup_failed", $"准备路线回放超出容量：region={error.Region} {error.Message}");
+            return FailedAfterSearch($"准备路线回放超出容量：region={error.Region} {error.Message}");
         }
         tracker.Observe(in searchCase.Battles[beam.BestRootIndex]);
         CombatRoutePlan planResult = CombatRoutePlan.FromReplay(route, outcome.OnlyDeathRoutes,
@@ -376,10 +370,15 @@ internal static class CombatSearchRunner
             finalProgress, Environment.TickCount64, tier, profile, threads, [.. memberRuns],
             null, null)
         {
+            RequestPlan = plan,
             SetupStartRoot = startRoot,
             TurnSetupChoices = choices,
             SetupPlayStamp = playStamp,
         };
+
+        CombatSearchRun FailedAfterSearch(string detail)
+            => SetupFailed(in startRoot, searchCase, turn, tier, profile, threads,
+                "turn_setup_failed", detail, plan);
 
         async ValueTask<SearchMemberMeasurement> RunMember(SearchCase member, SearchStorage shared,
             CancellationToken memberToken)
@@ -419,13 +418,14 @@ internal static class CombatSearchRunner
 
     private static CombatSearchRun SetupFailed(in Battle startRoot, SearchCase? setupCase, int turn,
         SearchPerformanceTier tier, SearchPerformanceProfile profile, int threads, string code,
-        string detail)
+        string detail, SearchPlan? plan = null)
     {
         ModLog.Error($"[Sts2Solver] CONTROLLER_SEARCH_FAILED turn={turn} code={code} setup=true {detail}");
         CombatSearchResult outcome = new(CombatSearchStatus.Invalid, null, -1, 0, 0, [], detail);
         return new CombatSearchRun(in startRoot, setupCase, outcome, null, null, null, null,
             Environment.TickCount64, tier, profile, threads, [], code, detail)
         {
+            RequestPlan = plan,
             SetupStartRoot = startRoot,
             TurnSetupChoices = [],
             SetupPlayStamp = null,

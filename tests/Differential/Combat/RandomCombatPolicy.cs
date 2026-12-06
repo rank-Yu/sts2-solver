@@ -121,7 +121,8 @@ internal static class RandomCombatPolicy
             if (current.ChoiceCount >= Limits.MaxChoices)
                 throw new InvalidDataException("动作的选择数超过内核上限。");
             coverage.CountChoice(in request);
-            current = current.WithChoice(RandomSelection(in request, random));
+            ulong selection = RandomSelection(in request, random, out bool ordered);
+            current = current.WithChoice(selection, ordered);
         }
         throw new InvalidDataException("动作没有在最大选择深度内完成。");
     }
@@ -135,8 +136,9 @@ internal static class RandomCombatPolicy
         return state;
     }
 
-    private static ulong RandomSelection(in ChoiceRequest request, Random random)
+    private static ulong RandomSelection(in ChoiceRequest request, Random random, out bool ordered)
     {
+        ordered = false;
         int options = request.OptionCount;
         int min = Math.Min((int)request.MinCount, options);
         int max = Math.Min((int)request.MaxCount, options);
@@ -154,6 +156,13 @@ internal static class RandomCombatPolicy
             int swap = random.Next(index, options);
             (pool[index], pool[swap]) = (pool[swap], pool[index]);
             selection |= 1UL << pool[index];
+        }
+        if (request.UsesIndexSelection)
+            return (ulong)pool[0];
+        if (take >= 2 && request.OrderMatters && OrderedCardChoice.TryEncode(request, pool[..take], out ulong rank))
+        {
+            ordered = true;
+            return rank;
         }
         return selection;
     }

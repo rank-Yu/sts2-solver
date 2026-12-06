@@ -2,6 +2,18 @@ namespace Sts2Solver.Simulation.Combat;
 
 public static partial class Kernel
 {
+    private static void RestoreCallerCard(ref Exec x, in Card caller, CardStats? stats)
+    {
+        // A nested play can remove Dampen and upgrade the outer card still in Play.
+        if ((uint)x.PlayPosition < (uint)x.B.PlayCount && CurrentPlayCard(ref x).Id == caller.Id)
+        {
+            SyncCurrentPlayCard(ref x);
+            return;
+        }
+        x.Card = caller;
+        x.Stats = stats;
+    }
+
     /// <summary>
     /// Mirrors <c>CombatPredictionSimulator.AutoPlay</c> for a card that is in a combat pile. The
     /// card play itself reuses the manual pipeline (<see cref="PlayFromPlay"/>) so every hook, counter
@@ -92,8 +104,7 @@ public static partial class Kernel
         bool completed = !x.NeedsChoice;
         if (completed)
         {
-            x.Card = callerCard;
-            x.Stats = callerStats;
+            RestoreCallerCard(ref x, callerCard, callerStats);
             x.Target = callerTarget;
             x.CurrentPlayIsAutoPlay = callerAutoPlay;
             x.CurrentPlayIsHistoryCourseDupe = callerHistoryCourseDupe;
@@ -188,8 +199,7 @@ public static partial class Kernel
         bool completed = !x.NeedsChoice;
         if (completed)
         {
-            x.Card = callerCard;
-            x.Stats = callerStats;
+            RestoreCallerCard(ref x, callerCard, callerStats);
             x.Target = callerTarget;
             x.CurrentPlayIsAutoPlay = callerAutoPlay;
             x.CurrentPlayIsHistoryCourseDupe = callerHistoryCourseDupe;

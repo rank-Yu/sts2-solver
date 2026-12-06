@@ -32,7 +32,7 @@ internal sealed class LiveCombatTracker
         Counter.AutomaticPotionUseCount,
         Counter.GeneratedPotionUseCount,
         Counter.GeneratedPotionStrategicCost,
-        Counter.EntropicFreePotionMask,
+        Counter.EntropicPotionMask,
         Counter.VitalSparkNormalizedAmount,
         Counter.GrowthRewardsHandOfGreedTheHunt,
         Counter.GrowthRewardsFeedRoyalties,

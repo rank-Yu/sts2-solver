@@ -337,7 +337,7 @@ internal static class IncumbentAndLoopChecks
               (amber, PotionRarity.Rare), (regen, PotionRarity.Uncommon), (fruit, PotionRarity.Rare) })
             draft.SetPotion(id, new PotionStats
             {
-                Target = TargetType.Self, Rarity = rarity, StrategicCost = 0,
+                Target = TargetType.Self, Rarity = rarity, StrategicCost = 0, EntropicOutputCost = 0,
                 Vars = id == fruit ? [5m] : [], VarProps = id == fruit ? [ValueProps.None] : [],
             });
         draft.SetOutOfCombatPotionPool([blood, amber, regen, fruit]);
@@ -390,7 +390,7 @@ internal static class IncumbentAndLoopChecks
         {
             Target = TargetType.Self,
             Rarity = PotionRarity.Rare,
-            StrategicCost = 0,
+            StrategicCost = 0, EntropicOutputCost = 0,
             Vars = [5m],
             VarProps = [ValueProps.None],
         });
@@ -797,7 +797,7 @@ internal static class IncumbentAndLoopChecks
             string potionName = Registry.Potion(timingPotion).NativeId;
             builder.SetPotion(timingPotion, new PotionStats
             {
-                Target = TargetType.Self, Rarity = PotionRarity.Common, StrategicCost = 0,
+                Target = TargetType.Self, Rarity = PotionRarity.Common, StrategicCost = 0, EntropicOutputCost = 0,
                 Vars = potionName == "FYSH_OIL" ? [2m, 2m] : [2m],
                 VarProps = potionName == "FYSH_OIL" ? [ValueProps.None, ValueProps.None] : [ValueProps.None],
             });

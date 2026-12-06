@@ -100,8 +100,8 @@ public static class PrefixReplay
                         $"动作 {Describe(action)} 请求第 {choiceIndex + 1} 次选择 " +
                         $"({request.Effect}/{request.Source}/{request.OptionCount})，计划没有对应选择。");
                 }
-                ulong selection = MapChoice(trial, request, choices[choiceIndex], action);
-                carrying = carrying.WithChoice(selection);
+                ulong selection = MapChoice(trial, request, choices[choiceIndex], action, out bool ordered);
+                carrying = carrying.WithChoice(selection, ordered);
                 choiceIndex++;
             }
         }
@@ -250,8 +250,9 @@ public static class PrefixReplay
     }
 
     private static ulong MapChoice(in Battle battle, in ChoiceRequest request,
-        PrefixChoice choice, PrefixAction action)
+        PrefixChoice choice, PrefixAction action, out bool ordered)
     {
+        ordered = false;
         if (request.Effect != choice.Effect)
         {
             throw Reject(
@@ -259,9 +260,17 @@ public static class PrefixReplay
         }
         ulong selection = 0;
         int selected = 0;
+        Span<int> picks = stackalloc int[request.MaxCount];
         foreach (PrefixCardToken token in choice.Cards)
         {
             int index = FindOptionIndex(battle, request, choice, token, action);
+            if (request.UsesIndexSelection && choice.Cards.Count == 1)
+                return (ulong)index;
+            if (selected >= picks.Length)
+                throw Reject($"选择超出上限（{Describe(action)}）。");
+            if (selected > 0 && index < picks[selected - 1] && request.OrderMatters)
+                ordered = true;
+            picks[selected] = index;
             ulong bit = 1UL << index;
             if ((selection & bit) != 0)
                 throw Reject($"同一选项被选择两次：{token.CardId}（{Describe(action)}）。");
@@ -274,6 +283,8 @@ public static class PrefixReplay
                 $"选择 {selected} 张，请求要求 {request.MinCount}..{request.MaxCount} 张" +
                 $"（{Describe(action)}）。");
         }
+        if (ordered && !OrderedCardChoice.TryEncode(request, picks[..selected], out selection))
+            throw new CapacityException("Choice.OrderRank", 64);
         return selection;
     }
 

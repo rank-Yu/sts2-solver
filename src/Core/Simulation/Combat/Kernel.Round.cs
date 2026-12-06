@@ -909,7 +909,7 @@ public static partial class Kernel
     /// </param>
     public static StepResult PreparePlayerPlayPhase(ref Battle battle, Rules rules,
         ReadOnlySpan<ulong> choices, out ChoiceRequest request, bool takingExtraTurn = false,
-        bool setupChoicePauses = true)
+        bool setupChoicePauses = true, byte orderedChoices = 0)
     {
         if (!IsInProgress(battle))
             throw new InvalidOperationException("战斗已经结束，不能再准备玩家出牌阶段。");
@@ -921,6 +921,7 @@ public static partial class Kernel
         PlayerAction action = PlayerAction.EndTurn();
         foreach (ulong selection in choices)
             action = action.WithChoice(selection);
+        action.OrderedChoices = orderedChoices;
         Exec x = new(ref battle, rules, action);
         x.ChoiceTiming = ChoiceTiming.PlayerTurnStart;
         x.TakingExtraTurn = takingExtraTurn;

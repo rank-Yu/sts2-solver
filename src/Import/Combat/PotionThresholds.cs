@@ -2,6 +2,7 @@
 // at a62f1850 (MIT License, Copyright (c) 2026 Torch1230 and contributors), whose 18 / 14 / 9 HP become 12 / 10 /
 // 8: CombatSolver charged every potion after the dearest at half its cost, Sts2Solver charges each in full.
 // Token potions and Potion-shaped Rock refilled by Petrified Toad stay free, as there.
+using System.Collections.ObjectModel;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Potions;
@@ -11,7 +12,7 @@ using NativePotionRarity = MegaCrit.Sts2.Core.Entities.Potions.PotionRarity;
 
 namespace Sts2Solver.Import;
 
-/// <summary>The three 用药门槛 presets: every default threshold times 1.5, 1 or 0.5.</summary>
+/// <summary>The three 用药门槛 presets: scale ordinary potion thresholds by 1.5, 1 or 0.5.</summary>
 public enum SearchPotionThresholdPreset
 {
     Conservative,
@@ -21,7 +22,7 @@ public enum SearchPotionThresholdPreset
 
 /// <summary>
 /// 用药门槛: the HP a route has to save before it drinks a potion, which is the potion's strategic cost in
-/// route ordering. A preset scales the default of every potion type; the player can override single types.
+/// route ordering. A preset scales ordinary potion thresholds. Entropic Brew defaults to one in every preset.
 /// </summary>
 public static class PotionThresholds
 {
@@ -31,6 +32,7 @@ public static class PotionThresholds
     /// <summary>The balanced threshold of a potion type, before any preset or override.</summary>
     public static int Default(string nativeId) => nativeId switch
     {
+        "ENTROPIC_BREW" => 1,
         "GLOWWATER_POTION" or "SWIFT_POTION" or "GAMBLERS_BREW" or "DUPLICATOR"
             or "OROBIC_ACID" or "POT_OF_GHOULS" => 12,
         "DISTILLED_CHAOS" or "CLARITY" or "RADIANT_TINCTURE" or "CURE_ALL"
@@ -49,7 +51,7 @@ public static class PotionThresholds
 
     /// <summary>The threshold a preset gives a potion type when the player has not overridden it.</summary>
     public static int PresetValue(string nativeId, SearchPotionThresholdPreset preset)
-        => Scale(Default(nativeId), preset);
+        => nativeId == "ENTROPIC_BREW" ? Default(nativeId) : Scale(Default(nativeId), preset);
 
     /// <summary>
     /// True when the potion costs nothing whatever the settings say: a token potion, or Potion-shaped Rock
@@ -95,11 +97,17 @@ public static class PotionThresholds
         => Table(player, policy.PotionThresholdPreset, policy.PotionThresholdOverrides);
 
     /// <summary>
-    /// The rule table of one request: the combat's rules with every potion carrying the policy's threshold,
-    /// so potions generated during the search are priced like the ones in the belt.
+    /// Entropic Brew outputs follow the selected preset, or Balanced when any threshold is customized.
+    /// Other bottles keep their per-type thresholds.
     /// </summary>
     internal static Rules Apply(Rules rules, Player player, SearchPolicy policy)
-        => rules.WithPotionStrategicCosts(Table(player, policy));
+    {
+        int[] costs = Table(player, policy);
+        int[] outputCosts = policy.PotionThresholdOverrides.Count == 0
+            ? costs
+            : Table(player, SearchPotionThresholdPreset.Balanced, ReadOnlyDictionary<string, int>.Empty);
+        return rules.WithPotionStrategicCosts(costs, outputCosts);
+    }
 
     private static bool RenewsPotionShapedRock(Player player)
         => player.Relics.OfType<PetrifiedToad>().Any(static relic => !relic.IsMelted);

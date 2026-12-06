@@ -88,7 +88,7 @@ public sealed class VulnerablePower : PowerDef
 
 /// <summary>
 /// Native <c>WeakPower</c>: multiplies its owner's powered attacks by <c>DamageDecrease</c>.
-/// Paper Krane and Debilitate are rejected at admission until supported. Ticks at the end of the
+/// Paper Krane and Debilitate further reduce that multiplier. Ticks at the end of the
 /// enemy side (<c>TickDurations</c>) and skips the first player-side duration tick.
 /// </summary>
 [ContentId("WEAK_POWER")]
@@ -117,7 +117,7 @@ public sealed class WeakPower : PowerDef
             for (int index = 0; index < x.R.Relics.Count; index++)
             {
                 Relic relic = x.B.GetRelic(x.R, index);
-                if (relic.Id == paperKrane && (relic.Flags & RelicFlags.Melted) == 0)
+                if (relic.Id == paperKrane)
                 {
                     multiplier -= 0.15m;
                     break;

@@ -260,6 +260,9 @@ public sealed class PotionStats
     /// <summary><c>PotionUsePolicy.StrategicHpCost</c> of the canonical potion.</summary>
     public required int StrategicCost { get; init; }
 
+    /// <summary>Cost when this bottle was created by Entropic Brew.</summary>
+    public required int EntropicOutputCost { get; init; }
+
     public required decimal[] Vars { get; init; }
 
     /// <summary>Value props of each named variable (damage and block variables carry them; others are None).</summary>
@@ -302,23 +305,29 @@ public sealed class Rules
     /// A copy whose potions carry the request's strategic costs (the player's 用药门槛), indexed by potion
     /// id. Every other table is shared; a potion whose cost already matches keeps its entry.
     /// </summary>
-    public Rules WithPotionStrategicCosts(int[] costs)
+    public Rules WithPotionStrategicCosts(int[] costs, int[] outputCosts)
     {
         ArgumentNullException.ThrowIfNull(costs);
         if (costs.Length != _potions.Length)
             throw new ArgumentException($"药水成本表长度 {costs.Length} 与规则 {_potions.Length} 不一致。", nameof(costs));
+        if (outputCosts.Length != _potions.Length)
+            throw new ArgumentException("混沌药水产物成本表长度与药水规则不一致。", nameof(outputCosts));
         PotionStats?[] potions = (PotionStats?[])_potions.Clone();
         for (int id = 0; id < potions.Length; id++)
         {
-            if (potions[id] is not { } stats || stats.StrategicCost == costs[id])
+            if (potions[id] is not { } stats
+                || (stats.StrategicCost == costs[id] && stats.EntropicOutputCost == outputCosts[id]))
                 continue;
             if (costs[id] < 0)
                 throw new ArgumentOutOfRangeException(nameof(costs), $"药水 {id} 的成本为负：{costs[id]}");
+            if (outputCosts[id] < 0)
+                throw new ArgumentOutOfRangeException(nameof(outputCosts), $"混沌药水产物 {id} 的成本为负。");
             potions[id] = new PotionStats
             {
                 Target = stats.Target,
                 Rarity = stats.Rarity,
                 StrategicCost = costs[id],
+                EntropicOutputCost = outputCosts[id],
                 Vars = stats.Vars,
                 VarProps = stats.VarProps,
             };

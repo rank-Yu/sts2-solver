@@ -450,8 +450,7 @@ internal sealed class Scorer
         }
         int automaticPotionUseCount = battle.Counter(Counter.AutomaticPotionUseCount);
         // Generated potions never occupied a root slot, so the slot diff cannot see their use. The
-        // packed cost distinguishes explicit from automatic uses (Fairy in a Bottle); the free
-        // EntropicBrew uses carry zero.
+        // packed cost distinguishes explicit from automatic uses (Fairy in a Bottle).
         potionUseCount = checked(potionUseCount + battle.Counter(Counter.GeneratedPotionUseCount));
         int generatedCosts = battle.Counter(Counter.GeneratedPotionStrategicCost);
         int generatedExplicitCost = generatedCosts & 0xFFFF;

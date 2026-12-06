@@ -420,8 +420,13 @@ internal static class PlayerTurnSetupRuntime
             return ContinuationValidation.ReplayFailed;
         }
         Span<ulong> selections = stackalloc ulong[planned.Length];
+        byte orderedChoices = 0;
         for (int index = 0; index < planned.Length; index++)
+        {
             selections[index] = planned[index].Selection;
+            if (planned[index].Ordered)
+                orderedChoices |= (byte)(1 << index);
+        }
         try
         {
             for (int count = 0; count <= planned.Length; count++)
@@ -429,7 +434,7 @@ internal static class PlayerTurnSetupRuntime
                 Battle partial = default;
                 Battle.CopyPacked(in startRoot, ref partial);
                 StepResult step = Kernel.PreparePlayerPlayPhase(ref partial, rules,
-                    selections[..count], out ChoiceRequest request, takingExtraTurn);
+                    selections[..count], out ChoiceRequest request, takingExtraTurn, orderedChoices: orderedChoices);
                 if (count < planned.Length)
                 {
                     if (step != StepResult.NeedsChoice)
@@ -563,6 +568,7 @@ internal static class PlayerTurnSetupRuntime
         {
             Request = request,
             Selection = first.Selection,
+            Ordered = first.Ordered,
             Implicit = first.Implicit,
             PileOptions = first.PileOptions,
             SourceStart = first.SourceStart,
@@ -603,6 +609,11 @@ internal static class PlayerTurnSetupRuntime
     {
         if (_active is not { PageOpen: true, PlanReady: true, Driving: false, Result: not null } t)
             return false;
+        if (!t.Choices.IsVisibleChoicePending || t.Choices.LatestVisibleSequence != t.Choices.FirstVisibleSequence)
+        {
+            OnPlayerAdvanced(t);
+            return false;
+        }
         NGame? host = NGame.Instance;
         if (host == null)
             return false;
@@ -631,6 +642,7 @@ internal static class PlayerTurnSetupRuntime
         if (_active is not { Driving: true } t)
             return false;
         t.Driving = false;
+        t.DeployAfterSetup = false;
         t.Choices.StopDriving();
         CombatSessionController.OnTurnSetupDriveStopped();
         ModLog.Info($"[Sts2Solver] TURN_SETUP_DRIVE_STOP turn={t.Turn}");
@@ -654,13 +666,13 @@ internal static class PlayerTurnSetupRuntime
             _ = RecalculateFromContinuationAsync(t, t.EnumerationTask);
             return true;
         }
-        if (t.SearchStarted && t.Case != null)
+        if (t.Branches != null)
         {
             t.Result = null;
             t.PlanReady = false;
             t.Stopped = false;
             t.DeployAfterSetup = false;
-            return CombatSessionController.StartTurnSetupSearch(t.Case, t.StartRoot, t.Turn);
+            return CompileAndStartSearch(t, t.Branches, "manual");
         }
         return false;
     }
@@ -1179,6 +1191,13 @@ internal static class PlayerTurnSetupRuntime
             ModLog.Info($"[Sts2Solver] TURN_SETUP_SKIP reason=all_terminal turn={t.Turn} phase={phase}");
             return false;
         }
+        t.Branches = branches;
+        return CompileAndStartSearch(t, branches, phase);
+    }
+
+    private static bool CompileAndStartSearch(TurnSetupTransaction t, TurnSetupBranch[] branches,
+        string phase)
+    {
         if (!CombatSessionController.TryCompileTurnSetupCase(t.Combat, t.Player, t.Rules,
                 t.StartRoot, branches, out SearchCase? setupCase, out string compileDetail,
                 out bool fatalCompile))
@@ -1198,7 +1217,6 @@ internal static class PlayerTurnSetupRuntime
             }
             return false;
         }
-        t.Case = setupCase!;
         t.SearchStarted = true;
         t.Choices.RecordSearchStarted();
 #if STS2_SOLVER_TESTING
@@ -1207,7 +1225,7 @@ internal static class PlayerTurnSetupRuntime
 #endif
         ModLog.Info(
             $"[Sts2Solver] TURN_SETUP_SEARCH_START turn={t.Turn} phase={phase} " +
-            $"roots={branches.Length} dropped={enumeration.DroppedByBudget} " +
+            $"roots={branches.Length} " +
             "after_native_choice_visible=true");
         if (!CombatSessionController.StartTurnSetupSearch(setupCase!, t.StartRoot, t.Turn))
         {
@@ -1617,7 +1635,7 @@ internal static class PlayerTurnSetupRuntime
         internal bool SearchOnly { get; init; }
         internal Task SetupTask { get; set; } = Task.CompletedTask;
         internal Task<TurnSetupEnumeration>? EnumerationTask { get; set; }
-        internal SearchCase? Case { get; set; }
+        internal TurnSetupBranch[]? Branches { get; set; }
         internal CombatControllerResult? Result { get; set; }
         internal CombatControllerResult? ContinuationResult { get; set; } = continuationResult;
     }

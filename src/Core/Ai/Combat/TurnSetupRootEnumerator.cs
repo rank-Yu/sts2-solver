@@ -160,16 +160,16 @@ internal static class TurnSetupRootEnumerator
             }
         }
 
-        internal void Run() => Visit([]);
+        internal void Run() => Visit([], 0);
 
-        private void Visit(ulong[] selections)
+        private void Visit(ulong[] selections, byte orderedChoices)
         {
             if (_stopped || _unsupported != null)
                 return;
             Unsafe.SkipInit(out Battle partial);
             Battle.CopyPacked(in _start, ref partial);
             StepResult step = Kernel.PreparePlayerPlayPhase(ref partial, _rules, selections,
-                out ChoiceRequest request, _takingExtraTurn);
+                out ChoiceRequest request, _takingExtraTurn, orderedChoices: orderedChoices);
             if (step == StepResult.Completed)
             {
                 bool terminal = partial.Outcome != Outcome.None
@@ -189,24 +189,27 @@ internal static class TurnSetupRootEnumerator
                 _unsupported = TooManyChoicesReason;
                 return;
             }
-            long total = ChoiceEnumerator.Count(request, int.MaxValue);
+            long total = ChoiceEnumerator.CountWithOrder(request, int.MaxValue);
             if (total <= 0)
                 throw new InvalidDataException("回合准备的选择请求没有任何合法选择。");
             Span<ulong> buffer = stackalloc ulong[BeamSolver.MaxChoiceBranches];
             int written = ChoiceEnumerator.Enumerate(request, buffer);
+            Span<ulong> ranks = stackalloc ulong[request.OrderMatters ? buffer.Length : 0];
+            written = ChoiceEnumerator.AddOrders(request, buffer, written, ranks, out int canonical);
             if (written == 0)
                 throw new InvalidDataException("回合准备的选择请求没有枚举出选择。");
             // Selections beyond the shared per-choice bound are dropped before replay.
             AddDropped(total - written);
             for (int index = 0; index < written; index++)
             {
-                PlannedChoice choice = ReplayedRoute.CaptureChoice(in partial, request,
-                    buffer[index]);
+                bool ordered = index >= canonical;
+                ulong selection = ordered ? ranks[index - canonical] : buffer[index];
+                PlannedChoice choice = ReplayedRoute.CaptureChoice(in partial, request, selection, ordered);
                 _plan.Add(choice);
                 ulong[] next = new ulong[selections.Length + 1];
                 selections.CopyTo(next, 0);
-                next[^1] = buffer[index];
-                Visit(next);
+                next[^1] = selection;
+                Visit(next, ordered ? (byte)(orderedChoices | (1 << selections.Length)) : orderedChoices);
                 _plan.RemoveAt(_plan.Count - 1);
                 if (_stopped || _unsupported != null)
                 {

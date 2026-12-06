@@ -122,8 +122,29 @@ internal static partial class CombatControllerChecks
             {
                 NPlayerHand.Instance!.PeekButton.SetPeeking(true);
                 check("peek_input_gate_enabled", NPlayerHand.Instance.PeekButton.IsPeeking);
+                Task<NativeChoiceSurfaceLock> waiting = NativeChoiceSurface.WaitAndLockAsync(host, request,
+                    CancellationToken.None);
+                await Frames(host, 3);
+                check("peek_pauses_execution", !waiting.IsCompleted);
+                var budget = new NativeChoiceSurfaceWaitBudget(0);
+                check("inspection_does_not_expire", !budget.IsExpired(
+                    NativeChoiceSurface.GetState(request.Surface, out _), 0)
+                    && !budget.IsExpired(NativeChoiceSurfaceState.Missing, 31_000)
+                    && budget.IsExpired(NativeChoiceSurfaceState.Missing, 61_000));
+                NPlayerHand.Instance.PeekButton.SetPeeking(false);
+                using NativeChoiceSurfaceLock locked = await waiting;
+                var map = MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.Instance!;
+                map.Open(isOpenedFromTopBar: true);
+                Task submit = NativeChoiceSurface.SelectAsync(host, locked, request,
+                    [request.Options[^1]], CancellationToken.None);
+                await Task.Delay(TimeSpan.FromSeconds(31));
+                check("map_keeps_locked_selection_pending", !submit.IsCompleted && !selection.IsCompleted);
+                map.Close(false);
+                await submit;
+                check("resumed_after_map", (await selection).Single() == request.Options[^1]);
             }
-            await SubmitHandoffAsync(host, request, check);
+            if (!peek)
+                await SubmitHandoffAsync(host, request, check);
             if (peek)
                 check("peek_input_gate_cleared", !NPlayerHand.Instance!.PeekButton.IsPeeking);
             // A late exit callback must preserve the completed manual selection.

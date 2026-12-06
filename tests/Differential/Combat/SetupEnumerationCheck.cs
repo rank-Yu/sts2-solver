@@ -697,12 +697,7 @@ internal static class SetupEnumerationCheck
         for (int choice = 0; choice < explicitChoices.Length; choice++)
         {
             PlannedChoice planned = explicitChoices[choice];
-            List<int> selected = new(planned.Request.OptionCount);
-            for (int option = 0; option < planned.Request.OptionCount; option++)
-            {
-                if ((planned.Selection & (1UL << option)) != 0)
-                    selected.Add(option);
-            }
+            List<int> selected = [.. planned.SelectedIndexes()];
             if (selected.Count == 0 && planned.Request.MinCount > 0)
             {
                 throw new InvalidDataException(
@@ -753,15 +748,7 @@ internal static class SetupEnumerationCheck
         List<string> labels = new(branch.Choices.Length);
         foreach (PlannedChoice planned in branch.Choices)
         {
-            int selected = -1;
-            for (int option = 0; option < planned.Request.OptionCount; option++)
-            {
-                if ((planned.Selection & (1UL << option)) != 0)
-                {
-                    selected = option;
-                    break;
-                }
-            }
+            int selected = planned.SelectedIndexes().FirstOrDefault(-1);
             if (selected < 0)
             {
                 labels.Add($"{planned.Request.Effect}:skip");

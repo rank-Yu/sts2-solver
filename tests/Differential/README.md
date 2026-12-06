@@ -456,3 +456,15 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 攻击命中触发灾厄或中毒时，额外伤害在滑溜消耗层数前结算：
 
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/on-hit-debuff-slippery.json play:0:2
+
+### 多选顺序、融化纸鹤和嵌套升级
+
+在上述原生效果检查命令中，按以下场景和动作对照原版。逗号分隔的下标表示玩家的点击顺序，从 0 起算。
+
+| 场景 | 动作 |
+| --- | --- |
+| `melted-paper-krane.json` | `end end end` |
+| `hidden-daggers-nested-dampen.json` | `end play:0:255:3` |
+| `ordered-sly-discard.json` | `play:0:255:1,0` |
+| `ordered-draw-to-hand.json` | `end:1,0` |
+| `ordered-stratagem.json` | `play:0:255:1,0` |

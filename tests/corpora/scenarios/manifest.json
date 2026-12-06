@@ -521,8 +521,8 @@
       "fixture": "ts-a-toasty",
       "request": {
         "initialPlayerHp": 1,
-        "initialPlayerMaxHp": 80,
-        "enemyCurrentHp": 120,
+        "initialPlayerMaxHp": 400,
+        "enemyCurrentHp": 26,
         "potions": [
           {
             "potionId": "BLOOD_POTION"
@@ -753,6 +753,7 @@
       "group": "turn-setup",
       "fixture": "ts-b-toolbox",
       "request": {
+        "encounterId": "TEST_SUBJECT_BOSS",
         "turnSetupTakeoverForTest": true,
         "settingsAutoSearchForTest": true,
         "timeoutSeconds": 900,
@@ -781,6 +782,17 @@
         "settingsAutoSearchForTest": true,
         "timeoutSeconds": 900,
         "enemyCurrentHp": 200
+      }
+    },
+    {
+      "id": "turn_setup_resume_recalculate",
+      "scenario": "turn_setup_resume_recalculate",
+      "group": "turn-setup",
+      "fixture": "bellows-opening-hand",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 120
       }
     },
     {

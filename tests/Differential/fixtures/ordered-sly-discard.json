@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "characterId": "SILENT",
+  "encounterId": "NIBBITS_NORMAL",
+  "seed": "ORDER",
+  "initialPlayerMaxHp": 500,
+  "initialPlayerHp": 500,
+  "initialEnemyMaxHps": [
+    400,
+    400
+  ],
+  "initialEnemyCurrentHps": [
+    400,
+    400
+  ],
+  "clearPlayerPiles": true,
+  "clearPlayerHand": true,
+  "clearRunDeck": true,
+  "clearAllPowers": true,
+  "cards": [
+    {
+      "cardId": "HIDDEN_DAGGERS",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "FLICK_FLACK",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "TACTICIAN",
+      "pile": "Hand"
+    },
+    {
+      "cardId": "DEFEND_SILENT",
+      "pile": "Hand"
+    }
+  ],
+  "scenarioId": "ordered-sly-discard"
+}

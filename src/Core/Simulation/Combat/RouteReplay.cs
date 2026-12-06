@@ -15,6 +15,7 @@ namespace Sts2Solver.Simulation.Combat;
 internal sealed class PlannedChoice
 {
     internal required ChoiceRequest Request { get; init; }
+    internal bool Ordered { get; init; }
     internal required ulong Selection { get; init; }
     internal required bool Implicit { get; init; }
     internal required Card[] PileOptions { get; init; }
@@ -27,6 +28,8 @@ internal sealed class PlannedChoice
 
     internal bool SelectsAll()
     {
+        if (Ordered)
+            return SelectedIndexes().SequenceEqual(Enumerable.Range(0, Request.OptionCount));
         if (Request.UsesIndexSelection)
             return false;
         if (Request.OptionCount == 0)
@@ -37,6 +40,14 @@ internal sealed class PlannedChoice
 
     internal IEnumerable<int> SelectedIndexes()
     {
+        if (Ordered)
+        {
+            int[] picks = new int[Request.MaxCount];
+            int count = OrderedCardChoice.Decode(Request, Selection, picks);
+            for (int i = 0; i < count; i++)
+                yield return picks[i];
+            yield break;
+        }
         if (Request.UsesIndexSelection)
         {
             if (Selection < Request.OptionCount)
@@ -124,7 +135,7 @@ internal sealed class ReplayedRoute
                         throw new InvalidDataException(
                             $"路线动作 {index} 携带了多余的选择 {prefix + 1}/{action.ChoiceCount}。");
                     }
-                    choices.Add(CaptureChoice(partial, request, action.Choices[prefix]));
+                    choices.Add(CaptureChoice(partial, request, action.Choices[prefix], action.IsOrdered(prefix)));
                 }
                 else
                 {
@@ -165,7 +176,7 @@ internal sealed class ReplayedRoute
     /// option cards are copied out of <paramref name="partial"/> because <see cref="ChoiceRequest"/>
     /// stores pile positions, not values. Shared by route replay and the turn-setup enumerator.
     /// </summary>
-    internal static PlannedChoice CaptureChoice(in Battle partial, ChoiceRequest request, ulong selection)
+    internal static PlannedChoice CaptureChoice(in Battle partial, ChoiceRequest request, ulong selection, bool ordered = false)
     {
         Card[] generated = [];
         if (request.OptionsAreGenerated)
@@ -188,7 +199,8 @@ internal sealed class ReplayedRoute
         {
             Request = request,
             Selection = selection,
-            Implicit = IsImplicit(request, selection),
+            Ordered = ordered,
+            Implicit = !ordered && IsImplicit(request, selection),
             PileOptions = pile,
             SourceStart = request.SourceIsNone ? 0 : Piles.Start(partial, request.Source),
             GeneratedOptions = generated,

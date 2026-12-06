@@ -182,10 +182,12 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
     };
 
     /// <summary>The threshold box's hover text, naming the revive relic and potion in the game's language.</summary>
-    internal static string ThresholdTooltip()
-        => SolverText.Format("ui.potion_threshold_tooltip",
-            CombatDisplayNames.RelicTitle("LIZARD_TAIL"),
-            CombatDisplayNames.PotionTitle("FAIRY_IN_A_BOTTLE"));
+    internal static string ThresholdTooltip(string potionId)
+        => potionId == "ENTROPIC_BREW"
+            ? SolverText.Get("ui.entropic_threshold_tooltip")
+            : SolverText.Format("ui.potion_threshold_tooltip",
+                CombatDisplayNames.RelicTitle("LIZARD_TAIL"),
+                CombatDisplayNames.PotionTitle("FAIRY_IN_A_BOTTLE"));
 
     /// <summary>
     /// One preset button. The three share the row equally; the lit one has an accent border and accent
@@ -280,7 +282,7 @@ internal sealed partial class SolverPotionStrategyPage : VBoxContainer, ISolverS
             ? SolverText.Get("ui.this_potion_has_no_selectable_use_policy")
             : potion.ThresholdFixed
                 ? SolverText.Get("ui.potion_threshold_fixed")
-                : ThresholdTooltip();
+                : ThresholdTooltip(potion.PotionId);
         box.TooltipText = tooltip;
         edit.TooltipText = tooltip;
         row.AddChild(box);

@@ -16,7 +16,7 @@ internal static partial class CombatSessionController
     private readonly record struct RouteObservation(
         CombatControllerResult? Source, bool Playable, bool ActionsIdle, int Turn, uint Potions);
 
-    private sealed record RouteSelection(NativeChoiceRequest Request, CardModel[] Cards);
+    private sealed record RouteSelection(NativeChoiceRequest Request, CardModel[] Cards, bool OrderMatters);
 
     private static ActionExecutor? _routeExecutor;
     private static RouteObservation _routeObservation;
@@ -280,7 +280,7 @@ internal static partial class CombatSessionController
             return;
         }
         _manualRouteChoiceIndex++;
-        _manualRouteSelection = new RouteSelection(request, cards);
+        _manualRouteSelection = new RouteSelection(request, cards, choice.Request.OrderMatters);
     }
 
     private static bool SelectedAsPlanned(RouteSelection selection)
@@ -290,7 +290,8 @@ internal static partial class CombatSessionController
                 ? selection.Cards.Length == 0
                 : selection.Cards.Length == 1 && ReferenceEquals(one.Result, selection.Cards[0]),
             Task<IEnumerable<CardModel>> { IsCompletedSuccessfully: true } many =>
-                new HashSet<CardModel>(selection.Cards, ReferenceEqualityComparer.Instance).SetEquals(many.Result),
+                selection.OrderMatters ? selection.Cards.SequenceEqual(many.Result, ReferenceEqualityComparer.Instance)
+                : new HashSet<CardModel>(selection.Cards, ReferenceEqualityComparer.Instance).SetEquals(many.Result),
             _ => false,
         };
 

@@ -23,6 +23,8 @@ using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
+using MegaCrit.Sts2.Core.Nodes.Screens.Capstones;
+using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using Sts2Solver.Simulation.Combat;
 using STS2RitsuLib.Patching.Models;
 
@@ -265,17 +267,12 @@ internal sealed class NativeChoiceSession : IDisposable
         new UnboundedChannelOptions { SingleReader = true, SingleWriter = true });
     private readonly TaskCompletionSource<NativeChoiceRequest> _firstVisibleRequest = new(
         TaskCreationOptions.RunContinuationsAsynchronously);
-    private readonly TaskCompletionSource _allPlansConsumed = new(
-        TaskCreationOptions.RunContinuationsAsynchronously);
     private readonly HashSet<long> _visibleTraceSequences = [];
     private readonly List<NativeChoiceRequest> _implicitRequests = [];
     private NativeChoiceSurfaceLock? _surfaceLock;
     private CancellationTokenSource? _driverCancellation;
-    private IReadOnlyList<PlannedChoice>? _plans;
+    private int _nextPlan;
     private Task? _driver;
-#if STS2_SOLVER_TESTING
-    private TaskCompletionSource? _testDriveGate;
-#endif
     private bool _producerCompleted;
     private bool _detached;
     private bool _disposed;
@@ -434,17 +431,10 @@ internal sealed class NativeChoiceSession : IDisposable
     internal void SetPlanAndStartDriving(NGame host, IReadOnlyList<PlannedChoice> plans,
         CancellationToken token)
     {
-        if (_plans != null)
-            throw new InvalidOperationException($"原生选牌会话 {Owner} 已经安装计划。");
-        _plans = plans;
-        if (plans.Count == 0)
-            _allPlansConsumed.TrySetResult();
-#if STS2_SOLVER_TESTING
-        if (CombatControllerTestHooks.HoldTurnSetupDriverForTest)
-            _testDriveGate = new(TaskCreationOptions.RunContinuationsAsynchronously);
-#endif
+        Task? previous = _driver;
+        _driverCancellation?.Dispose();
         _driverCancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
-        _driver = DriveAsync(host, _driverCancellation.Token);
+        _driver = DriveAsync(host, plans, previous, _driverCancellation.Token);
     }
 
     internal void StopDriving()
@@ -517,41 +507,39 @@ internal sealed class NativeChoiceSession : IDisposable
 #endif
     }
 
-    private async Task DriveAsync(NGame host, CancellationToken token)
+    private async Task DriveAsync(NGame host, IReadOnlyList<PlannedChoice> plans,
+        Task? previous, CancellationToken token)
     {
-#if STS2_SOLVER_TESTING
-        if (_testDriveGate is { } gate)
-            await gate.Task.WaitAsync(token);
-#endif
-        IReadOnlyList<PlannedChoice> plans = _plans
-            ?? throw new InvalidOperationException($"原生选牌会话 {Owner} 缺少计划。");
-        int planIndex = 0;
-        await foreach (NativeChoiceRequest request in _requests.Reader.ReadAllAsync(token))
+        if (previous != null)
+            await previous.ConfigureAwait(ConfigureAwaitOptions.ContinueOnCapturedContext
+                | ConfigureAwaitOptions.SuppressThrowing);
+        // Keep an interrupted selection at the head until the native page accepts it.
+        while (await _requests.Reader.WaitToReadAsync(token) && _requests.Reader.TryPeek(out var request))
         {
+            token.ThrowIfCancellationRequested();
             if (request.LiveOptions.Count == 0
                 && request.MinSelect == 0
                 && request.MaxSelect == 0)
             {
-                bool consumedEmptyPlan = planIndex < plans.Count
-                    && !plans[planIndex].SelectedIndexes().Any();
+                bool consumedEmptyPlan = _nextPlan < plans.Count
+                    && !plans[_nextPlan].SelectedIndexes().Any();
                 if (consumedEmptyPlan)
-                    planIndex++;
+                    _nextPlan++;
                 ModLog.Info(
                     $"[Sts2Solver] NATIVE_CHOICE_NO_OP owner={Owner} sequence={request.Sequence} " +
                     $"surface={request.Surface} source={request.SourceId} " +
                     $"consumed_empty_plan={consumedEmptyPlan}");
                 NativeChoiceRuntime.RecordTrace(this, request, "NoOp");
-                if (planIndex == plans.Count)
-                    _allPlansConsumed.TrySetResult();
+                _requests.Reader.TryRead(out _);
                 continue;
             }
 
-            if (planIndex >= plans.Count)
+            if (_nextPlan >= plans.Count)
             {
                 throw new NativeChoicePlanNotRequestedException(
                     $"原生选牌会话 {Owner} 收到计划外选择：{request.SourceId}/{request.Surface}。");
             }
-            PlannedChoice plan = plans[planIndex];
+            PlannedChoice plan = plans[_nextPlan];
             IReadOnlyList<CardModel> selected;
             if (request.RequiresSurfaceNow)
             {
@@ -562,6 +550,10 @@ internal sealed class NativeChoiceSession : IDisposable
                 RecordVisibleOnce(request);
                 try
                 {
+#if STS2_SOLVER_TESTING
+                    if (CombatControllerTestHooks.HoldTurnSetupDriverForTest)
+                        await Task.Delay(Timeout.Infinite, token);
+#endif
                     selected = NativePlanMatcher.Resolve(plan, request, Player);
                     token.ThrowIfCancellationRequested();
                     await NativeChoiceSurface.SelectAsync(host, surfaceLock, request, selected, token);
@@ -585,17 +577,16 @@ internal sealed class NativeChoiceSession : IDisposable
                 $"surface={request.Surface} source={request.SourceId} " +
                 $"selected={string.Join(',', selected.Select(CardName))}");
             NativeChoiceRuntime.RecordTrace(this, request, "Selected");
-            planIndex++;
-            if (planIndex == plans.Count)
-                _allPlansConsumed.TrySetResult();
+            _nextPlan++;
+            _requests.Reader.TryRead(out _);
         }
 
-        while (planIndex < plans.Count && !plans[planIndex].SelectedIndexes().Any())
-            planIndex++;
-        if (planIndex != plans.Count)
+        while (_nextPlan < plans.Count && !plans[_nextPlan].SelectedIndexes().Any())
+            _nextPlan++;
+        if (_nextPlan != plans.Count)
         {
             throw new NativeChoicePlanNotRequestedException(
-                $"原生选牌会话 {Owner} 仍有 {plans.Count - planIndex} 个计划没有被游戏请求。");
+                $"原生选牌会话 {Owner} 仍有 {plans.Count - _nextPlan} 个计划没有被游戏请求。");
         }
     }
 
@@ -793,6 +784,21 @@ internal static class NativeChoiceSurface
         typeof(NChooseACardSelectionScreen), "_completionSource")
         ?? throw new MissingFieldException(typeof(NChooseACardSelectionScreen).FullName, "_completionSource");
 
+    // Map, capstone and peek detection follows CombatSolver src/Runtime/NativeChoiceRuntime.cs
+    // at daa2e321 (MIT, Copyright (c) 2026 Torch1230 and contributors).
+    private static readonly FieldInfo ChoosePeek = AccessTools.Field(typeof(NChooseACardSelectionScreen), "_peekButton");
+    private static readonly FieldInfo GridPeek = AccessTools.Field(typeof(NCardGridSelectionScreen), "_peekButton");
+
+    private static bool IsCovered(Node? surface)
+        => NMapScreen.Instance?.IsOpen == true || NCapstoneContainer.Instance?.InUse == true
+            || NModalContainer.Instance?.OpenModal != null || surface switch
+            {
+                NPlayerHand hand => hand.PeekButton?.IsPeeking == true,
+                NChooseACardSelectionScreen => (ChoosePeek.GetValue(surface) as NPeekButton)?.IsPeeking == true,
+                NCardGridSelectionScreen => (GridPeek.GetValue(surface) as NPeekButton)?.IsPeeking == true,
+                _ => false,
+            };
+
     internal static bool IsVisible(NativeChoiceSurfaceKind kind)
         => GetState(kind, out _) == NativeChoiceSurfaceState.ExpectedVisible;
 
@@ -800,6 +806,8 @@ internal static class NativeChoiceSurface
     {
         Node? overlayTop = NOverlayStack.Instance?.Peek() as Node;
         surface = FindSurface(kind);
+        if (IsCovered(surface))
+            return NativeChoiceSurfaceState.CoveredByOtherOverlay;
         bool isHand = kind is NativeChoiceSurfaceKind.Hand or NativeChoiceSurfaceKind.HandUpgrade;
         bool expectedVisible = surface is CanvasItem canvas
             && canvas.IsInsideTree()
@@ -889,6 +897,22 @@ internal static class NativeChoiceSurface
         await host.ToSignal(host.GetTree(), SceneTree.SignalName.ProcessFrame);
     }
 
+    private static async Task<long> WaitForInputAsync(NGame host, NativeChoiceRequest request,
+        Node surface, CancellationToken token)
+    {
+        long start = Environment.TickCount64;
+        while (true)
+        {
+            token.ThrowIfCancellationRequested();
+            var state = GetState(request.Surface, out Node? current);
+            if (state == NativeChoiceSurfaceState.ExpectedVisible && ReferenceEquals(surface, current))
+                return Environment.TickCount64 - start;
+            if (state != NativeChoiceSurfaceState.CoveredByOtherOverlay || !GodotObject.IsInstanceValid(surface))
+                throw new NativeChoiceSurfaceMismatchException("原生选牌页面在计划提交前发生变化。");
+            await host.ToSignal(host.GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+    }
+
     private static async Task SelectChooseCardAsync(NGame host, Node surface,
         NativeChoiceRequest request, IReadOnlyList<CardModel> selected, CancellationToken token)
     {
@@ -902,11 +926,7 @@ internal static class NativeChoiceSurface
         while (true)
         {
             token.ThrowIfCancellationRequested();
-            if (GetState(request.Surface, out Node? current) != NativeChoiceSurfaceState.ExpectedVisible
-                || !ReferenceEquals(current, screen))
-            {
-                throw new NativeChoiceSurfaceMismatchException("原生三选一页面在计划提交前发生变化。");
-            }
+            started += await WaitForInputAsync(host, request, screen, token);
             ulong openedAt = (ulong)ChooseCardOpenedTicksField.GetValue(screen)!;
             if (Time.GetTicksMsec() - openedAt > ChooseCardMinimumOpenMilliseconds)
                 break;
@@ -947,13 +967,13 @@ internal static class NativeChoiceSurface
         foreach (CardModel card in highlighted.ToArray())
         {
             token.ThrowIfCancellationRequested();
-            NGridCardHolder holder = await FindGridCardHolderAsync(host, grid, request, card, token);
+            NGridCardHolder holder = await FindGridCardHolderAsync(host, surface, grid, request, card, token);
             grid.EmitSignal(NCardGrid.SignalName.HolderPressed, holder);
         }
         foreach (CardModel card in selected)
         {
             token.ThrowIfCancellationRequested();
-            NGridCardHolder holder = await FindGridCardHolderAsync(host, grid, request, card, token);
+            NGridCardHolder holder = await FindGridCardHolderAsync(host, surface, grid, request, card, token);
             grid.EmitSignal(NCardGrid.SignalName.HolderPressed, holder);
             token.ThrowIfCancellationRequested();
             await WaitMillisecondsAsync(host, MultiSelectStepMilliseconds, token);
@@ -963,7 +983,7 @@ internal static class NativeChoiceSurface
             NConfirmButton confirm = surface.GetNode<NConfirmButton>("%Confirm");
             await WaitForConfirmationAsync(
                 host,
-                confirm,
+                confirm, request, surface,
                 () => surface.IsInsideTree()
                     && surface is CanvasItem canvas
                     && canvas.IsVisibleInTree(),
@@ -975,9 +995,10 @@ internal static class NativeChoiceSurface
         }
     }
 
-    private static async Task<NGridCardHolder> FindGridCardHolderAsync(NGame host, NCardGrid grid,
+    private static async Task<NGridCardHolder> FindGridCardHolderAsync(NGame host, Node surface, NCardGrid grid,
         NativeChoiceRequest request, CardModel card, CancellationToken token)
     {
+        await WaitForInputAsync(host, request, surface, token);
         NGridCardHolder? holder = grid.CurrentlyDisplayedCardHolders
             .FirstOrDefault(candidate => ReferenceEquals(candidate.CardModel, card));
         if (holder != null)
@@ -992,6 +1013,7 @@ internal static class NativeChoiceSurface
             grid.SetScrollPosition(Mathf.Lerp(top, bottom, step / (float)sweepSteps));
             grid.Call(NCardGrid.MethodName.AllocateCardHolders);
             await host.ToSignal(host.GetTree(), SceneTree.SignalName.ProcessFrame);
+            await WaitForInputAsync(host, request, surface, token);
             holder = grid.CurrentlyDisplayedCardHolders
                 .FirstOrDefault(candidate => ReferenceEquals(candidate.CardModel, card));
             if (holder != null)
@@ -1005,13 +1027,12 @@ internal static class NativeChoiceSurface
         NativeChoiceRequest request, IReadOnlyList<CardModel> selected, CancellationToken token)
     {
         NPlayerHand hand = (NPlayerHand)surface;
-        // Native OnHolderPressed ignores selection input while the battlefield is being peeked at.
-        hand.PeekButton.SetPeeking(false);
         var highlighted = (List<CardModel>)AccessTools.Field(typeof(NPlayerHand), "_selectedCards")
             .GetValue(hand)!;
         foreach (CardModel card in highlighted.ToArray())
         {
             token.ThrowIfCancellationRequested();
+            await WaitForInputAsync(host, request, surface, token);
             if (request.Surface == NativeChoiceSurfaceKind.HandUpgrade)
             {
                 hand.DeselectCard(NCard.Create(card)
@@ -1026,6 +1047,7 @@ internal static class NativeChoiceSurface
         foreach (CardModel card in selected)
         {
             token.ThrowIfCancellationRequested();
+            await WaitForInputAsync(host, request, surface, token);
             NCardHolder holder = hand.GetCardHolder(card)
                 ?? throw new NativeChoicePlanMismatchException(
                     $"原生手牌选择没有 {card.Id.Entry} 的卡牌节点。");
@@ -1042,7 +1064,7 @@ internal static class NativeChoiceSurface
         NConfirmButton confirm = hand.GetNode<NConfirmButton>("%SelectModeConfirmButton");
         await WaitForConfirmationAsync(
             host,
-            confirm,
+            confirm, request, surface,
             () => hand.IsInsideTree() && hand.IsInCardSelection,
             "原生手牌选择页面在确认前关闭，确认计划无法提交。",
             "原生手牌选择完成后确认按钮在 30 秒内仍不可用。",
@@ -1052,13 +1074,16 @@ internal static class NativeChoiceSurface
     }
 
     private static async Task WaitForConfirmationAsync(NGame host, NConfirmButton confirm,
+        NativeChoiceRequest request, Node surface,
         Func<bool> surfaceIsActive, string closedMessage, string timeoutMessage,
         CancellationToken token)
     {
         long deadline = Environment.TickCount64 + SurfaceTimeoutMilliseconds;
-        while (!confirm.IsEnabled)
+        while (true)
         {
-            token.ThrowIfCancellationRequested();
+            deadline += await WaitForInputAsync(host, request, surface, token);
+            if (confirm.IsEnabled)
+                return;
             if (!surfaceIsActive())
                 throw new NativeChoiceSurfaceMismatchException(closedMessage);
             if (Environment.TickCount64 >= deadline)
@@ -1108,6 +1133,7 @@ internal sealed class NativeChoiceSurfaceWaitBudget(long startedAt)
 {
     private long _lastObservedAt = startedAt;
     private long _missingMillisecondsRemaining = 30_000;
+    private NativeChoiceSurfaceState? _previousState;
 
     internal bool IsExpired(NativeChoiceSurfaceState state, long observedAt)
     {
@@ -1115,8 +1141,9 @@ internal sealed class NativeChoiceSurfaceWaitBudget(long startedAt)
             throw new ArgumentOutOfRangeException(nameof(observedAt));
         long elapsed = observedAt - _lastObservedAt;
         _lastObservedAt = observedAt;
-        if (state == NativeChoiceSurfaceState.Missing)
+        if ((_previousState ?? state) == NativeChoiceSurfaceState.Missing)
             _missingMillisecondsRemaining -= elapsed;
+        _previousState = state;
         return _missingMillisecondsRemaining <= 0;
     }
 }

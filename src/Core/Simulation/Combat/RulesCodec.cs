@@ -21,7 +21,11 @@ public static class RulesCodec
         {
             writer.Write(Magic);
             writer.Write(Codec.FormatVersion);
-            writer.Write(EncodedFieldCount);
+            // A custom threshold can give the same potion two prices. Record a separate column
+            // only then, so a consumer that expects one price rejects the extra field.
+            bool separateOutputCosts = Array.Exists(rules.PotionTable,
+                potion => potion != null && potion.StrategicCost != potion.EntropicOutputCost);
+            writer.Write(separateOutputCosts ? EncodedFieldCount + 1 : EncodedFieldCount);
 
             // 1: cards[id][upgrade]
             writer.Write(rules.CardTable.Length);
@@ -48,7 +52,7 @@ public static class RulesCodec
             {
                 writer.Write(rules.PotionTable[id] != null);
                 if (rules.PotionTable[id] is { } potion)
-                    WritePotion(writer, potion);
+                    WritePotion(writer, potion, separateOutputCosts);
             }
 
             // 4: relic variables
@@ -128,7 +132,8 @@ public static class RulesCodec
             if (version != Codec.FormatVersion)
                 throw new InvalidDataException($"Rules 格式版本 {version} 不受支持（当前 {Codec.FormatVersion}）。");
             int fields = reader.ReadInt32();
-            if (fields != EncodedFieldCount || fields != Rules.SchemaFieldCount)
+            bool separateOutputCosts = fields == EncodedFieldCount + 1;
+            if (!separateOutputCosts && fields != EncodedFieldCount)
                 throw new InvalidDataException(
                     $"Rules 字段数 {fields} 与编解码合同 {EncodedFieldCount}/{Rules.SchemaFieldCount} 不符。");
 
@@ -155,7 +160,7 @@ public static class RulesCodec
             for (int id = 0; id < potionCount; id++)
             {
                 if (Codec.ReadBool(reader))
-                    potions[id] = ReadPotion(reader);
+                    potions[id] = ReadPotion(reader, separateOutputCosts);
             }
 
             int relicCount = Codec.ReadCount(reader, 1 << 16, "遗物变量表");
@@ -281,22 +286,25 @@ public static class RulesCodec
             Vars = Codec.ReadDecimals(reader),
         };
 
-    private static void WritePotion(BinaryWriter writer, PotionStats potion)
+    private static void WritePotion(BinaryWriter writer, PotionStats potion, bool separateOutputCosts)
     {
         writer.Write((byte)potion.Target);
         writer.Write((byte)potion.Rarity);
         writer.Write(potion.StrategicCost);
+        if (separateOutputCosts)
+            writer.Write(potion.EntropicOutputCost);
         Codec.WriteDecimals(writer, potion.Vars);
         writer.Write(potion.VarProps.Length);
         for (int index = 0; index < potion.VarProps.Length; index++)
             writer.Write((byte)potion.VarProps[index]);
     }
 
-    private static PotionStats ReadPotion(BinaryReader reader)
+    private static PotionStats ReadPotion(BinaryReader reader, bool separateOutputCosts)
     {
         TargetType target = (TargetType)ReadByteEnum(reader, "药水目标");
         PotionRarity rarity = (PotionRarity)ReadByteEnum(reader, "药水稀有度");
         int cost = reader.ReadInt32();
+        int outputCost = separateOutputCosts ? reader.ReadInt32() : cost;
         decimal[] vars = Codec.ReadDecimals(reader);
         int propsCount = Codec.ReadCount(reader, 1 << 16, "药水变量属性");
         ValueProps[] props = new ValueProps[propsCount];
@@ -307,6 +315,7 @@ public static class RulesCodec
             Target = target,
             Rarity = rarity,
             StrategicCost = cost,
+            EntropicOutputCost = outputCost,
             Vars = vars,
             VarProps = props,
         };

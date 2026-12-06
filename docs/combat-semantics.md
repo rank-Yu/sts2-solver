@@ -286,7 +286,7 @@ AmbergrisPower 和 PaelsEye 能让玩家连续行动一回合，这时整个敌�
 
 需要玩家选择的效果（选牌、选项）不在内核里“猜”。内核遇到选择就停下，把选项告诉调用方；调用方枚举选项，把选择放进动作里，从父状态重新执行。所以一个动作连同它的所有选择，才是搜索里的一条边。
 
-- `PlayerAction` 最多携带 `Limits.MaxChoices`（当前 8）个选择，每个选择是“选项列表上的位集合”。`DecisionsDecisions` 的嵌套自动打出可能需要更多，超出时按 `CapacityException` 丢弃这个分支。选项列表由需要选择的效果按原引擎 `CardChoiceSupport.GetSpec` 的顺序生成（来源牌堆中满足条件的卡的位置）。
+- `PlayerAction` 最多携带 `Limits.MaxChoices`（当前 8）个选择，通常用 64 位表示选中了哪些选项。有序多选在动作头记录对应选择位，并用同一 64 位记录所选序列的排列编号。原版自动全选保持候选顺序。`DecisionsDecisions` 的嵌套自动打出可能需要更多，超出时按 `CapacityException` 丢弃这个分支。选项列表由需要选择的效果按原引擎 `CardChoiceSupport.GetSpec` 的顺序生成（来源牌堆中满足条件的卡的位置）。
 - 效果请求第 k 个选择而动作只提供了不到 k 个时，内核停止执行，返回 `NeedsChoice` 与选项规格（效果、时机、来源牌堆、选项的绝对位置、最少与最多数量；数量已按选项数截断，与 `BuildChoices` 一致）。调用方丢弃这个半成品状态，枚举选项后从父状态重新执行同一动作。
 - 卡牌自己的选择在 `CardDef.OwnChoice` 中，位于 `OnPlay` 之后、出牌收尾之前，对应原引擎的 `ResolveManualCardChoice` 阶段（`GetSpec` → `Apply` → `ApplyPostChoiceEffects`）。`Kernel.ChooseCards` 对应 `CardChoiceSupport.Spec`：没有选项时不建规格、不提问，选择后效果照常执行；`ChooseCardsInRange` 对应 `RangeSpec`：没有选项也提问。`BuildRequiredEmptyChoice` 列出的卡（烙印等）在没有选项时提一个空选择。
 - 选中的卡按选择顺序结算（与令牌顺序一致）。字节相同的卡在不同位置并不等价（拿走哪一张会改变中间卡的顺序），所以内核按"值 + 第几张相同的卡"定位选中的卡，对应原引擎令牌的 `SourceOccurrence`；结算过程中有 Hook 介入时每张卡重新定位。`Kernel.TransformSelectedTo` 对应 `CardChoiceResolution.TransformSelectedCards`（Charge/Guards/Begone 的固定 Minion 替换），同样按值与同值序号重定位；`Duplicate`（HeirloomHammer 的 `CreateClone` 复制）与 `AutoPlayRepeated`（DecisionsDecisions）在卡定义内按同一位置规则结算。

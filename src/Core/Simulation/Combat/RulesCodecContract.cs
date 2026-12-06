@@ -88,7 +88,8 @@ public static class RulesCodecContract
         if (card.Type != CardType.Attack || card.EnergyCost != 1 || card.Vars[0] != 6.5m)
             throw new InvalidOperationException("Rules K0 解码后的卡牌数值不符。");
         PotionStats potion = rules.Potion(1);
-        if (potion.StrategicCost != 1 || potion.Vars[0] != 2.5m || potion.VarProps[0] != ValueProps.Unblockable)
+        if (potion.StrategicCost != 1 || potion.EntropicOutputCost != 8
+            || potion.Vars[0] != 2.5m || potion.VarProps[0] != ValueProps.Unblockable)
             throw new InvalidOperationException("Rules K0 解码后的药水数值不符。");
         if (!rules.PowerRecordsDeathHistoryRisk(1) || rules.PowerVar(0, 0) != 1.25m
             || rules.RelicVar(1, 0) != 4.75m)
@@ -165,6 +166,7 @@ public static class RulesCodecContract
                 Target = TargetType.Self,
                 Rarity = PotionRarity.Uncommon,
                 StrategicCost = PotionCost,
+                EntropicOutputCost = 8,
                 Vars = [2.5m],
                 VarProps = [ValueProps.Unblockable],
             };

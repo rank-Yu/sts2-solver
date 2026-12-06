@@ -821,6 +821,8 @@ public static partial class RulesCompiler
                 _ => ValueProps.None,
             };
         }
+        int defaultCost = PotionThresholds.IsFree(canonical.Id.Entry, player: null)
+            ? 0 : PotionThresholds.Default(canonical.Id.Entry);
         return new PotionStats
         {
             // FoulPotion's native TargetType switches on CombatManager.IsInProgress; the rules
@@ -829,9 +831,8 @@ public static partial class RulesCompiler
                 ? EngineTargetType.AllEnemies
                 : (EngineTargetType)(byte)canonical.TargetType,
             Rarity = (EnginePotionRarity)(byte)canonical.Rarity,
-            StrategicCost = PotionThresholds.IsFree(canonical.Id.Entry, player: null)
-                ? 0
-                : PotionThresholds.Default(canonical.Id.Entry),
+            StrategicCost = defaultCost,
+            EntropicOutputCost = defaultCost,
             Vars = vars,
             VarProps = props,
         };

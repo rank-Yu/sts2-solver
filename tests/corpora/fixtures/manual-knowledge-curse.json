@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "MANUAL-KNOWLEDGE-CURSE",
+  "characterId": "IRONCLAD",
+  "encounterId": "KNOWLEDGE_DEMON_BOSS",
+  "seed": "TSN1",
+  "ascension": 0,
+  "initialPlayerHp": 100,
+  "initialPlayerMaxHp": 100,
+  "initialEnemyMaxHps": [
+    10
+  ],
+  "initialEnemyCurrentHps": [
+    10
+  ],
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "clearRunDeck": true,
+  "cards": [
+    {
+      "cardId": "BLUDGEON",
+      "pile": "Draw",
+      "count": 5
+    }
+  ]
+}

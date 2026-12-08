@@ -19,6 +19,62 @@ namespace Sts2Solver;
 
 internal static partial class CombatControllerChecks
 {
+    private static async Task ManualEnemyChoiceAsync(NGame host, Check check, bool deviate)
+    {
+        SolverSettingsData original = SolverSettings.Current;
+        try
+        {
+            NModalContainer.Instance?.Clear();
+            SolverSettings.Update(settings => settings with { Ui = settings.Ui with { ShowGuide = !deviate } });
+            check("start_search", CombatUiCommands.Instance.StartSearch());
+            CombatUiSnapshot ready = await WaitAsync(host, static s => s.CurrentTurnRouteReady,
+                2400, "manual route ready");
+            await Frames(host, 3);
+            var plan = CombatSessionController.RetainedPlanForTest!;
+            ReplayedAction[] steps = CombatRouteDecision.CurrentTurnActions(plan.Actions, ready.Turn);
+            PlannedChoice curse = steps[^1].Choices.Single(choice => choice.Request.Timing == ChoiceTiming.EnemyTurn);
+            ChoiceCardUi recommendation = CombatUiProjection.Choice(curse).Single();
+            string title = CombatDisplayNames.CardTitle(recommendation.CardId, recommendation.Upgrade);
+            foreach (ReplayedAction step in steps[..^1])
+            {
+                await PlayRouteStepManuallyAsync(host, step, check, false, false);
+                await Frames(host, 4);
+            }
+            await StartEndTurnAsync(host);
+            await WaitAsync(host, static s => s.PendingManualChoice != null, 600, "enemy choice recommendation");
+            await WaitPanelAppliedAsync(host);
+            check("panel_shows_planned_card", Status() == SolverText.Get("choice.choose")
+                && SolverOverlay.Instance!.ContextTextForTest == title);
+            check("enemy_turn", CombatManager.Instance.DebugOnlyGetState()!.CurrentSide == CombatSide.Enemy);
+            check("execution_unavailable", !Snapshot().CurrentTurnRouteReady);
+            await WaitAsync(host, _ => NativeChoiceSurface.IsVisible(NativeChoiceSurfaceKind.ChooseCard),
+                300, "curse selection screen");
+            NativeChoiceSurface.GetState(NativeChoiceSurfaceKind.ChooseCard, out Node? surface);
+            NCardHolder[] holders = Descendants(surface!).OfType<NCardHolder>()
+                .Where(holder => holder.CardModel != null).ToArray();
+            NCardHolder planned = holders.Single(holder => holder.CardModel!.Id.Entry == recommendation.CardId);
+            // The native ChooseCard page ignores presses for its first 350 ms.
+            await host.ToSignal(host.GetTree().CreateTimer(0.5), SceneTreeTimer.SignalName.Timeout);
+            SolverGuideCanvas canvas = Descendants(host.GetTree().Root).OfType<SolverGuideCanvas>().Single();
+            check("choice_highlight", deviate ? canvas.Frame == null
+                : canvas.Frame is { Kind: SolverGuideKind.Choice } frame
+                    && frame.Marks.Count == 1 && frame.Marks[0] == SolverGuideRect.Of(planned.Hitbox));
+            check("auto_search_for_next_turn", CombatSessionController.SetAutoSearch(true));
+            var pressed = deviate ? holders.Single(holder => holder != planned) : planned;
+            pressed.EmitSignal(NCardHolder.SignalName.Pressed, pressed);
+            CombatUiSnapshot next = await WaitAsync(host, s => s.Turn == ready.Turn + 1
+                && s.CurrentTurnRouteReady, 2400, "next turn ready");
+            check("recommendation_cleared", next.PendingManualChoice == null);
+            check("next_turn_route", deviate
+                ? next.Searches == ready.Searches + 1 && next.ReusedTurns == ready.ReusedTurns
+                : next.Searches == ready.Searches && next.ReusedTurns == ready.ReusedTurns + 1);
+        }
+        finally
+        {
+            SolverSettings.Update(_ => original);
+        }
+    }
+
     private static async Task ResumeRouteAsync(NGame host, Check check, Action action, string scenario)
     {
         SolverSettingsData original = SolverSettings.Current;

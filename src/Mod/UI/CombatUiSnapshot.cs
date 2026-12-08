@@ -196,6 +196,11 @@ internal sealed record CombatUiSnapshot
     /// </summary>
     public GuideStepUi? Guide { get; init; }
 
+    public int TurnSetupChoiceIndex { get; init; } = -1;
+    public bool SkipDiscard { get; init; }
+
+    public ChoiceCardUi[]? PendingManualChoice { get; init; }
+
     public MemoryUiSnapshot Memory { get; init; } = new();
 
     public SettingsUiSnapshot Settings { get; init; } = new();

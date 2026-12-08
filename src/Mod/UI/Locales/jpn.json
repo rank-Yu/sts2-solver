@@ -16,6 +16,7 @@
   "ui.extra_high": "最高",
   "ui.end_turn": "ターン終了",
   "ui.end_now": "今すぐ終了",
+  "ui.skip_discard": "カードを捨てない",
   "ui.skip_choice": "選択をスキップする",
   "ui.turn": "ターン {0}",
   "text.potion_suffix": " (ポーション)",

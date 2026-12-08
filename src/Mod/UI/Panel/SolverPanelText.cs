@@ -346,6 +346,9 @@ internal static class SolverPanelText
                 _ => SolverText.Format("ui.playing_paused_reason", code),
             };
 
+    internal static string SkipChoice(bool discard)
+        => discard ? SolverText.Get("ui.skip_discard") : SolverText.Get("ui.skip_choice");
+
     internal static string ChoiceEffect(string code)
         => ChoiceEffectNames.TryGetValue(code, out string? source) ? SolverText.Get(source) : code;
 

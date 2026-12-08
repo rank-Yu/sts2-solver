@@ -16,6 +16,7 @@
   "ui.extra_high": "매우 높음",
   "ui.end_turn": "턴 종료",
   "ui.end_now": "지금 종료",
+  "ui.skip_discard": "카드를 버리지 않기",
   "ui.skip_choice": "선택 건너뛰기",
   "ui.turn": "{0}턴",
   "text.potion_suffix": " (물약)",

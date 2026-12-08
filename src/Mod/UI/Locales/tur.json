@@ -16,6 +16,7 @@
   "ui.extra_high": "Çok yüksek",
   "ui.end_turn": "Turu Bitir",
   "ui.end_now": "Şimdi bitir",
+  "ui.skip_discard": "Kart atma",
   "ui.skip_choice": "Seçimi atla",
   "ui.turn": "Tur {0}",
   "text.potion_suffix": " (İksir)",

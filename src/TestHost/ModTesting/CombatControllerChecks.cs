@@ -53,6 +53,10 @@ internal static partial class CombatControllerChecks
             await WaitControllerBeginAsync(host);
             switch (scenario)
             {
+                case "manual_enemy_choice":
+                case "manual_enemy_choice_deviate":
+                    await ManualEnemyChoiceAsync(host, Check, scenario == "manual_enemy_choice_deviate");
+                    break;
                 case "resume_immediate":
                 case "resume_manual":
                 case "resume_manual_guide":
@@ -169,6 +173,13 @@ internal static partial class CombatControllerChecks
                     break;
                 case "turn_setup_auto_execute":
                     await TurnSetupAutoExecuteAsync(host, Check, Action);
+                    break;
+                case "turn_setup_follow":
+                case "turn_setup_follow_turn2":
+                case "turn_setup_follow_execute":
+                case "turn_setup_follow_mismatch":
+                case "turn_setup_follow_deviate":
+                    await FollowSetupChoicesAsync(host, Check, scenario);
                     break;
                 case "turn_setup_auto_manual":
                     await TurnSetupAutoManualAsync(host, Check, Action);
@@ -1518,7 +1529,7 @@ internal static partial class CombatControllerChecks
     /// <summary>
     /// CombatSolver loaded and only auto search on: the page is searched and its plan published, but
     /// the setup task is not replaced (no AutoPrePlay replacement) and nothing blocks the page. The
-    /// player's own pick drops the plan; Play then searches the turn as usual and the route becomes
+    /// player's different pick drops the plan; Play then searches the turn as usual and the route becomes
     /// executable.
     /// </summary>
     private static async Task TurnSetupSearchOnlyAsync(NGame host, Check check, Action action)
@@ -1534,7 +1545,7 @@ internal static partial class CombatControllerChecks
         check("no_blocker", !PlayerTurnSetupRuntime.TestBlockerActive);
         check("route_ready", plan.CurrentTurnRouteReady, "execute keys usable on the page");
         check("not_driving", !Snapshot().TurnSetupDriving && !PlayerTurnSetupRuntime.TestDriving);
-        await PlayerTurnSetupRuntime.SelectFirstVisibleForTesting(host, 1, CancellationToken.None);
+        await PlayerTurnSetupRuntime.SelectPlannedOrDifferentForTesting(host, different: true, CancellationToken.None);
         action("player_selected");
         await WaitNativePlayAsync(host);
         CombatUiSnapshot after = await WaitAsync(host,
@@ -2089,6 +2100,63 @@ internal static partial class CombatControllerChecks
         check("page_closed", !activated.TurnSetupPageOpen);
         check("no_blocker_after", !PlayerTurnSetupRuntime.TestBlockerActive);
         check("no_error", activated.ErrorCode == null, activated.ErrorCode);
+    }
+
+    private static async Task FollowSetupChoicesAsync(NGame host, Check check, string scenario)
+    {
+        SolverSettingsData original = SolverSettings.Current;
+        try
+        {
+            SolverSettings.Update(settings => settings with { Ui = settings.Ui with { ShowGuide = true } });
+            if (scenario == "turn_setup_follow_turn2")
+            {
+                await WaitSearchPlanAsync(host);
+                await PressPanelButtonAsync(host, PanelButton.Execute, "execute_turn_one");
+                await WaitTurnTwoSetupPlanAsync(host);
+            }
+            CombatUiSnapshot ready = await WaitSetupPlanAsync(host);
+            for (int index = 0; index < ready.TurnSetupChoiceCount; index++)
+            {
+                var page = await WaitAsync(host, s => s.TurnSetupChoiceIndex == index, 360,
+                    $"manual setup choice {index}");
+                await Frames(host, 8);
+                var choice = PlayerTurnSetupRuntime.PendingChoice!;
+                var canvas = Descendants(host.GetTree().Root).OfType<SolverGuideCanvas>().Single();
+                check("highlight_current_cards", canvas.Frame is { Kind: SolverGuideKind.Choice } frame
+                    && frame.Marks.Count == choice.Cards.Count);
+                check("panel_recommendation", Status() == SolverText.Get("choice.choose")
+                    && Context() == (choice.Cards.Count == 0 ? SolverPanelText.SkipChoice(page.SkipDiscard)
+                        : string.Join(SolverText.Get("text.list_separator"), choice.DisplayCards.Select(card =>
+                            CombatDisplayNames.CardTitle(card.CardId, card.Upgrade)))));
+                check("one_highlighted_setup_step", SolverOverlay.Instance!.TurnStartChoicesActiveForTest(ready.Turn));
+                if (scenario == "turn_setup_follow_mismatch")
+                    CombatControllerTestHooks.BeforeTurnSetupPlayStamp = static (_, player) =>
+                        player.Creature.SetCurrentHpInternal(player.Creature.CurrentHp - 1);
+                if (index > 0 && scenario == "turn_setup_follow_execute")
+                {
+                    await PressPanelButtonAsync(host, PanelButton.Execute, "execute_remaining_choices");
+                    break;
+                }
+                await PlayerTurnSetupRuntime.SelectPlannedOrDifferentForTesting(host,
+                    different: index > 0 && scenario == "turn_setup_follow_deviate", CancellationToken.None);
+            }
+            if (scenario is "turn_setup_follow_deviate" or "turn_setup_follow_mismatch")
+            {
+                var fresh = await WaitAsync(host, s => s.Searches > ready.Searches && s.CurrentTurnRouteReady,
+                    2400, "new route after manual deviation");
+                check("old_route_discarded", fresh.ReusedTurns == ready.ReusedTurns && fresh.PauseCode == null);
+                return;
+            }
+            CombatUiSnapshot next = await WaitAsync(host, s => s.ReusedTurns > ready.ReusedTurns,
+                1200, "manual setup route reused");
+            check("no_repeat_search", next.Searches == ready.Searches);
+            check("choice_cleared", next.PendingManualChoice == null && !next.TurnSetupPageOpen);
+        }
+        finally
+        {
+            CombatControllerTestHooks.BeforeTurnSetupPlayStamp = null;
+            SolverSettings.Update(_ => original);
+        }
     }
 
     private static async Task TurnSetupAutoManualAsync(NGame host, Check check, Action action)

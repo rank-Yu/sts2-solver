@@ -723,6 +723,80 @@
       }
     },
     {
+      "id": "turn_setup_follow-toolbox",
+      "scenario": "turn_setup_follow",
+      "group": "turn-setup",
+      "fixture": "ts-b-toolbox",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 900,
+        "enemyCurrentHp": 200
+      }
+    },
+    {
+      "id": "turn_setup_follow_deviate",
+      "scenario": "turn_setup_follow_deviate",
+      "group": "turn-setup",
+      "fixture": "ts-k-two-relic-choices",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 900,
+        "enemyCurrentHp": 200
+      }
+    },
+    {
+      "id": "turn_setup_follow_mismatch",
+      "scenario": "turn_setup_follow_mismatch",
+      "group": "turn-setup",
+      "fixture": "ts-b-toolbox",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 900,
+        "enemyCurrentHp": 200
+      }
+    },
+    {
+      "id": "turn_setup_follow-two-pages",
+      "scenario": "turn_setup_follow",
+      "group": "turn-setup",
+      "fixture": "ts-k-two-relic-choices",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 900,
+        "enemyCurrentHp": 200
+      }
+    },
+    {
+      "id": "turn_setup_follow_execute-two-pages",
+      "scenario": "turn_setup_follow_execute",
+      "group": "turn-setup",
+      "fixture": "ts-k-two-relic-choices",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 900,
+        "enemyCurrentHp": 200
+      }
+    },
+    {
+      "id": "turn_setup_follow_turn2-toasty",
+      "scenario": "turn_setup_follow_turn2",
+      "group": "turn-setup",
+      "fixture": "ts-a-toasty",
+      "request": {
+        "turnSetupTakeoverForTest": true,
+        "settingsAutoSearchForTest": true,
+        "timeoutSeconds": 900,
+        "initialPlayerHp": 500,
+        "initialPlayerMaxHp": 500,
+        "enemyCurrentHp": 500
+      }
+    },
+    {
       "id": "turn_setup_auto_manual",
       "scenario": "turn_setup_auto_manual",
       "group": "turn-setup",
@@ -1875,6 +1949,24 @@
         "settingsAutoExecuteForTest": false
       },
       "timeoutSeconds": 180
+    },
+    {
+      "id": "manual_enemy_choice",
+      "scenario": "manual_enemy_choice",
+      "fixture": "manual-knowledge-curse",
+      "request": {
+        "settingsAutoSearchForTest": false,
+        "searchTier": "Low"
+      }
+    },
+    {
+      "id": "manual_enemy_choice_deviate",
+      "scenario": "manual_enemy_choice_deviate",
+      "fixture": "manual-knowledge-curse",
+      "request": {
+        "settingsAutoSearchForTest": false,
+        "searchTier": "Low"
+      }
     },
     {
       "id": "resume_immediate",

@@ -349,7 +349,7 @@ internal static partial class CombatSessionController
     }
 
     private static bool TryReuseContinuation(int turn, bool deployWhenReady,
-        out bool stoppedForDeviation)
+        out bool stoppedForDeviation, bool manualSetup = false)
     {
         stoppedForDeviation = false;
         if (_continuationSource is not { } source || _state == null || _player == null
@@ -493,7 +493,7 @@ internal static partial class CombatSessionController
         // taken over by this turn's setup page: the setup result owns that boundary. A validated
         // setup continuation is different: its Play comparison is the post-validation check the
         // player-visible plan must still pass.
-        bool followedBySolver = _lastSolverDeployedTurn == turn - 1
+        bool followedBySolver = !manualSetup && _lastSolverDeployedTurn == turn - 1
             && (_lastTurnSupersededBySetup != turn - 1 || _continuationSetupTurn == turn);
 #if STS2_SOLVER_TESTING
         if (_continuationSetupTurn == turn)

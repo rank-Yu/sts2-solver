@@ -254,6 +254,9 @@ internal sealed record SolverOverlaySnapshot(
         string cards = string.Join(separator,
             choice.Cards.Select(card => CombatDisplayNames.CardTitle(card.CardId, card.Upgrade)));
         string source = ResolveStartChoiceSource(choice);
+        if (choice.Cards.Length == 0)
+            return SolverText.Format("text.named_choice", source,
+                SolverPanelText.SkipChoice(choice.Effect is "Discard" or "DiscardAndDraw"), "").TrimEnd();
         return SolverText.Format("text.named_choice", source, effect, cards);
     }
 

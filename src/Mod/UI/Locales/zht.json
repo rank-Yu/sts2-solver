@@ -16,6 +16,7 @@
   "ui.extra_high": "極高",
   "ui.end_turn": "結束回合",
   "ui.end_now": "直接結束",
+  "ui.skip_discard": "不棄牌",
   "ui.skip_choice": "不選",
   "ui.turn": "第 {0} 回合",
   "text.potion_suffix": "（藥水）",

@@ -427,9 +427,7 @@ internal static partial class CombatSessionController
     }
 
     /// <summary>
-    /// Consumes a setup plan at the first native Play event. The exact Play stamp must match and
-    /// the page must have been driven by the solver: a player selection (even one that happens to
-    /// equal the plan) retires the search instead of installing a stale route.
+    /// Activates a followed setup plan after checking the native Play boundary.
     /// </summary>
     private static bool TryActivateTurnSetup(int turn)
     {
@@ -437,7 +435,7 @@ internal static partial class CombatSessionController
             return false;
         if (result.IsContinuationSetup)
         {
-            if (result.StartTurn != turn || !PlayerTurnSetupRuntime.LastTurnSetupDroveSelection(turn))
+            if (result.StartTurn != turn || !PlayerTurnSetupRuntime.LastTurnSetupFollowedPlan(turn))
             {
                 ModLog.Info(
                     $"[Sts2Solver] CONTROLLER_TURN_SETUP_DISCARD turn={turn} reason=player_selected");
@@ -464,7 +462,7 @@ internal static partial class CombatSessionController
         if (_player?.PlayerCombatState is not { Phase: PlayerTurnPhase.Play })
             return false;
         if (result.StartTurn != turn
-            || !PlayerTurnSetupRuntime.LastTurnSetupDroveSelection(turn))
+            || !PlayerTurnSetupRuntime.LastTurnSetupFollowedPlan(turn))
         {
             ModLog.Info(
                 $"[Sts2Solver] CONTROLLER_TURN_SETUP_DISCARD turn={turn} reason=player_selected");
@@ -526,6 +524,11 @@ internal static partial class CombatSessionController
             ModLog.Warn(
                 $"[Sts2Solver] CONTROLLER_TURN_SETUP_STATE_MISMATCH turn={turn} " +
                 $"validation=exact_state_text boundary_deviation=true field={first}");
+            if (PlayerTurnSetupRuntime.LastTurnSetupManuallyMatched(turn))
+            {
+                DiscardTurnSetupPlan("manual_state_changed");
+                return false;
+            }
             PauseForTurnStop(turn, "boundary_deviation",
                 "turn_setup_live_state_changed", countDeviation: true);
             return true;

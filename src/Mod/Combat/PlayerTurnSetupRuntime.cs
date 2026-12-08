@@ -68,6 +68,7 @@ internal static class PlayerTurnSetupRuntime
     private static TurnSetupTransaction? _active;
     private static int _lastTurn;
     private static bool _lastDroveSelection;
+    private static bool _lastManuallyMatched;
     private static bool _lastDeployAfterSetup;
 
 #if STS2_SOLVER_TESTING
@@ -83,6 +84,13 @@ internal static class PlayerTurnSetupRuntime
 
     internal static bool IsContinuationPlanReady
         => _active is { PageOpen: true, PlanReady: true, ContinuationResult: not null };
+
+    internal static ManualChoiceSelection? PendingChoice =>
+        _active is { PageOpen: true, PlanReady: true, Driving: false } t
+        && t.Choices.ManualSelection is { Request.IsPending: true } selection ? selection : null;
+
+    internal static int PendingChoiceIndex => PendingChoice == null ? -1 : _active!.Choices.ChoiceIndex;
+    internal static bool CanRecalculate => _active is { Choices.ManuallyAnswered: false, Choices.FirstVisibleRequest.IsPending: true };
 
     internal static bool SearchStarted => _active is { SearchStarted: true };
 
@@ -332,6 +340,7 @@ internal static class PlayerTurnSetupRuntime
         _active = transaction;
         _lastTurn = setupTurn;
         _lastDroveSelection = false;
+        _lastManuallyMatched = false;
         _lastDeployAfterSetup = false;
 #if STS2_SOLVER_TESTING
         TestInterceptCount++;
@@ -609,9 +618,9 @@ internal static class PlayerTurnSetupRuntime
     {
         if (_active is not { PageOpen: true, PlanReady: true, Driving: false, Result: not null } t)
             return false;
-        if (!t.Choices.IsVisibleChoicePending || t.Choices.LatestVisibleSequence != t.Choices.FirstVisibleSequence)
+        if (PendingChoice == null && (!t.Choices.IsVisibleChoicePending
+            || t.Choices.LatestVisibleSequence != t.Choices.FirstVisibleSequence))
         {
-            OnPlayerAdvanced(t);
             return false;
         }
         NGame? host = NGame.Instance;
@@ -651,7 +660,7 @@ internal static class PlayerTurnSetupRuntime
 
     internal static bool TryRecalculate()
     {
-        if (_active is not { PageOpen: true, Driving: false } t)
+        if (_active is not { PageOpen: true, Driving: false } t || !CanRecalculate)
             return false;
         if (t.ContinuationResult != null)
         {
@@ -877,8 +886,10 @@ internal static class PlayerTurnSetupRuntime
     }
 #endif
 
-    internal static bool LastTurnSetupDroveSelection(int turn)
-        => _lastTurn == turn && _lastDroveSelection;
+    internal static bool LastTurnSetupManuallyMatched(int turn) => _lastTurn == turn && _lastManuallyMatched;
+
+    internal static bool LastTurnSetupFollowedPlan(int turn)
+        => _lastTurn == turn && (_lastDroveSelection || _lastManuallyMatched);
 
     internal static bool LastTurnSetupDeployAfterSetup(int turn)
         => _lastTurn == turn && _lastDeployAfterSetup;
@@ -886,6 +897,7 @@ internal static class PlayerTurnSetupRuntime
     internal static void ConsumeLastTurnSetup()
     {
         _lastDroveSelection = false;
+        _lastManuallyMatched = false;
         _lastDeployAfterSetup = false;
     }
 
@@ -987,7 +999,7 @@ internal static class PlayerTurnSetupRuntime
         if (_active is not { } t || t.Result == null || t.Result.SetupChoices.Length == 0)
             throw new InvalidOperationException("回合准备计划还没有就绪。");
         return t.Choices.SelectPlannedOrDifferentVisibleCardsForTesting(
-            host, t.Result.SetupChoices[0], different, token);
+            host, t.Result.SetupChoices[t.Choices.ChoiceIndex], different, token);
     }
 #endif
 
@@ -1002,6 +1014,7 @@ internal static class PlayerTurnSetupRuntime
         TurnSetupTransaction? active = _active;
         _active = null;
         _lastDroveSelection = false;
+        _lastManuallyMatched = false;
         _lastDeployAfterSetup = false;
         if (active == null)
             return;
@@ -1368,6 +1381,7 @@ internal static class PlayerTurnSetupRuntime
         }
         finally
         {
+            bool finishedDriving = t.Driving;
             t.PageOpen = false;
             t.Driving = false;
             if (t.SearchStarted && !t.PlanReady && !t.PlayerAdvanced)
@@ -1377,7 +1391,9 @@ internal static class PlayerTurnSetupRuntime
             if (ReferenceEquals(_active, t))
                 _active = null;
             _lastTurn = t.Turn;
-            _lastDroveSelection = t.DroveSelection;
+            _lastManuallyMatched = t.PlanReady && t.Choices.ManuallyAnswered && !finishedDriving
+                && t.Choices.ChoiceIndex == t.Result?.SetupChoices.Length;
+            _lastDroveSelection = t.DroveSelection && finishedDriving;
             _lastDeployAfterSetup = t.DeployAfterSetup;
             CombatSessionController.NotifyTurnSetupChanged();
             CombatSessionController.OnTurnSetupCompleted();
@@ -1392,8 +1408,24 @@ internal static class PlayerTurnSetupRuntime
     {
         if (t.Completed || t.Driving || t.PlayerAdvanced || !t.Choices.HasVisibleRequest)
             return;
+        if (t.PlanReady && t.Result is { } result)
+        {
+            var previous = t.Choices.ManualSelection;
+            try
+            {
+                if (!t.Choices.ObserveManualAnswers(result.SetupChoices))
+                    OnPlayerAdvanced(t);
+            }
+            catch (NativeChoicePlanMismatchException)
+            {
+                OnPlayerAdvanced(t);
+            }
+            if (!ReferenceEquals(previous, t.Choices.ManualSelection))
+                CombatSessionController.NotifyTurnSetupChanged();
+            return;
+        }
         if (!phaseTask.IsCompleted
-            && t.Choices.IsVisibleChoicePending
+            && t.Choices.FirstVisibleRequest is { IsPending: true }
             && t.Choices.LatestVisibleSequence == t.Choices.FirstVisibleSequence)
         {
             return;

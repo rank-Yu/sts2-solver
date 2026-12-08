@@ -75,6 +75,24 @@ internal sealed record NativeChoiceRequest(
     public bool IsPending => Completion?.IsCompleted != true;
 }
 
+internal sealed record ManualChoiceSelection(NativeChoiceRequest Request, IReadOnlyList<CardModel> Cards,
+    PlannedChoice Plan)
+{
+    internal ChoiceCardUi[] DisplayCards { get; } = CombatUiProjection.Choice(Plan);
+
+    internal bool MatchesAnswer()
+        => Request.Completion switch
+        {
+            Task<CardModel?> { IsCompletedSuccessfully: true } one => one.Result == null
+                ? Cards.Count == 0
+                : Cards.Count == 1 && ReferenceEquals(one.Result, Cards[0]),
+            Task<IEnumerable<CardModel>> { IsCompletedSuccessfully: true } many =>
+                Plan.Request.OrderMatters ? Cards.SequenceEqual(many.Result, ReferenceEqualityComparer.Instance)
+                : new HashSet<CardModel>(Cards, ReferenceEqualityComparer.Instance).SetEquals(many.Result),
+            _ => false,
+        };
+}
+
 internal sealed record NativeChoiceTrace(
     long Order,
     long Sequence,
@@ -307,6 +325,58 @@ internal sealed class NativeChoiceSession : IDisposable
         }
     }
 
+    internal ManualChoiceSelection? ManualSelection { get; private set; }
+    internal int ChoiceIndex => _nextPlan;
+    internal bool ManuallyAnswered { get; private set; }
+
+    // Manual input and the driver share the queue and cursor. Leave the visible request
+    // at the head until the game has returned the player's actual selection.
+    internal bool ObserveManualAnswers(PlannedChoice[] plans)
+    {
+        if (_driver is { IsCompleted: false })
+            return true;
+        while (_requests.Reader.TryPeek(out var request))
+        {
+            if (request.IsPending)
+            {
+                if (!NativeChoiceSurface.IsVisible(request.Surface))
+                    return true;
+                if (!request.RequiresSurfaceNow)
+                    TryPromoteVisibleRequest(request);
+            }
+            if (ConsumeEmptyRequest(request, plans))
+                continue;
+            if (_nextPlan >= plans.Length)
+                return false;
+            PlannedChoice plan = plans[_nextPlan];
+            if (!request.RequiresSurfaceNow && !request.IsPending)
+            {
+                var implicitCards = NativePlanMatcher.ResolveImplicit(plan, request);
+                ValidateImplicitSelection(request, implicitCards);
+            }
+            else
+            {
+                if (ManualSelection is not { } current || !ReferenceEquals(current.Request, request)
+                    || !ReferenceEquals(current.Plan, plan))
+                {
+                    if (request.IsPending)
+                        RefreshHandOptions(request);
+                    var cards = NativePlanMatcher.Resolve(plan, request, Player);
+                    ManualSelection = new(request, cards, plan);
+                }
+                if (request.IsPending)
+                    return true;
+                if (!ManualSelection.MatchesAnswer())
+                    return false;
+                ManuallyAnswered = true;
+            }
+            ManualSelection = null;
+            _nextPlan++;
+            _requests.Reader.TryRead(out _);
+        }
+        return true;
+    }
+
     internal Task? DriverTask => _driver;
 
     internal bool DriverFaulted => _driver is { IsFaulted: true };
@@ -431,6 +501,7 @@ internal sealed class NativeChoiceSession : IDisposable
     internal void SetPlanAndStartDriving(NGame host, IReadOnlyList<PlannedChoice> plans,
         CancellationToken token)
     {
+        ManualSelection = null;
         Task? previous = _driver;
         _driverCancellation?.Dispose();
         _driverCancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -486,15 +557,13 @@ internal sealed class NativeChoiceSession : IDisposable
         PlannedChoice plan, bool different, CancellationToken token)
     {
 #if STS2_SOLVER_TESTING
-        NativeChoiceRequest request = await _firstVisibleRequest.Task.WaitAsync(token);
+        NativeChoiceRequest request = ManualSelection?.Request ?? await _firstVisibleRequest.Task.WaitAsync(token);
         using NativeChoiceSurfaceLock surfaceLock = await NativeChoiceSurface.WaitAndLockAsync(
             host, request, token);
         IReadOnlyList<CardModel> planned = NativePlanMatcher.Resolve(plan, request, Player);
         IReadOnlyList<CardModel> selected = planned;
         if (different)
         {
-            if (planned.Count == 0)
-                throw new InvalidOperationException("选牌失配夹具需要计划删牌。");
             CardModel alternative = request.LiveOptions.FirstOrDefault(option => !planned.Contains(option))
                 ?? throw new InvalidOperationException("选牌失配夹具没有可选的另一张牌。");
             selected = [alternative, .. planned.Skip(1)];
@@ -517,22 +586,8 @@ internal sealed class NativeChoiceSession : IDisposable
         while (await _requests.Reader.WaitToReadAsync(token) && _requests.Reader.TryPeek(out var request))
         {
             token.ThrowIfCancellationRequested();
-            if (request.LiveOptions.Count == 0
-                && request.MinSelect == 0
-                && request.MaxSelect == 0)
-            {
-                bool consumedEmptyPlan = _nextPlan < plans.Count
-                    && !plans[_nextPlan].SelectedIndexes().Any();
-                if (consumedEmptyPlan)
-                    _nextPlan++;
-                ModLog.Info(
-                    $"[Sts2Solver] NATIVE_CHOICE_NO_OP owner={Owner} sequence={request.Sequence} " +
-                    $"surface={request.Surface} source={request.SourceId} " +
-                    $"consumed_empty_plan={consumedEmptyPlan}");
-                NativeChoiceRuntime.RecordTrace(this, request, "NoOp");
-                _requests.Reader.TryRead(out _);
+            if (ConsumeEmptyRequest(request, plans))
                 continue;
-            }
 
             if (_nextPlan >= plans.Count)
             {
@@ -590,49 +645,52 @@ internal sealed class NativeChoiceSession : IDisposable
         }
     }
 
+    private bool ConsumeEmptyRequest(NativeChoiceRequest request, IReadOnlyList<PlannedChoice> plans)
+    {
+        if (request.LiveOptions.Count != 0 || request.MinSelect != 0 || request.MaxSelect != 0)
+            return false;
+        if (_nextPlan < plans.Count && !plans[_nextPlan].SelectedIndexes().Any())
+            _nextPlan++;
+        NativeChoiceRuntime.RecordTrace(this, request, "NoOp");
+        _requests.Reader.TryRead(out _);
+        return true;
+    }
+
     private static void ValidateImplicitSelection(NativeChoiceRequest request,
         IReadOnlyList<CardModel> selected)
     {
         if (request.LiveOptions.Count == 0)
         {
             if (selected.Count != 0)
-                throw new InvalidOperationException("无候选的原生选择包含计划卡牌。");
+                throw new NativeChoicePlanMismatchException("无候选的原生选择包含计划卡牌。");
             return;
         }
         if (!selected.SequenceEqual(request.LiveOptions))
         {
-            throw new InvalidOperationException(
+            throw new NativeChoicePlanMismatchException(
                 $"原版按候选顺序隐式选择全部 {request.LiveOptions.Count} 张牌，计划必须保持同样的实例与顺序。");
         }
     }
 
     private bool TryPromoteImplicitSurface()
     {
-        foreach (NativeChoiceRequest request in _implicitRequests)
-        {
-            if (request.RequiresSurfaceNow
-                || !NativeChoiceSurface.IsVisible(request.Surface))
-            {
-                continue;
-            }
-            IReadOnlyList<CardModel> live = request.Surface switch
-            {
-                NativeChoiceSurfaceKind.Hand => HandCards(request),
-                NativeChoiceSurfaceKind.HandUpgrade => HandUpgradeCards(request),
-                _ => request.LiveOptions,
-            };
-            request.LiveOptions = live;
-            request.PromotedSurface = true;
-            LatestVisibleSequence = request.Sequence;
-            _firstVisibleRequest.TrySetResult(request);
-            RecordVisibleOnce(request);
-            ModLog.Info(
-                $"[Sts2Solver] NATIVE_CHOICE_PROMOTED owner={Owner} sequence={request.Sequence} " +
-                $"surface={request.Surface} options={live.Count} " +
-                $"cards={string.Join(',', live.Select(static card => $"{card.Id.Entry}+{card.CurrentUpgradeLevel}"))}");
-            return true;
-        }
-        return false;
+        return _implicitRequests.Any(TryPromoteVisibleRequest);
+    }
+
+    private bool TryPromoteVisibleRequest(NativeChoiceRequest request)
+    {
+        if (!request.IsPending || request.RequiresSurfaceNow || !NativeChoiceSurface.IsVisible(request.Surface))
+            return false;
+        RefreshHandOptions(request);
+        request.PromotedSurface = true;
+        LatestVisibleSequence = request.Sequence;
+        _firstVisibleRequest.TrySetResult(request);
+        RecordVisibleOnce(request);
+        ModLog.Info(
+            $"[Sts2Solver] NATIVE_CHOICE_PROMOTED owner={Owner} sequence={request.Sequence} " +
+            $"surface={request.Surface} options={request.LiveOptions.Count} " +
+            $"cards={string.Join(',', request.LiveOptions.Select(CardName))}");
+        return true;
     }
 
     private static IReadOnlyList<CardModel> HandCards(NativeChoiceRequest request)

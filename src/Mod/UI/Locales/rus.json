@@ -16,6 +16,7 @@
   "ui.extra_high": "Очень высокий",
   "ui.end_turn": "Завершить ход",
   "ui.end_now": "Конец сейчас",
+  "ui.skip_discard": "Не сбрасывать карты",
   "ui.skip_choice": "Пропустить выбор",
   "ui.turn": "Ход {0}",
   "text.potion_suffix": " (Зелье)",

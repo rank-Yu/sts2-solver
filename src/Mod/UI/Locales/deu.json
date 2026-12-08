@@ -16,6 +16,7 @@
   "ui.extra_high": "Sehr hoch",
   "ui.end_turn": "Zug beenden",
   "ui.end_now": "Jetzt beenden",
+  "ui.skip_discard": "Keine Karten abwerfen",
   "ui.skip_choice": "Auswahl überspringen",
   "ui.turn": "Zug {0}",
   "text.potion_suffix": " (Trank)",

@@ -38,7 +38,7 @@ internal static partial class CombatSessionController
         {
             if (turnSetupPage)
             {
-                if (turnSetupPlan && !turnSetupDriving && !HasBlockingDeployment
+                if (turnSetupPlan && PlayerTurnSetupRuntime.CanRecalculate && !turnSetupDriving && !HasBlockingDeployment
                     && !SearchSession.IsRunning)
                 {
                     canStart = true;
@@ -124,6 +124,9 @@ internal static partial class CombatSessionController
             Search = BuildSearchUi(),
             Route = BuildRouteUi(routeSource),
             Guide = CurrentGuide(),
+            PendingManualChoice = PlayerTurnSetupRuntime.PendingChoice?.DisplayCards ?? PendingManualChoice,
+            TurnSetupChoiceIndex = PlayerTurnSetupRuntime.PendingChoiceIndex,
+            SkipDiscard = PlayerTurnSetupRuntime.PendingChoice?.Plan.Request.Effect is ChoiceEffect.Discard or ChoiceEffect.DiscardAndDraw,
             Memory = current.Memory,
             Settings = CombatUiProjection.Settings(budget),
             Strategy = BuildStrategyUi(),

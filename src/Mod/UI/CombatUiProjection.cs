@@ -447,7 +447,7 @@ internal static class CombatUiProjection
         };
     }
 
-    private static ChoiceCardUi[] Choice(PlannedChoice choice)
+    internal static ChoiceCardUi[] Choice(PlannedChoice choice)
     {
         List<ChoiceCardUi> cards = [];
         foreach (int index in choice.SelectedIndexes())

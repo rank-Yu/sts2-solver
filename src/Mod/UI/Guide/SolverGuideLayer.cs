@@ -30,7 +30,7 @@ internal sealed partial class SolverGuideLayer : CanvasLayer
     private readonly SolverGuideCanvas _canvas = new() { Name = "GuideCanvas" };
     private readonly PanelContainer _caption = new() { Name = "GuideCaption", Visible = false };
     private Label? _captionLabel;
-    private (GuideStepUi Step, long Choice, string Language)? _captionKey;
+    private (GuideStepUi? Step, long Choice, string Language)? _captionKey;
     private string? _captionText;
 
     public override void _Ready()
@@ -78,13 +78,18 @@ internal sealed partial class SolverGuideLayer : CanvasLayer
         if (state == null || state.Players.Count != 1 || LocalContext.GetMe(state) is not { } player)
             return null;
         GuideStepUi? step = CombatUiStore.Snapshot.Guide;
-        if (step == null || step.Turn != player.PlayerCombatState?.TurnNumber)
-            return null;
         if (NCombatRoom.Instance is not { } room || !room.IsInsideTree() || room.Ui is not { } ui)
             return null;
         if (NCapstoneContainer.Instance?.InUse == true || NModalContainer.Instance?.OpenModal != null)
             return null;
 
+        if (PlayerTurnSetupRuntime.PendingChoice is { } setup)
+            return NativeChoiceSurface.GetState(setup.Request.Surface, out var page)
+                == NativeChoiceSurfaceState.ExpectedVisible
+                ? ChoiceFrame(null, page!, setup.Cards, setup.Request.Sequence)
+                : null;
+        if (step == null || step.Turn != player.PlayerCombatState?.TurnNumber)
+            return null;
         IReadOnlyList<CardModel>? selected = CombatSessionController.GuideChoiceCards(step,
             out NativeChoiceSurfaceKind kind, out long sequence);
         if (selected != null)
@@ -108,7 +113,7 @@ internal sealed partial class SolverGuideLayer : CanvasLayer
         };
     }
 
-    private SolverGuideFrame? ChoiceFrame(GuideStepUi step, Node surface,
+    private SolverGuideFrame? ChoiceFrame(GuideStepUi? step, Node surface,
         IReadOnlyList<CardModel> selected, long sequence)
     {
         List<SolverGuideRect> marks = [];
@@ -128,7 +133,7 @@ internal sealed partial class SolverGuideLayer : CanvasLayer
             : _canvas.GetViewportRect().GetCenter();
         return new SolverGuideFrame(SolverGuideKind.Choice, null, null, marks, null, anchor,
             CaptionText(step, () => selected.Count == 0
-                ? SolverText.Get("ui.skip_choice")
+                ? SolverPanelText.SkipChoice(CombatUiStore.Snapshot.SkipDiscard)
                 : SolverText.Format("ui.guide_select_cards", string.Join(SolverText.Get("text.list_separator"),
                     selected.Select(card => CombatDisplayNames.CardTitle(card.Id.Entry,
                         card.CurrentUpgradeLevel)))), sequence));
@@ -246,13 +251,14 @@ internal sealed partial class SolverGuideLayer : CanvasLayer
     private static string WithTarget(string action, string? target)
         => target == null ? action : $"{action} → {target}";
 
-    private string CaptionText(GuideStepUi step, Func<string> body, long choice = 0)
+    private string CaptionText(GuideStepUi? step, Func<string> body, long choice = 0)
     {
         var key = (step, choice, SolverText.Language);
         if (_captionKey == key && _captionText != null)
             return _captionText;
         _captionKey = key;
-        _captionText = SolverText.Format("ui.guide_step", step.TurnStep, step.TurnStepCount) + "  " + body();
+        _captionText = step == null ? body()
+            : SolverText.Format("ui.guide_step", step.TurnStep, step.TurnStepCount) + "  " + body();
         return _captionText;
     }
 

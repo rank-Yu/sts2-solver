@@ -159,11 +159,24 @@ internal sealed partial class SolverOverlay
         GuideStepUi? guide = snapshot.CurrentTurnRouteReady
             && snapshot.Guide is { Advanced: true } advanced ? advanced : null;
         bool stale = outdated;
-        if (guide != null)
+        bool guided = guide != null || snapshot.PendingManualChoice != null;
+        if (guided)
         {
-            string status = SolverText.Get("ui.guide_following");
-            string context = SolverText.Format(
-                "ui.guide_turn_step", snapshot.Turn, guide.TurnStep, guide.TurnStepCount);
+            string status;
+            string context;
+            if (snapshot.PendingManualChoice is { } cards)
+            {
+                status = SolverText.Get("choice.choose");
+                context = cards.Length == 0 ? SolverPanelText.SkipChoice(snapshot.SkipDiscard)
+                    : string.Join(SolverText.Get("text.list_separator"),
+                        cards.Select(card => CombatDisplayNames.CardTitle(card.CardId, card.Upgrade)));
+            }
+            else
+            {
+                status = SolverText.Get("ui.guide_following");
+                context = SolverText.Format("ui.guide_turn_step", snapshot.Turn,
+                    guide!.TurnStep, guide.TurnStepCount);
+            }
             if (_summaryStateLabel?.Text != status || _guideStatusContext != context)
             {
                 SetStatus(status, SolverUiTokens.Palette.Accent, context);
@@ -183,7 +196,7 @@ internal sealed partial class SolverOverlay
                     SolverText.Format("ui.turn", snapshot.Turn));
             }
         }
-        else if ((_routeStale || _routeGuided && guide == null)
+        else if ((_routeStale || _routeGuided && !guided)
                  && _presentation == SolverOverlayPresentation.Ready
                  && snapshot.Result is { } result)
         {
@@ -192,7 +205,7 @@ internal sealed partial class SolverOverlay
         if (_routeScroll != null)
             _routeScroll.Modulate = stale ? StaleRouteModulate : Godot.Colors.White;
         _routeStale = stale;
-        _routeGuided = guide != null;
+        _routeGuided = guided;
     }
 
     private static readonly Godot.Color StaleRouteModulate = new(1f, 1f, 1f, 0.5f);
@@ -212,7 +225,7 @@ internal sealed partial class SolverOverlay
         {
             if (overlay.Turns[index].Turn != snapshot.Turn)
                 continue;
-            RouteRows[index].SetTurnStartChoiceDeploymentState(active: waiting, completed: false);
+            RouteRows[index].SetTurnStartChoiceDeploymentState(waiting ? snapshot.TurnSetupChoiceIndex : -1, completed: false);
             break;
         }
         _turnStartHighlighted = waiting;
@@ -225,7 +238,7 @@ internal sealed partial class SolverOverlay
     /// <summary>The heading's battle HP text as shown.</summary>
     internal string? HpOutcomeTextForTest => _hpOutcomeLabel?.Text;
 
-    /// <summary>Whether the row of <paramref name="turn"/> shows start-choice pills, all lit as the current step.</summary>
+    /// <summary>Whether the row of <paramref name="turn"/> highlights the current choice.</summary>
     internal bool TurnStartChoicesActiveForTest(int turn)
     {
         for (int index = 0; index < TurnRows; index++)

@@ -16,8 +16,6 @@ internal static partial class CombatSessionController
     private readonly record struct RouteObservation(
         CombatControllerResult? Source, bool Playable, bool ActionsIdle, int Turn, uint Potions);
 
-    private sealed record RouteSelection(NativeChoiceRequest Request, CardModel[] Cards, bool OrderMatters);
-
     private static ActionExecutor? _routeExecutor;
     private static RouteObservation _routeObservation;
     private static CombatControllerResult? _routeSource;
@@ -27,7 +25,7 @@ internal static partial class CombatSessionController
     private static GameAction? _manualRouteAction;
     private static PlannedChoice[] _manualRouteChoices = [];
     private static int _manualRouteChoiceIndex;
-    private static RouteSelection? _manualRouteSelection;
+    private static ManualChoiceSelection? _manualRouteSelection;
 
 #if STS2_SOLVER_TESTING
     internal static CombatRoutePlan? RetainedPlanForTest => _latestResult?.Plan;
@@ -58,6 +56,10 @@ internal static partial class CombatSessionController
             && !PlayerTurnSetupRuntime.HasActivePage && !ReferenceEquals(_latestResult, _rejectedRoute)
             ? _latestResult
             : null;
+
+    private static ChoiceCardUi[]? PendingManualChoice =>
+        _manualRouteSelection is { Request.IsPending: true } selection
+        && ReferenceEquals(RetainedRoute(), _routeSource) ? selection.DisplayCards : null;
 
     private static GuideStepUi? CurrentGuide()
     {
@@ -98,13 +100,15 @@ internal static partial class CombatSessionController
             && _routeIndex >= 0 && playable && settled;
         return !ReferenceEquals(CurrentGuide(), CombatUiStore.Snapshot.Guide)
             || (!PlayerTurnSetupRuntime.HasActivePage
+                && !ReferenceEquals(PendingManualChoice, CombatUiStore.Snapshot.PendingManualChoice))
+            || (!PlayerTurnSetupRuntime.HasActivePage
                 && ready != CombatUiStore.Snapshot.CurrentTurnRouteReady)
             || (ready && CombatUiStore.Snapshot.Route?.CompletedActions != _routeIndex);
     }
 
     private static void MatchRouteBoundary(CombatControllerResult source, int turn)
     {
-        if (_manualRouteSelection is { } selection && !SelectedAsPlanned(selection))
+        if (_manualRouteSelection is { } selection && !selection.MatchesAnswer())
         {
             RejectRoute(source);
             return;
@@ -249,7 +253,7 @@ internal static partial class CombatSessionController
         }
         _manualRouteAction = action;
         _manualRouteChoices = [.. planned.Choices.Where(static choice => !choice.Implicit
-            && choice.Request.Timing is ChoiceTiming.Action or ChoiceTiming.PlayerTurnEnd)];
+            && choice.Request.Timing != ChoiceTiming.PlayerTurnStart)];
     }
 
     internal static bool ObservesManualRouteChoice(Player player)
@@ -260,7 +264,7 @@ internal static partial class CombatSessionController
     {
         if (_routeSource is not { } source || !request.RequiresSurface)
             return;
-        if ((_manualRouteSelection is { } previous && !SelectedAsPlanned(previous))
+        if ((_manualRouteSelection is { } previous && !previous.MatchesAnswer())
             || _manualRouteChoiceIndex >= _manualRouteChoices.Length)
         {
             RejectRoute(source);
@@ -280,20 +284,8 @@ internal static partial class CombatSessionController
             return;
         }
         _manualRouteChoiceIndex++;
-        _manualRouteSelection = new RouteSelection(request, cards, choice.Request.OrderMatters);
+        _manualRouteSelection = new ManualChoiceSelection(request, cards, choice);
     }
-
-    private static bool SelectedAsPlanned(RouteSelection selection)
-        => selection.Request.Completion switch
-        {
-            Task<CardModel?> { IsCompletedSuccessfully: true } one => one.Result == null
-                ? selection.Cards.Length == 0
-                : selection.Cards.Length == 1 && ReferenceEquals(one.Result, selection.Cards[0]),
-            Task<IEnumerable<CardModel>> { IsCompletedSuccessfully: true } many =>
-                selection.OrderMatters ? selection.Cards.SequenceEqual(many.Result, ReferenceEqualityComparer.Instance)
-                : new HashSet<CardModel>(selection.Cards, ReferenceEqualityComparer.Instance).SetEquals(many.Result),
-            _ => false,
-        };
 
     internal static IReadOnlyList<CardModel>? GuideChoiceCards(GuideStepUi step,
         out NativeChoiceSurfaceKind surface, out long sequence)

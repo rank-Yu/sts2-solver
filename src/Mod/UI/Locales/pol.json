@@ -16,6 +16,7 @@
   "ui.extra_high": "Bardzo wysoki",
   "ui.end_turn": "Zakończ turę",
   "ui.end_now": "Zakończ teraz",
+  "ui.skip_discard": "Nie odrzucaj kart",
   "ui.skip_choice": "Pomiń wybór",
   "ui.turn": "Tura {0}",
   "text.potion_suffix": " (Mikstura)",

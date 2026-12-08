@@ -16,6 +16,7 @@
   "ui.extra_high": "Extra High",
   "ui.end_turn": "End turn",
   "ui.end_now": "End now",
+  "ui.skip_discard": "Discard no cards",
   "ui.skip_choice": "Skip choice",
   "ui.turn": "Turn {0}",
   "text.potion_suffix": " (Potion)",

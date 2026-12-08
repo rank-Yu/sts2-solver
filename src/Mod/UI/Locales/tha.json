@@ -16,6 +16,7 @@
   "ui.extra_high": "สูงมาก",
   "ui.end_turn": "จบเทิร์น",
   "ui.end_now": "จบตอนนี้",
+  "ui.skip_discard": "ไม่ทิ้งไพ่",
   "ui.skip_choice": "ข้ามตัวเลือก",
   "ui.turn": "เทิร์น {0}",
   "text.potion_suffix": " (ยา)",

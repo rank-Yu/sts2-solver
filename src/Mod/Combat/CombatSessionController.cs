@@ -983,6 +983,7 @@ internal static partial class CombatSessionController
             {
                 return;
             }
+            bool manualSetup = PlayerTurnSetupRuntime.LastTurnSetupManuallyMatched(turn);
             bool deployAfterSetup = PlayerTurnSetupRuntime.LastTurnSetupDeployAfterSetup(turn);
             PlayerTurnSetupRuntime.ConsumeLastTurnSetup();
             // From here the reuse below (or a search) decides what the panel shows.
@@ -991,7 +992,7 @@ internal static partial class CombatSessionController
                 return;
             if (_continuationSource != null
                 && TryReuseContinuation(turn, deployWhenReady: deployAfterSetup,
-                    out bool stoppedForDeviation))
+                    out bool stoppedForDeviation, manualSetup))
             {
                 LogTurnStart(turn, stoppedForDeviation ? "boundary_deviation" : "reuse");
                 return;

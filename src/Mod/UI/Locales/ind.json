@@ -16,6 +16,7 @@
   "ui.extra_high": "Sangat tinggi",
   "ui.end_turn": "Akhiri Giliran",
   "ui.end_now": "Akhiri sekarang",
+  "ui.skip_discard": "Jangan buang kartu",
   "ui.skip_choice": "Lewati pilihan",
   "ui.turn": "Giliran {0}",
   "text.potion_suffix": " (Ramuan)",

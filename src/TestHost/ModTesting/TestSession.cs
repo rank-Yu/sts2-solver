@@ -628,6 +628,8 @@ internal static class TestSession
 
     private static bool IsTurnSetupScenario(string scenario) => scenario is
         "turn_setup_auto_execute" or "turn_setup_auto_manual" or "turn_setup_full"
+        or "turn_setup_follow" or "turn_setup_follow_execute" or "turn_setup_follow_turn2"
+        or "turn_setup_follow_mismatch" or "turn_setup_follow_deviate"
         or "turn_setup_auto_execute_switch" or "turn_setup_auto_execute_switch_coexist"
         or "turn_setup_auto_execute_switch_stop"
         or "turn_setup_stop_keep" or "turn_setup_stop_drop" or "turn_setup_stop_drive" or "turn_setup_resume_recalculate"
@@ -647,6 +649,7 @@ internal static class TestSession
         or "deviation_boundary_setup" or "deviation_setup_stamp";
 
     private static bool TurnSetupTurnTwoScenario(string? scenario) => scenario is
+        "turn_setup_follow_turn2" or
         "turn_setup_turn2" or "turn_setup_extra_turn" or "turn_setup_extra_turn_search"
         or "turn_setup_autopreplay"
         or "turn_setup_plasma"

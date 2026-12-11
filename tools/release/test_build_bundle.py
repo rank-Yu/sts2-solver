@@ -19,15 +19,18 @@ class BundleTests(unittest.TestCase):
         self.output = self.root / "output"
         self.output.mkdir()
         self.packages = {}
-        for target, game in zip(bundle.TARGETS, ("0.111.1", "0.114.0")):
+        for target, game in zip(bundle.TARGETS, ("0.111.1", "0.115.0")):
             package = self.root / target
-            (package / target).mkdir(parents=True)
-            (package / target / "Sts2Solver.Runtime.dll").write_bytes(target.encode())
+            package.mkdir()
+            if target == "game-public-beta":
+                (package / "Sts2Solver.Runtime.dll").write_bytes(target.encode())
             for name in ("Sts2Solver.dll", "LICENSE", "README.md"):
                 (package / name).write_text(f"{target}/{name}")
             manifest = dict(id="Sts2Solver", version="0.2.10", min_game_version=game,
                             dependencies=[dict(id="STS2-RitsuLib", min_version="0.6.11")],
                             has_dll=True, has_pck=False)
+            if target == "game-public-beta":
+                manifest["extra_dlls"] = ["Sts2Solver.Runtime.dll"]
             (package / "Sts2Solver.json").write_text(json.dumps(manifest))
             self.packages[target] = package
 
@@ -37,7 +40,7 @@ class BundleTests(unittest.TestCase):
             names = set(zipped.namelist())
             self.assertEqual(names, {"Sts2Solver/" + name for name in (
                 "Sts2Solver.dll", "Sts2Solver.json", "LICENSE", "README.md", "build-info.json",
-                "game-public/Sts2Solver.Runtime.dll", "game-public-beta/Sts2Solver.Runtime.dll")})
+                "Sts2Solver.Runtime.dll")})
             manifest = json.loads(zipped.read("Sts2Solver/Sts2Solver.json"))
             self.assertEqual(manifest["min_game_version"], "0.111.1")
             self.assertEqual(zipped.read("Sts2Solver/Sts2Solver.dll"), b"game-public/Sts2Solver.dll")
@@ -64,8 +67,8 @@ class BundleTests(unittest.TestCase):
 
     def test_wrong_runtime_is_rejected(self):
         package = self.packages["game-public"]
-        (package / "game-public").rename(package / "game-public-beta")
-        with self.assertRaisesRegex(ValueError, "错误的 Runtime"):
+        (package / "Sts2Solver.Runtime.dll").touch()
+        with self.assertRaisesRegex(ValueError, "额外的 Runtime"):
             bundle.assemble(self.packages, self.output, {})
 
     def test_mixed_dependencies_are_rejected(self):
@@ -99,7 +102,7 @@ class BundleTests(unittest.TestCase):
         (source / "src/Mod/GameTarget.props").write_text(
             "<Project><PropertyGroup><SolverGameTarget>game-public</SolverGameTarget>"
             "<SolverGameVersion>0.111.1</SolverGameVersion></PropertyGroup></Project>")
-        (game / "release_info.json").write_text(json.dumps({"version": "v0.114.0"}))
+        (game / "release_info.json").write_text(json.dumps({"version": "v0.115.0"}))
         with self.assertRaisesRegex(ValueError, "需要游戏 0.111.1"):
             bundle.inspect_source(source, "game-public", game)
 

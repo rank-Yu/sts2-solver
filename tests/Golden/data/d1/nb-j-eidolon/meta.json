@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "nb-j-eidolon",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-j-eidolon.json\u0022}",
-  "rulesSha256": "e482e78c73c91c397fc0001e858da51efcb947cb6cf40edae7f1c2f7d4b3ad54",
+  "rulesSha256": "792b4aff460664ed73e7b0e60d8ee96467e7281672e03a5f2f54b4971cc0dc74",
   "counts": {
     "roots": 1,
     "k1": 5,

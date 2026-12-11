@@ -57,6 +57,7 @@ public static partial class Kernel
     /// </summary>
     public static void RecordThievery(ref Exec x, byte owner)
     {
+        if (x.R.Mode == CombatMode.Blitz || x.B.Creature(owner).IsDead) return;
         if (!Registry.TryPower("THIEVERY_POWER", out ushort id))
             throw new UnsupportedException("偷窃需要 THIEVERY_POWER 的 Sts2Solver 定义。");
         int index = FindPower(x.B, owner, id);

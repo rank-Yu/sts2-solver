@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p12-vantom-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p12-vantom-boss.json\u0022}",
-  "rulesSha256": "721317eb7ba1e7be0fecd11242ce7f5971ede8e6cd21d4ebefcaa08e018642a6",
+  "rulesSha256": "1ac6b48f165bc822ac9e7ec50232e3649bcbfe2c60a234863bbf0b1112565350",
   "counts": {
     "roots": 1,
     "k1": 7,

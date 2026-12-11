@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "fool-arrow-shooter-death",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-fool-arrow-shooter-death.json\u0022}",
-  "rulesSha256": "9e46d05baa4d4e31da2fd92fda440239725680964f33edcd96a4ac1f67e6b2b3",
+  "rulesSha256": "9faa4a289f7a2a5fdaa1287285d6ffff5bc7dcbab3ec8b189b912bde6323ca63",
   "counts": {
     "roots": 1,
     "k1": 5,

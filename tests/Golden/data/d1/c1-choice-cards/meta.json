@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "c1-choice-cards",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-c1-choice-cards.json\u0022}",
-  "rulesSha256": "c5ad91083a3e09e6bd3fa647a98a5f26ab40b33271ea20fbc8760ce66bb49ea8",
+  "rulesSha256": "0524b78cda78ccb42178c55e87860cec66295c0fd704f9a5bf8471d18d1ea84b",
   "counts": {
     "roots": 1,
     "k1": 64,

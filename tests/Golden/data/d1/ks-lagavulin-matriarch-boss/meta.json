@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "ks-lagavulin-matriarch-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ks-lagavulin-matriarch-boss.json\u0022}",
-  "rulesSha256": "d0e1c5c655edfb22feab50d76e2f66932f2a2d0e1d52c92bf4b9f44ea85cee2e",
+  "rulesSha256": "91a8c315061ff7411ab4bacdfb56338a94390349aa0345bcbe885226b8003227",
   "counts": {
     "roots": 1,
     "k1": 7,

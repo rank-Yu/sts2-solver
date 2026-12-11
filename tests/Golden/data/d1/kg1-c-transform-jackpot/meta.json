@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "kg1-c-transform-jackpot",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg1-c-transform-jackpot.json\u0022}",
-  "rulesSha256": "c74427597136f5d10c9d085fc6e68f123db636e94c641dabc66b5eb342f09f75",
+  "rulesSha256": "cc0552754b295ca9d545e7570f81a9f4960207c719cdfb66fb27b5b6bdafdcb3",
   "counts": {
     "roots": 1,
     "k1": 14,

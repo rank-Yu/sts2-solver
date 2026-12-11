@@ -191,10 +191,9 @@ public sealed class TaintedPower : PowerDef
         return x.B.Powers[self.Index].Amount;
     }
 
-    public override void EndTurnRegular(ref Exec x, Listener self, Side side, bool participates)
+    public override void BeforeSideTurnStart(ref Exec x, Listener self, bool participates)
     {
-        if (side == Side.Enemy)
-            Kernel.SetPowerAmount(ref x.B, self.Owner, Id, 0);
+        if (participates) Kernel.RemovePowerAt(ref x.B, self.Index);
     }
 }
 

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "sw2-smart-bound-relic",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sw2-smart-bound-relic.json\u0022}",
-  "rulesSha256": "2315cf92076b48403c575341ff0aa0c721f77a4a112e6b85a0f035dc905533df",
+  "rulesSha256": "e86601a25561c83b4b32767a9f6b820481a2a631cd8ec856c10f7ab60739053a",
   "counts": {
     "roots": 1,
     "k1": 13,

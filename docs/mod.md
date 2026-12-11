@@ -6,9 +6,9 @@
 
 ## 安装包
 
-把 `Sts2Solver/` 目录放进游戏的 `mods/` 目录。根目录的 `Sts2Solver.dll` 是共用加载器，实际战斗代码放在 `game-public/Sts2Solver.Runtime.dll` 或 `game-public-beta/Sts2Solver.Runtime.dll`。包内还提供 `Sts2Solver.json`、`LICENSE` 和 `README.md`；游戏文件与 RitsuLib 不随包提供。
+把 `Sts2Solver/` 目录放进游戏的 `mods/` 目录。正式版直接运行 `Sts2Solver.dll` 中的战斗内核。测试版由游戏按清单加载 `Sts2Solver.Runtime.dll`，共用入口选择对应版本的内核。包内还提供 `Sts2Solver.json`、`LICENSE` 和 `README.md`；游戏文件与 RitsuLib 不随包提供。
 
-- 兼容性：正式版 v0.111.1、测试版 v0.114.0，清单要求 RitsuLib 至少 0.6.16。
+- 兼容性：正式版 v0.111.1、测试版 v0.115.0，清单要求 RitsuLib 至少 0.6.18。
 - 与 CombatSolver 共存：两个都正常启用，玩家可以都用来搜索，但每回合只能让一个执行。检测到 CombatSolver 已加载或等待加载时只写一行 `COEXIST` 日志，并把回合准备页面的接管限制在“执行本场战斗”进行中；只开自动搜索时页面只搜索不接管：照样在页面出现后搜索并显示计划，但不替换游戏的回合准备任务（CombatSolver 开着自动计算时会替换同一个任务）；玩家自己选，或按执行键让本 Mod 点完再执行，出牌阶段照常搜索；选牌页面的挂钩只在本 Mod 自己的回合准备会话里起作用，平时只观察不干预。两个求解器同时执行（自动出牌或代选）会互相干扰，本 Mod 发现选牌或局面对不上时按偏差暂停并交还手动操作。
 - 第三方内容不在支持范围内，导入时会明确拒绝。
 - 状态和错误写进游戏日志，条目前缀是 `[Sts2Solver]`。
@@ -33,13 +33,13 @@ dotnet build src/Mod -c Release -p:EnableModTesting=true
 | TestHost、测试入口与补丁 | 不编入 | 编入 |
 | `STS2_SOLVER_TEST_DIR` | 不读取 | 设置后进入测试循环 |
 
-游戏先加载与清单 ID 同名的 `Sts2Solver.dll`，它按实际游戏版本选择一个 Runtime，登记到同一个 Mod 后调用初始化入口。Core、Import 与界面代码编入该 Runtime。单分支开发构建只包含自己的 Runtime；双分支发布包的构建方式见[双分支打包](#双分支打包)。两种构建的 Mod ID 相同，不要同时安装。构建只写仓库里的 `artifacts/`，不碰玩家的游戏目录。测试版入口只在显式测试模式下注册测试补丁；正式版既没有测试补丁目录，也没有补丁注册逻辑。
+游戏先加载与清单 ID 同名的 `Sts2Solver.dll`，它按实际游戏版本调用对应的初始化入口。测试版由游戏从清单的 extra_dlls 字段加载运行程序集。Core、Import 与界面代码编入该 Runtime。单分支开发构建只包含自己的 Runtime；双分支发布包的构建方式见[双分支打包](#双分支打包)。两种构建的 Mod ID 相同，不要同时安装。构建只写仓库里的 `artifacts/`，不碰玩家的游戏目录。测试版入口只在显式测试模式下注册测试补丁；正式版既没有测试补丁目录，也没有补丁注册逻辑。
 
 不加载游戏就能检查两种包的编译边界（类型与程序集引用）：
 
 ```bash
-dotnet run --project tests/Architecture -c Release --no-build -- --mod artifacts/mod/Sts2Solver/game-public-beta/Sts2Solver.Runtime.dll
-dotnet run --project tests/Architecture -c Release --no-build -- --testing-mod artifacts/mod-testing/Sts2Solver/game-public-beta/Sts2Solver.Runtime.dll
+dotnet run --project tests/Architecture -c Release --no-build -- --mod artifacts/mod/Sts2Solver/Sts2Solver.Runtime.dll
+dotnet run --project tests/Architecture -c Release --no-build -- --testing-mod artifacts/mod-testing/Sts2Solver/Sts2Solver.Runtime.dll
 ```
 
 测试版的无头运行方法见 [测试与验证](testing.md#9-实机无头测试)。
@@ -54,8 +54,7 @@ dotnet run --project tests/Architecture -c Release --no-build -- --testing-mod a
 Sts2Solver/
 ├── Sts2Solver.dll
 ├── Sts2Solver.json
-├── game-public/Sts2Solver.Runtime.dll
-├── game-public-beta/Sts2Solver.Runtime.dll
+├── Sts2Solver.Runtime.dll
 ├── build-info.json
 ├── LICENSE
 └── README.md
@@ -70,7 +69,7 @@ python3 tools/release/build-bundle.py \
   --public-game /path/to/sts2-public \
   --beta-game /path/to/sts2-public-beta \
   --ritsu-root /path/to/RitsuLib \
-  --output artifacts/bundles/v0.2.26
+  --output artifacts/bundles/v0.2.27
 ```
 
 `--public-ref` 和 `--beta-ref` 也可以直接传提交号。脚本在启动时固定两个提交，导出到临时目录，分别构建正式 Runtime，再打包成一个 ZIP；不包含工作区未提交的改动，也不改玩家安装目录。根加载器使用正式版游戏引用构建，两边的加载器源码必须一致。输出目录必须是新目录，内含安装目录、ZIP、SHA256 和两份构建日志。`build-info.json` 记录各 Runtime 的代码提交、游戏版本、游戏提交及包内文件校验值。临时源码和编译目录在结束时清理。

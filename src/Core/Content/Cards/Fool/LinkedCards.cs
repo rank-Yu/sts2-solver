@@ -64,6 +64,7 @@ public sealed class Growth : CardDef
 [ContentId("OPTIMISM")]
 public sealed class Optimism : CardDef
 {
+    public override IReadOnlyList<string> VarNames => ["Cards"];
     public override void OnPlay(ref Exec x)
     {
         Span<int> selected = stackalloc int[x.B.HandCount];
@@ -71,7 +72,7 @@ public sealed class Optimism : CardDef
         for (int i = 0; i < x.B.HandCount; i++)
             if (x.B.Cards[i].Id == Registry.CardId<Sadness>()) selected[count++] = i;
         Kernel.ExhaustSelected(ref x, Pile.Hand, selected[..count]);
-        if (!x.NeedsChoice) Kernel.Draw(ref x, count, false);
+        if (!x.NeedsChoice) Kernel.Draw(ref x, count * FoolEffects.Int(ref x, 0), false);
     }
 }
 

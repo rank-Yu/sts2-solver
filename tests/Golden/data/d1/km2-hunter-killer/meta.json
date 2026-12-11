@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "km2-hunter-killer",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km2-hunter-killer.json\u0022}",
-  "rulesSha256": "fafdfbbabe37a7edb8888ee26b56c38e20d52d33a40e633be7fa81986636aaea",
+  "rulesSha256": "f7a17b0e08467381de7ca7a8b88660a6e36d750669d3093426a6381b4a69720d",
   "counts": {
     "roots": 1,
     "k1": 7,

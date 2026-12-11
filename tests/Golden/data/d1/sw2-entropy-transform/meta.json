@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "sw2-entropy-transform",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sw2-entropy-transform.json\u0022}",
-  "rulesSha256": "65ba73c17c90f07bcdd229e64aee3914b342d559c37c48f008136e69b21c7633",
+  "rulesSha256": "430b40eb0b0fb77f1158a0c845a642310403afa99a8dbd8b189dae2d87e1d545",
   "counts": {
     "roots": 1,
     "k1": 17,

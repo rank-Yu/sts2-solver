@@ -232,16 +232,11 @@ public static partial class Kernel
                 bool playerSideUnblocked = false;
                 for (int index = 0; index < count; index++)
                 {
-                    if ((results[index].Receiver == Limits.PlayerOwner
-                         || results[index].Receiver == Limits.OstyOwner
-                         || results[index].Receiver == Limits.WuppyOwner)
+                    if (results[index].Receiver == Limits.PlayerOwner
                         && results[index].UnblockedDamage > 0)
                         playerSideUnblocked = true;
                 }
-                // SuckPower.AfterAttack removes the player result paired with a pet hit, but keeps
-                // the pet hit itself; one native hit list therefore counts once when either the
-                // player or Osty took unblocked damage. A redirected hit with overkill spilling
-                // back to the player is still exactly one list, not two.
+                // Fossil Stalker counts each hit list that damaged the player.
                 if (playerSideUnblocked)
                     x.AttackSuckHitLists++;
             }
@@ -326,8 +321,13 @@ public static partial class Kernel
         decimal modified = HookDispatch.ModifyDamage(ref x, target, dealer, amount, props, hasCardSource, cardSource, capOnly);
         if (x.NeedsChoice)
             return false;
-        // CreatureCmd.GetDamageResults computes every redirect, Block and HP loss before
-        // BeforeDamageReceived. Retaliation may spend the same Block or kill a creature.
+        BeforeDamageReceivedHook before = new()
+        {
+            Target = target, Amount = modified, Props = props, Dealer = dealer, HasCardSource = hasCardSource, CardSource = cardSource,
+        };
+        HookDispatch.Dispatch(ref x, ref before, gatedByEnding: false);
+        if (x.NeedsChoice) return false;
+        // The game previews hit visuals before this hook, then resolves block and HP against the updated state.
         int first = count;
         int originalIndex = count++;
         DamageResult original;
@@ -381,12 +381,6 @@ public static partial class Kernel
                 BlockedDamage = original.BlockedDamage, WasBlockBroken = original.WasBlockBroken,
                 WasFullyBlocked = original.WasFullyBlocked };
         }
-        BeforeDamageReceivedHook before = new()
-        {
-            Target = target, Amount = modified, Props = props, Dealer = dealer, HasCardSource = hasCardSource, CardSource = cardSource,
-        };
-        HookDispatch.Dispatch(ref x, ref before, gatedByEnding: false);
-        if (x.NeedsChoice) return false;
         if (petIndex >= 0)
             LoseHp(ref x.B.Wuppy, Limits.WuppyOwner, results[petIndex].UnblockedDamage, props);
         if (blockOwner != target && redirect == target)
@@ -584,7 +578,7 @@ public static partial class Kernel
             // roster creatures: once removed, the dead enemy has no secondary-making power there. Native
             // reads IsPrimaryEnemy before RemoveAllPowersAfterDeath.
             bool isPrimary = !InRoster(x.B, owner) || IsPrimaryEnemy(x.B, owner);
-            if (deathPass && !acting)
+            if (deathPass && (!acting || x.B.Creature(owner).IsAlive))
             {
                 CompleteEnemyDeath(ref x, owner);
                 if (x.NeedsChoice)

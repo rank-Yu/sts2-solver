@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "ts-b-toolbox",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ts-b-toolbox.json\u0022}",
-  "rulesSha256": "5a0d9b09b735e7c1ff31e094e57c3b3cc2dde53c2c0fdbc99632c61743c8591c",
+  "rulesSha256": "61527310305290ec05d2393fc27a4b6b036b8a2e7caffc34dca67d77b70c9d7c",
   "counts": {
     "roots": 3,
     "k1": 42,

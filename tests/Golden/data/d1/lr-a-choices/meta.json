@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "lr-a-choices",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-lr-a-choices.json\u0022}",
-  "rulesSha256": "de3a279e1e1d0e2f511d760ec733f5afae626add5a911632a3f79027b2015fd7",
+  "rulesSha256": "ff308832bc68e43f1dd7c4723ca77c53b7cbc607314f6c08c045e2aab2a6aed4",
   "counts": {
     "roots": 1,
     "k1": 55,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "k2-temporary-strength-artifact",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-k2-temporary-strength-artifact.json\u0022}",
-  "rulesSha256": "30c38394d89b6da21a0b3b66bce432fcc08a0bdb908def98e4c44499eee06caf",
+  "rulesSha256": "e78c651a41de1af6c32dc3d93897fde9914f4ab832d30acd8aab85b7391bb1df",
   "counts": {
     "roots": 1,
     "k1": 7,

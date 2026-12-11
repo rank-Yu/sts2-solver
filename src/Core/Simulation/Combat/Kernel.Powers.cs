@@ -54,14 +54,16 @@ public static partial class Kernel
     /// <c>CorePowerSupport</c>'s <c>targetDeathTriggersFatal</c>: every power on the target allows its
     /// owner's death to count as a fatal kill (HandOfGreed, Feed, TheHunt).
     /// </summary>
-    public static bool TargetDeathTriggersFatal(in Battle battle, byte owner)
+    public static bool TargetDeathTriggersFatal(in Battle battle, byte owner, bool allowMinions = false)
     {
         for (int index = 0; index < battle.PowerCount; index++)
         {
             ref readonly Power power = ref battle.Powers[index];
             if (power.Owner != owner)
                 continue;
-            if (!Registry.Power(power.Id).ShouldOwnerDeathTriggerFatal(battle,
+            var definition = Registry.Power(power.Id);
+            if (allowMinions && definition.NativeId == "MINION_POWER") continue;
+            if (!definition.ShouldOwnerDeathTriggerFatal(battle,
                     new Listener(ListenerKind.Power, (byte)index, owner)))
                 return false;
         }

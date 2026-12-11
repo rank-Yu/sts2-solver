@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <SolverGameTarget>game-public-beta</SolverGameTarget>
-    <SolverGameVersion>0.114.0</SolverGameVersion>
+    <SolverGameVersion>0.115.0</SolverGameVersion>
     <RitsuLibReferenceTarget>0.114.0</RitsuLibReferenceTarget>
   </PropertyGroup>
 </Project>

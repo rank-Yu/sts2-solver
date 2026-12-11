@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "nb-i-sacrifice",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-i-sacrifice.json\u0022}",
-  "rulesSha256": "ff5dee5a47ea0a75a7b67259d991cf6e54e6b860a856599bbd973e56757470b5",
+  "rulesSha256": "f14e5b070901656b616d36c31741450642a15640cc13a53889eb6f857e719a45",
   "counts": {
     "roots": 1,
     "k1": 4,

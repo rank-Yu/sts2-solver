@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p12-the-kin-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p12-the-kin-boss.json\u0022}",
-  "rulesSha256": "edfe704a3a241af9491b3b01326d9fa7380267f928e7b8114360323a3581e81d",
+  "rulesSha256": "0dfbfcaa9051fdd755f433dd8af52b7f228816678bded43b595a041ca5c83d68",
   "counts": {
     "roots": 1,
     "k1": 17,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "kg2-b-stomp",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-b-stomp.json\u0022}",
-  "rulesSha256": "da2dccc5b79f918065a85758206d772813a39b9c70ad74f2333e9badd14dfa9c",
+  "rulesSha256": "66f5be243011661a603c95b3899d56929ad516c79e5616193f662b0c72a149fe",
   "counts": {
     "roots": 1,
     "k1": 13,

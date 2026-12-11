@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "r3-a-distilled-chaos",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r3-a-distilled-chaos.json\u0022}",
-  "rulesSha256": "3499bfb03d99c4feead501753cfd6efa40b36eabe21c2c7a7abec35337eba4dd",
+  "rulesSha256": "d9411917475c858572999b57baac6fca04de37fecc902bedd55f855261669d5b",
   "counts": {
     "roots": 1,
     "k1": 10,

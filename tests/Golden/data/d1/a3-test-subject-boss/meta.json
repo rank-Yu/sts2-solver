@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "a3-test-subject-boss",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-test-subject-boss.json\u0022}",
-  "rulesSha256": "1c0604c45b3cf8f859438c1cb6708a93be9ffb550fbeea2a03fc100e7c160cce",
+  "rulesSha256": "f07a8dd1d45264952dce182bc9d7009f2cc30c6838740bfe30b317954c2a3dcf",
   "counts": {
     "roots": 1,
     "k1": 7,

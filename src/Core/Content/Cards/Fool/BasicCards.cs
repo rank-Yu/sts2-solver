@@ -376,11 +376,30 @@ public sealed class Wrest : CardDef
 [ContentId("STEADY_CADENCE")]
 public sealed class SteadyCadence : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Damage", "CalculationBase", "CalculationExtra"];
+    public override IReadOnlyList<string> VarNames => ["CalculationBase", "CalculationExtra"];
     public override void OnPlay(ref Exec x)
     {
-        FoolEffects.Attack(ref x);
-        if (!x.NeedsChoice) Kernel.Draw(ref x, FoolEffects.Var(ref x, 1) + FoolEffects.Var(ref x, 2) * Kernel.MelodiesThisTurn(x.B), false);
+        Kernel.Draw(ref x, FoolEffects.Var(ref x, 0) + FoolEffects.Var(ref x, 1) * Kernel.MelodiesThisTurn(x.B), false);
+        if (x.NeedsChoice) return;
+        ref FoolState fool = ref x.B.Fool;
+        fool.MelodyEpoch++;
+        fool.Started = default;
+        fool.Finished = default;
+        int power = Kernel.FindPower(x.B, Limits.PlayerOwner, Registry.PowerId<LullabyPower>());
+        fool.EarlierLullabyPayments <<= 1;
+        if (power >= 0)
+        {
+            fool.EarlierLullabyPayments |= (uint)x.B.Powers[power].Aux0;
+            x.B.Powers[power].Aux0 = 0;
+        }
+        fool.EarlierBatonPayments <<= 1;
+        for (int i = 0; i < x.R.Relics.Count; i++)
+        {
+            if (Registry.Relic(x.B.GetRelic(x.R, i).Id) is not Relics.ConductorsBaton) continue;
+            ref RelicState baton = ref x.B.RelicState(x.R, i);
+            fool.EarlierBatonPayments |= (uint)baton.Counter;
+            baton.Counter = 0;
+        }
     }
 }
 
@@ -397,10 +416,11 @@ public sealed class RhythmStrike : CardDef
 [ContentId("HARMONIC_SHIELD")]
 public sealed class HarmonicShield : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["CalculationBase", "CalculationExtra"];
+    public override IReadOnlyList<string> VarNames => ["Block", "CalculationBase", "CalculationExtra"];
     public override void OnPlay(ref Exec x)
     {
-        Kernel.GainBlock(ref x, Limits.PlayerOwner, FoolEffects.Var(ref x, 0) + FoolEffects.Var(ref x, 1) * Kernel.MelodiesThisTurn(x.B), ValueProps.Move, true);
+        int gains = FoolEffects.Int(ref x, 1) + FoolEffects.Int(ref x, 2) * Kernel.MelodiesThisTurn(x.B);
+        for (int i = 0; i < gains && !x.NeedsChoice; i++) FoolEffects.Block(ref x);
     }
 }
 
@@ -495,7 +515,7 @@ public sealed class SongPath : CardDef
 [ContentId("TUNE")]
 public sealed class Tune : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Cards"];
+    public override IReadOnlyList<string> VarNames => ["TunePower"];
     public override IReadOnlyList<string> AppliedPowers => ["TUNE_POWER"];
     public override void OnPlay(ref Exec x)
     {

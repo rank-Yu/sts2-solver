@@ -8,11 +8,27 @@ public sealed class ShowOffPower : FoolBuff
 {
     public override bool IsInstanced => true;
     public override bool IsIdentityContent => true;
+    // Aux2 holds the shot's card identity until its attack starts; the sign marks the active command.
+    public override void AfterArrowShot(ref Exec x, Listener self, int arrow)
+    {
+        if (arrow >= 0 && x.B.Powers[self.Index].Aux2 == 0)
+            x.B.Powers[self.Index].Aux2 = checked((short)Kernel.EnsureFoolCardIdentity(ref x));
+    }
+
+    public override void BeforeAttack(ref Exec x, Listener self, byte attacker, ValueProps props)
+    {
+        ref Power power = ref x.B.Powers[self.Index];
+        if (attacker == self.Owner && power.Aux2 > 0 && power.Aux2 == x.Card.FoolIdentity)
+            power.Aux2 = (short)-power.Aux2;
+    }
+
     public override void AfterDeath(ref Exec x, Listener self, byte creature, bool wasRemovalPrevented,
         bool hasCardSource, in Card cardSource)
     {
-        if (self.Owner != Limits.PlayerOwner || !Kernel.IsEnemyOwner(creature)
-            || !Kernel.TargetDeathTriggersFatal(x.B, creature)) return;
+        if (wasRemovalPrevented || !hasCardSource || !Kernel.IsEnemyOwner(creature)
+            || x.B.Powers[self.Index].Aux2 >= 0 || -x.B.Powers[self.Index].Aux2 != cardSource.FoolIdentity
+            || Kernel.FindPower(x.B, creature, Registry.PowerId<IllusionPower>()) >= 0
+            || !Kernel.TargetDeathTriggersFatal(x.B, creature, allowMinions: true)) return;
         Power power = x.B.Powers[self.Index];
         if (power.Aux0 > 0)
             for (int i = 0; i < x.B.CardCount; i++)
@@ -32,8 +48,17 @@ public sealed class ShowOffPower : FoolBuff
         }
         Kernel.RemovePowerAt(ref x.B, self.Index);
     }
-    public override void EndTurnRegular(ref Exec x, Listener self, Side side, bool participates)
+    public override void AfterAttack(ref Exec x, Listener self, byte attacker)
     {
-        if (participates) Kernel.RemovePowerAt(ref x.B, self.Index);
+        short shot = x.B.Powers[self.Index].Aux2;
+        if (attacker == self.Owner && shot < 0 && -shot == x.Card.FoolIdentity)
+            Kernel.RemovePowerAt(ref x.B, self.Index);
+    }
+
+    public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
+    {
+        short shot = x.B.Powers[self.Index].Aux2;
+        if (shot != 0 && Math.Abs((int)shot) == play.Card.FoolIdentity)
+            Kernel.RemovePowerAt(ref x.B, self.Index);
     }
 }

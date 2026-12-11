@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "relic-byrdine",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022fixtures/flash-relic-byrdine.json\u0022}",
-  "rulesSha256": "11606efe8f9a95aad30aa75400afabb87c1d1848eb3e14cf3f59aaede30e64a8",
+  "rulesSha256": "f462dee3fbd216015629ec3b53e777092fb9097d6b4fbb7aa19dcce4c9bb46a2",
   "counts": {
     "roots": 1,
     "k1": 4,

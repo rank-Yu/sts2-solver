@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "mb-entropic-brew",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-mb-entropic-brew.json\u0022}",
-  "rulesSha256": "fb8bb380492a5766ee9a62af224784a4d6fcccd7294364d825da1d2f1810e89c",
+  "rulesSha256": "20b1ddfb208c5b777a381c7e661c33cd1cec4e89e0a2f19b457f184bd48d6e32",
   "counts": {
     "roots": 1,
     "k1": 10,

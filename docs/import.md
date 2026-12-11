@@ -135,7 +135,7 @@ Battle battle = BattleImporter.Import(combatState, player, rules, options);
 `Card.PlaysRecordRisk` 与 `Rules.PowerDeathHistoryRisk` 不是游戏数据，而是原引擎 `CardOnPlayMirrors.ResolveDispatchKind`、`AfterDeathMirrors.ResolveDispatchKind` 的镜像覆盖率。本仓库不重写这套推断逻辑，而是把结果冻结为 `src/Import/Combat/MirrorRiskTables.cs`：
 
 - 导出源：CombatSolver `src/Flash/Bridge/FlashRulesCompiler.cs` 的同一查询，源提交 `a62f1850`；导出钩子在 CombatSolver `flash/m0` 的 `91641ff0`（环境变量 `M2A3_RULES_TABLES_DUMP`）。
-- 当前表保存 0.114.0 的 719 张卡牌、318 种 Power 的明确风险值，覆盖求解器已注册的全部卡牌与 Power。原生另有 6 张卡牌、3 种 Power 未注册且没有风险值，遇到它们仍显式拒绝。
+- 当前表保存 0.115.0 的 719 张卡牌、318 种 Power 的明确风险值，覆盖求解器已注册的全部卡牌与 Power。原生另有 6 张卡牌、4 种 Power 未注册且没有风险值，遇到它们仍显式拒绝。
 - 当前内核直接结算的内容也在同一张表中给出值；运行时不按游戏版本、类型命名空间或例外名单覆盖。
 - 表里没有的 id 以 `missing-mirror-risk` 显式拒绝，不默认为 false。
 - `--rules-table-check` 检查所有已注册内容都有值、表中所有 id 都存在于当前 `ModelDb.All`，并列出尚未映射的原生内容。

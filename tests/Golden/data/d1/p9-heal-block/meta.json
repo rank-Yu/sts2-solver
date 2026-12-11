@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p9-heal-block",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-heal-block.json\u0022}",
-  "rulesSha256": "8444b74b241244f9501f38a5c0b25efad188909f7f4c018b04dad97cffcf22a8",
+  "rulesSha256": "9591d0b6b22514b874f64f0ab3cb2f70cebbff927e1982dd7613b38e885e4a5c",
   "counts": {
     "roots": 1,
     "k1": 78,

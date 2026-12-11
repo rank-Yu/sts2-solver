@@ -85,22 +85,11 @@ internal sealed partial class Scorer
                 return CardAccess(window.Draws(battle, amount) * context.AverageCardValue);
             case StrategicKind.Lullaby when power.Aux0 == 0 && window.CanComplete:
                 return new(0, (int)Math.Clamp(openBlockableDamage, 0, amount), 0, 0, 0);
-            case StrategicKind.Tune when window.CanGainKi:
-                return CardAccess(TuneUpgrades(battle, amount) * Math.Max(1, context.AverageCardValue / 2));
+            case StrategicKind.Tune when window.CanGainKi && window.CanImpale:
+                return Damage(amount, context.EnemyHp);
             default:
                 return default;
         }
-    }
-
-    private int TuneUpgrades(in Battle battle, int amount)
-    {
-        int count = 0;
-        for (int i = 0; i < battle.HandCount; i++)
-        {
-            ref readonly Card card = ref battle.Cards[i];
-            if (card.Upgrade < Rules.Card(card.Id, card.Upgrade).MaxUpgradeLevel) count++;
-        }
-        return Math.Min(count, amount);
     }
 
     // The opening projection prices only the effect gained by playing this copy.
@@ -123,7 +112,7 @@ internal sealed partial class Scorer
                 if (!CanGainMelody(battle, CardTag.Cho)) return 0;
                 break;
             case "VIOLENT_CHORD":
-                return CanGainMelody(battle, CardTag.Wah) ? DamageAcrossTargets(battle, gain) : 0;
+                return CanGainMelody(battle, CardTag.Wah) ? gain : 0;
             default:
                 throw new ArgumentOutOfRangeException(nameof(cardId));
         }

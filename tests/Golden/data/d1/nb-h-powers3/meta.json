@@ -1,14 +1,14 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "nb-h-powers3",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-nb-h-powers3.json\u0022}",
-  "rulesSha256": "5b1a97e59671b5dda7b35f0d686d3402f3199591b1149fb9977719d75cf905f2",
+  "rulesSha256": "6d20913d8b8f5ab7463ee36d61bf11a4a1d591bd883ea13a60784c85bb5f4e15",
   "counts": {
     "roots": 1,
     "k1": 14,
     "walks": 32,
-    "walkStates": 1346,
+    "walkStates": 1345,
     "transitions": 1315
   }
 }

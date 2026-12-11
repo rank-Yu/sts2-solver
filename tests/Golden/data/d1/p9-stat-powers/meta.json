@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p9-stat-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-stat-powers.json\u0022}",
-  "rulesSha256": "d3e4295de97c814e728bdd5adf71548cb744806e83da5c32fa84372806f36bab",
+  "rulesSha256": "48f50cb1cc741c633d1a64a5b13060aa258ad5d98fd9360b746bfbe70f6d1ba6",
   "counts": {
     "roots": 1,
     "k1": 6,

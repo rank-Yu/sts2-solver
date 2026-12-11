@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "lr-b-decisions",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-lr-b-decisions.json\u0022}",
-  "rulesSha256": "4afb6bade5fdf5370f93cac42e8c7c4719138ad160f9bf9a310ccec043364e77",
+  "rulesSha256": "80ce4caf6ee13988fc040b2759b5d8604b50c4b078bd44ae9319eb0e5fe06194",
   "counts": {
     "roots": 1,
     "k1": 136,

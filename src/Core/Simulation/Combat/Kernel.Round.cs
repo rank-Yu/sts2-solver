@@ -289,7 +289,9 @@ public static partial class Kernel
     {
         battle.Fool.Started = default;
         battle.Fool.Finished = default;
-        battle.Fool.FirstPlay = default;
+        battle.Fool.MelodyEpoch = 0;
+        battle.Fool.EarlierLullabyPayments = 0;
+        battle.Fool.EarlierBatonPayments = 0;
         battle.Fool.MelodyCount = 0;
         for (Counter counter = Counter.CardsPlayedThisTurn; counter <= Counter.EnergySpentThisTurn; counter++)
             battle.SetCounter(counter, 0);

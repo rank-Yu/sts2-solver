@@ -6,7 +6,7 @@ internal static class RuntimeTarget
     internal static string ForGameVersion(string version) => version.TrimStart('v') switch
     {
         "0.111.1" => "game-public",
-        "0.114.0" => "game-public-beta",
+        "0.115.0" => "game-public-beta",
         _ => throw new NotSupportedException($"Sts2Solver does not support game {version}."),
     };
 }

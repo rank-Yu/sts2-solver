@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "dx3-lamp-envenom",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-dx3-lamp-envenom.json\u0022}",
-  "rulesSha256": "120186d01ffe96955d0c9951510dcc9900740deddbfc9920f32eaf763849d836",
+  "rulesSha256": "7100e8cef3ceeb06920f49dd5eb8f144bd9db771be209c985006db76f6eb9e75",
   "counts": {
     "roots": 1,
     "k1": 26,

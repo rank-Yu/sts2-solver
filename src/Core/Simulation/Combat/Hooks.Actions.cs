@@ -12,7 +12,7 @@ public interface IActionHook
 public readonly struct CardPlayInfo
 {
     public CardPlayInfo(in Card card, byte target, int playIndex, int playCount, Pile resultPile,
-        int position = -1)
+        int position = -1, CardTag newMelodies = 0, bool hasAllMelodies = false, int melodyEpoch = 0)
     {
         Card = card;
         Target = target;
@@ -20,10 +20,16 @@ public readonly struct CardPlayInfo
         PlayCount = playCount;
         ResultPile = resultPile;
         Position = position;
+        NewMelodies = newMelodies;
+        HasAllMelodies = hasAllMelodies;
+        MelodyEpoch = melodyEpoch;
     }
 
     public Card Card { get; }
 
+    public CardTag NewMelodies { get; }
+    public bool HasAllMelodies { get; }
+    public int MelodyEpoch { get; }
     public byte Target { get; }
 
     public int PlayIndex { get; }
@@ -42,9 +48,9 @@ public readonly struct CardPlayInfo
     internal CardPlayInfo Refresh(in Battle battle, int playPosition)
     {
         if ((uint)playPosition >= (uint)battle.PlayCount)
-            return new(Card, Target, PlayIndex, PlayCount, ResultPile, -1);
+            return new(Card, Target, PlayIndex, PlayCount, ResultPile, -1, NewMelodies, HasAllMelodies, MelodyEpoch);
         int position = Piles.Start(battle, Pile.Play) + playPosition;
-        return new(battle.Cards[position], Target, PlayIndex, PlayCount, ResultPile, position);
+        return new(battle.Cards[position], Target, PlayIndex, PlayCount, ResultPile, position, NewMelodies, HasAllMelodies, MelodyEpoch);
     }
 }
 

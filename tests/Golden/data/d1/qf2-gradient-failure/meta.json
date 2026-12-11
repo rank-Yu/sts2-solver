@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "qf2-gradient-failure",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf2-gradient-failure.json\u0022}",
-  "rulesSha256": "ae2124e50428ebffe70e41c743fab8ae747b1f078cb82f2fb861466eb88b1b43",
+  "rulesSha256": "7434dbe265ccd8058ed0a3a3ec3c02492bef2009a1291e3301000f9291ad46e8",
   "counts": {
     "roots": 5,
     "k1": 53,

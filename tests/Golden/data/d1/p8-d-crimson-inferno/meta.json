@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p8-d-crimson-inferno",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p8-d-crimson-inferno.json\u0022}",
-  "rulesSha256": "549d0397bc189e95fee602da25191f070f84ff7952b48ed4d27d1a91d2a576ac",
+  "rulesSha256": "0334a76569ba81ae81503afbe598afa655cbd0e6bace17958340301eabe6862c",
   "counts": {
     "roots": 1,
     "k1": 14,

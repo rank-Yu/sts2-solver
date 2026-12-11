@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "df-h-creator",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-df-h-creator.json\u0022}",
-  "rulesSha256": "de85770faf7227bc2a03de69c2df207540966922ab195f3a18628c7400668ebe",
+  "rulesSha256": "e10d3827bdc562a3bd31089947a63e244e36836f65687e299d62db15551ea209",
   "counts": {
     "roots": 1,
     "k1": 8,

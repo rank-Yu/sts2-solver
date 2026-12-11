@@ -101,9 +101,9 @@ public sealed class ConductorsBaton : RelicDef
     }
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
-        if (x.B.RelicState(x.R, self.Index).Counter != 0 || Kernel.MelodiesThisTurn(x.B) < 3
-            || !Kernel.IsInProgress(x.B)) return;
-        x.B.RelicState(x.R, self.Index).Counter = 1;
+        if (!Kernel.IsInProgress(x.B)
+            || !Kernel.ClaimMelodyCompletion(play, x.B.Fool.MelodyEpoch, ref x.B.RelicState(x.R, self.Index).Counter,
+                ref x.B.Fool.EarlierBatonPayments)) return;
         Kernel.ApplyPower(ref x, Limits.PlayerOwner, Registry.PowerId<ConductorsBatonPower>(), 1, Limits.PlayerOwner);
     }
 }

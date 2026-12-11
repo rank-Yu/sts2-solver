@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p7-class3-cards",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p7-class3-cards.json\u0022}",
-  "rulesSha256": "1a8a807c69653d5c317bea9ba87ace959dfd483daeb8338c220d632043d98560",
+  "rulesSha256": "3502bf0ee104f0444fe9695bf47f429fbb0c9c282e87a66a63f7a5c6423c05a2",
   "counts": {
     "roots": 1,
     "k1": 9,

@@ -31,7 +31,11 @@ public struct FoolState
     public ushort NextCardIdentity;
     public MelodyCounts Started;
     public MelodyCounts Finished;
-    public MelodyCounts FirstPlay;
+    // A nested autoplay can reset melodies before an outer play receives its hooks.
+    // Only the current completion survives an action boundary.
+    public int MelodyEpoch;
+    public uint EarlierLullabyPayments;
+    public uint EarlierBatonPayments;
     public int MelodyCount;
     public int SadnessGenerated;
     // Per-action command identities. Zero at stable boundaries.
@@ -53,23 +57,38 @@ public static partial class Kernel
     public static bool PlayedMelody(in Battle battle, CardTag melody)
         => battle.Fool.Started[MelodyIndex(melody)] > 0;
 
-    public static bool FirstMelodyPlay(ref Exec x, CardTag melody)
-        => x.PlayIndex == 0 && x.B.Fool.FirstPlay[MelodyIndex(melody)] == x.PlayIdentity
-            && x.PlayIdentity != 0;
-
     private static int MelodyIndex(CardTag melody) => melody switch
     {
         CardTag.Wah => 0, CardTag.Cho => 1, CardTag.Ki => 2,
         _ => throw new ArgumentOutOfRangeException(nameof(melody)),
     };
 
-    private static void RecordMelodyStarted(ref Exec x, CardTag tags)
+    private static CardTag RecordMelodyStarted(ref Exec x, CardTag tags)
     {
+        CardTag gained = 0;
         for (int i = 0; i < 3; i++)
         {
-            if ((tags & (CardTag)((int)CardTag.Wah << i)) == 0) continue;
-            if (x.B.Fool.Started[i]++ == 0) x.B.Fool.FirstPlay[i] = x.PlayIdentity;
+            CardTag melody = (CardTag)((int)CardTag.Wah << i);
+            if ((tags & melody) != 0 && x.B.Fool.Started[i]++ == 0) gained |= melody;
         }
+        return gained;
+    }
+
+    public static bool ClaimMelodyCompletion(in CardPlayInfo play, int epoch, ref int currentPaid, ref uint earlierPaid)
+    {
+        if (!play.HasAllMelodies) return false;
+        if (play.MelodyEpoch == epoch)
+        {
+            if (currentPaid != 0) return false;
+            currentPaid = 1;
+            return true;
+        }
+        int distance = epoch - play.MelodyEpoch;
+        if (distance > 32) throw new CapacityException("NestedMelodyCompletions", 32);
+        uint bit = 1u << (distance - 1);
+        if ((earlierPaid & bit) != 0) return false;
+        earlierPaid |= bit;
+        return true;
     }
 
     private static void RecordMelodyFinished(ref Battle battle, CardTag tags)
@@ -125,7 +144,9 @@ public static partial class Kernel
             }
         }
         battle.Fool.NextCardIdentity = checked((ushort)next);
-        battle.Fool.FirstPlay = default;
+        battle.Fool.MelodyEpoch = 0;
+        battle.Fool.EarlierLullabyPayments = 0;
+        battle.Fool.EarlierBatonPayments = 0;
         battle.Fool.AttackSerial = 0;
         battle.Fool.ActiveAttack = 0;
         battle.HistoryCourseCard.FoolIdentity = 0;

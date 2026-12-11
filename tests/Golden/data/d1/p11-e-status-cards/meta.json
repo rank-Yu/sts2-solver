@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p11-e-status-cards",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p11-e-status-cards.json\u0022}",
-  "rulesSha256": "ef6d9477cacb75974344a17560204e36d056b7f4df745f06946c90d0d4362bf2",
+  "rulesSha256": "001290ed32a8436c999618808ddda1ceeae3e62945d36dc4f8049436cee7d24c",
   "counts": {
     "roots": 1,
     "k1": 5,

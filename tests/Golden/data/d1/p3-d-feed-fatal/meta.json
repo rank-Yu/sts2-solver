@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p3-d-feed-fatal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p3-d-feed-fatal.json\u0022}",
-  "rulesSha256": "83b102889409d05b9ddd28f349f9fa4de2ae1c05690a9f2a49b144919392a6bb",
+  "rulesSha256": "5b93fe052f97031526f6b9d212e77c7f6bce1f98aaaca9f09bd8493cc192b4ae",
   "counts": {
     "roots": 1,
     "k1": 3,

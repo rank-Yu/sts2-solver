@@ -370,7 +370,7 @@ dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check
 
 ```bash
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-show-off-growth.json growth-target:ShowOff:1 play:0:255 play:0:255 recapture growth-target:ShowOff:1 growth-reward:ShowOff:0 play:0:2 growth-reward:ShowOff:1
-dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-show-off-growth.json play:0:255 play:0:255 end growth-target:ShowOff:0 growth-reward:ShowOff:0
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-show-off-growth.json play:0:255 play:0:255 end growth-target:ShowOff:1 growth-reward:ShowOff:0
 ```
 
 ### 新模式组合回归
@@ -581,7 +581,7 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 
 荆棘在佣兵攻击期间将其击杀后，重新导入战斗并核对尚未追回的金币：
 
-    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/thorns-gremlin-merc-theft.json potion:0:255 end recapture outstanding-gold:20
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/thorns-gremlin-merc-theft.json potion:0:255 end recapture outstanding-gold:0
 
 攻击命中触发灾厄或中毒时，额外伤害在滑溜消耗层数前结算：
 
@@ -598,3 +598,17 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 | `ordered-sly-discard.json` | `play:0:255:1,0` |
 | `ordered-draw-to-hand.json` | `end:1,0` |
 | `ordered-stratagem.json` | `play:0:255:1,0` |
+
+### v0.115.0 回合触发差分
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-cadence-reacquire.json play:0:2 play:0:255 recapture play:0:2 play:0:255
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-cadence-untagged.json play:0:255 recapture
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/regent-bombardment-upgrade.json random:1094315423:150
+```
+
+回合开始时，让「混乱」自动打出并重放高射炮，同时消耗已排队的状态牌。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/mayhem-flak-cannon-replay.json end recapture
+```

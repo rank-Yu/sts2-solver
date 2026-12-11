@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "qf3-mayhem-summon-forth",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qf3-mayhem-summon-forth.json\u0022}",
-  "rulesSha256": "6068723b795a7fd72c87470cec7aac2105124868493e4c6fa782dd1744e3b79a",
+  "rulesSha256": "0c7c1c59215805d94b72d3b5a4995fd254b203a102cc3aeddf4ce48d457371d1",
   "counts": {
     "roots": 1,
     "k1": 1,

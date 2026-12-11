@@ -1,4 +1,4 @@
-// 0.114.0 native closure, reviewed against
+// 0.115.0 native closure, reviewed against
 // CombatSolver b2a5c474 src/Search/StrategicHpRecoveryBound.Components.cs,
 // src/Prediction/PredictionModHookSubscriberCapture.cs and the installed native IL.
 // MIT, Copyright (c) 2026 Torch1230 and contributors.
@@ -16,7 +16,7 @@ internal static class HealingSourceAudit
     // The game embeds its source revision in each platform's managed assembly.
     internal static readonly bool IsCurrentNativeAssembly =
         typeof(AbstractModel).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
-            == "0.1.0+a7b9a9c09622442b9f0cb1a64310a7503b38efa4";
+            == "0.1.0+5b7e59a80e72ecce9b65546a7fcf7bd1baa35a07";
 
     internal static bool IsNonHealingModeSource(AbstractModel source)
         => source is DreadRunModel or BlitzRunModel

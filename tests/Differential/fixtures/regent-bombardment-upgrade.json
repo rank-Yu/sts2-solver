@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "regent-bombardment-upgrade",
+  "cards": [],
+  "generatedScenarioPath": "tests/Differential/fixtures/regent-bombardment-upgrade.spec.json",
+  "gameModeForTest": "Daily"
+}

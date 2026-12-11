@@ -106,24 +106,12 @@ public sealed class Flatten : CardDef
 
 }
 
-/// <summary><c>Fear</c>: player attack, then Vulnerable on the target (<c>CorePowerSupport</c>).</summary>
 [ContentId("FEAR")]
 public sealed class Fear : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Damage", "VulnerablePower"];
-
+    public override IReadOnlyList<string> VarNames => ["VulnerablePower"];
     public override void OnPlay(ref Exec x)
-    {
-        CardEffects.GeneralAttack(ref x, 0);
-        if (x.NeedsChoice)
-            return;
-        // CorePowerSupport.ApplyCardPowers runs ApplyEnemyDeathPowers after the mirror attack
-        // and before the card-specific compensation, so the debuff sees the post-death target.
-        Kernel.ApplyEnemyDeathPowers(ref x);
-        if (x.NeedsChoice)
-            return;
-        CardEffects.ApplyToTarget(ref x, Registry.PowerId<Powers.VulnerablePower>(), 1);
-    }
+        => CardEffects.ApplyToTarget(ref x, Registry.PowerId<Powers.VulnerablePower>(), 0);
 }
 
 [ContentId("SOW")]
@@ -213,7 +201,7 @@ public sealed class Reave : CardDef
 [ContentId("SCULPTING_STRIKE")]
 public sealed class SculptingStrike : CardDef
 {
-    public override IReadOnlyList<string> VarNames => ["Damage"];
+    public override IReadOnlyList<string> VarNames => ["Damage", "Cards"];
 
     public override void OnPlay(ref Exec x) => CardEffects.GeneralAttack(ref x, 0);
 
@@ -226,14 +214,15 @@ public sealed class SculptingStrike : CardDef
             if (!x.B.Cards[index].HasKeyword(Keywords.Ethereal))
                 options[count++] = index;
         }
-        Span<int> selected = stackalloc int[1];
-        if (!Kernel.ChooseCards(ref x, ChoiceEffect.ApplyEthereal, Pile.Hand, options[..count], 1,
+        Span<int> selected = stackalloc int[count];
+        if (!Kernel.ChooseCards(ref x, ChoiceEffect.ApplyEthereal, Pile.Hand, options[..count],
+                (int)CardEffects.Var(x.B, x.R, x.Card, 1),
                 selected, out int chosen))
         {
             return;
         }
-        if (chosen > 0)
-            Piles.At(ref x.B, Pile.Hand, selected[0]).AddKeyword(Keywords.Ethereal);
+        for (int i = 0; i < chosen; i++)
+            Piles.At(ref x.B, Pile.Hand, selected[i]).AddKeyword(Keywords.Ethereal);
     }
 }
 

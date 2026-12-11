@@ -20,15 +20,10 @@ public sealed class ConductorsBatonPower : FoolBuff
 [ContentId("YAH_POWER")]
 public sealed class YahPower : FoolBuff
 {
-    public override void BeforeSideTurnStart(ref Exec x, Listener self, bool participates)
-    {
-        if (participates) x.B.Powers[self.Index].Aux0 = 0;
-    }
     public override void AfterArrowDislodged(ref Exec x, Listener self, byte target, int arrow,
         bool hasCardSource, in Card cardSource)
     {
-        if (self.Owner != Limits.PlayerOwner || x.B.Powers[self.Index].Aux0 != 0) return;
-        x.B.Powers[self.Index].Aux0 = 1;
+        if (self.Owner != Limits.PlayerOwner) return;
         Kernel.GainEnergy(ref x, x.B.Powers[self.Index].Amount);
     }
 }
@@ -52,10 +47,6 @@ public sealed class KiVersePower : FoolBuff
                 ? playCount + 1 : playCount;
     public override void AfterModifyingCardPlayCount(ref Exec x, Listener self, in Card card)
         => Kernel.ModifyPowerAmount(ref x.B, self.Owner, Id, x.B.Powers[self.Index].Amount - 1);
-    public override void EndTurnRegular(ref Exec x, Listener self, Side side, bool participates)
-    {
-        if (participates) Kernel.RemovePowerAt(ref x.B, self.Index);
-    }
 }
 
 [ContentId("ENNUI_POWER")]
@@ -82,9 +73,9 @@ public sealed class LullabyPower : FoolBuff
     }
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
-        if (self.Owner != Limits.PlayerOwner || x.B.Powers[self.Index].Aux0 != 0
-            || Kernel.MelodiesThisTurn(x.B) < 3 || !Kernel.IsInProgress(x.B)) return;
-        x.B.Powers[self.Index].Aux0 = 1;
+        if (self.Owner != Limits.PlayerOwner || !Kernel.IsInProgress(x.B)
+            || !Kernel.ClaimMelodyCompletion(play, x.B.Fool.MelodyEpoch, ref x.B.Powers[self.Index].Aux0,
+                ref x.B.Fool.EarlierLullabyPayments)) return;
         Kernel.GainBlock(ref x, self.Owner, x.B.Powers[self.Index].Amount, ValueProps.Unpowered, false);
     }
 }

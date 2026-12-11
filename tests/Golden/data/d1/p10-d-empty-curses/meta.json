@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p10-d-empty-curses",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p10-d-empty-curses.json\u0022}",
-  "rulesSha256": "03a9e7e307a2994c3aaab92f381b9bd8bf8ef452544c30a3e5194aa42871ec25",
+  "rulesSha256": "7b975667b702c7f27427a05e4fb9ca59564606462da6dfc9ee8503fc4daa8256",
   "counts": {
     "roots": 1,
     "k1": 2,

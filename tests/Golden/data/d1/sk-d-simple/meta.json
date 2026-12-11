@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "sk-d-simple",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-sk-d-simple.json\u0022}",
-  "rulesSha256": "c203f3e68a7f1527af26b9b77c18dacc37ffc19eae2328677bfab03ee8d2c98f",
+  "rulesSha256": "1e39d99970448cb43ae24a0d2ab77e0e696a4c74a05d92d37491c8ed38361975",
   "counts": {
     "roots": 1,
     "k1": 17,

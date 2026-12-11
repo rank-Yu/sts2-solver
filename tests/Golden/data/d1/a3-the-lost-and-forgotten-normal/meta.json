@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "a3-the-lost-and-forgotten-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-the-lost-and-forgotten-normal.json\u0022}",
-  "rulesSha256": "a485ef0507b882e068a4a9c9754c26c3e6d344f29e514f453dc5f44d9272fe8f",
+  "rulesSha256": "8424b5f1bb4fc13d09adaff7b5c6a0475418a142da346226a90c09b23ca2859a",
   "counts": {
     "roots": 1,
     "k1": 10,

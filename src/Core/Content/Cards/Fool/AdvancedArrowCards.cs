@@ -63,6 +63,7 @@ public sealed class RainShot : SingleArrowCard
         int amount = x.LastDamageTotal + x.LastDamageOverkill;
         Kernel.SetPowerAmount(ref x.B, Limits.PlayerOwner, Registry.PowerId<AimPower>(), 0);
         Kernel.SetPowerAmount(ref x.B, Limits.PlayerOwner, Registry.PowerId<QuietusPower>(), 0);
+        Kernel.SetPowerAmount(ref x.B, target, Registry.PowerId<DislikeYouPower>(), 0);
         int count = 0;
         for (int i = 0; i < x.B.RosterCount; i++)
         {

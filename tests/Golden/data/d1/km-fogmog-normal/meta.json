@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "km-fogmog-normal",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-km-fogmog-normal.json\u0022}",
-  "rulesSha256": "95143ec055fd773b35d0e1cad1918f234e5d221c59eea6c8477dc78664fa4166",
+  "rulesSha256": "55c1883c563dd0ed760902cd144aee7a8a04e71fc37b7b82259c93903f88a336",
   "counts": {
     "roots": 1,
     "k1": 7,

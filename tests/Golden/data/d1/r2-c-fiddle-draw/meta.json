@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "r2-c-fiddle-draw",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r2-c-fiddle-draw.json\u0022}",
-  "rulesSha256": "4804b4d2213c7a82f68fcf8645360179f93a364212ee30ce2c49de19b1bc5ab9",
+  "rulesSha256": "6ab5b5e337a3b67872786eb72e812930ab3c90cca2fdb1e1b148eb9ee7d91bdd",
   "counts": {
     "roots": 1,
     "k1": 11,

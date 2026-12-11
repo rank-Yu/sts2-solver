@@ -381,8 +381,9 @@ public static partial class Kernel
             }
             RecordCardPlayStarted(ref x.B, stats, Registry.Card(card.Id).ResolveCardType(x.B, x.R, card),
                 index, energyValue, isAutoPlay);
-            if (x.R.HasFoolMechanics)
-                RecordMelodyStarted(ref x, stats.Tags);
+            CardTag gained = x.R.HasFoolMechanics ? RecordMelodyStarted(ref x, stats.Tags) : 0;
+            bool allMelodies = x.R.HasFoolMechanics && MelodiesThisTurn(x.B) == 3;
+            int melodyEpoch = x.B.Fool.MelodyEpoch;
             bool identityScope = x.R.HasIdentityContent;
             int monologueBase = 0;
             int outerSourceSerial = 0;
@@ -480,12 +481,8 @@ public static partial class Kernel
             }
             // CardModel is mutable: the played card value as seen by AfterCardPlayed includes the
             // effects and attachment OnPlay updates of this play index.
-            if ((uint)x.PlayPosition < (uint)x.B.PlayCount)
-            {
-                play = new CardPlayInfo(Piles.At(ref x.B, Pile.Play, x.PlayPosition), target, index,
-                    playCount, removeFromCombat ? Pile.Play : result,
-                    Piles.Start(x.B, Pile.Play) + x.PlayPosition);
-            }
+            play = new CardPlayInfo(play.Card, target, index, playCount, play.ResultPile,
+                play.Position, gained, allMelodies, melodyEpoch).Refresh(x.B, x.PlayPosition);
             // CardPlayFinished: no tracked counter yet. AfterCardPlayed runs its normal pass, then
             // re-reads the listeners for the late pass, without the ending gate. The native history
             // records the finished play before AfterCardPlayed, so effects triggered there (Calamity

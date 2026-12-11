@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "ka-infested-prisms-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ka-infested-prisms-elite.json\u0022}",
-  "rulesSha256": "c1b9b7993978dd20c42cccf76d2901f85b24f7a8d9857e0e3a84d36e2f5cd0e1",
+  "rulesSha256": "493b90f00897960de3963b002eb82d9f6e42300dfb18893122f8b5c08f2fa75d",
   "counts": {
     "roots": 1,
     "k1": 7,

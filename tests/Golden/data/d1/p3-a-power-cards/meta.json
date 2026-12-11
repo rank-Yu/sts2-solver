@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p3-a-power-cards",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p3-a-power-cards.json\u0022}",
-  "rulesSha256": "ddb2a38a9836a63faba750dd0e2b7faa3b4a9b5c2153aede3c7253c66aa8f8a3",
+  "rulesSha256": "c76a64cf93fea6b4c99ddcfabe384978a4e0f4884f79fdf2b4199bdd4c6c0d2c",
   "counts": {
     "roots": 1,
     "k1": 11,

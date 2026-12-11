@@ -418,7 +418,7 @@ internal static class ScoreCompiler
             AfterimagePower => StrategicRequirements.UsefulCardPlays,
             MegaCrit.Sts2.Core.Models.Powers.BufferPower => StrategicRequirements.RemainingTurns,
             FeelNoPainPower => StrategicRequirements.ExhaustPlays,
-            MotifPower or TunePower => StrategicRequirements.AverageCardValue,
+            MotifPower => StrategicRequirements.AverageCardValue,
             DarkEmbracePower => StrategicRequirements.ExhaustPlays
                 | StrategicRequirements.AverageCardValue,
             EchoFormPower => StrategicRequirements.UsefulCardPlays

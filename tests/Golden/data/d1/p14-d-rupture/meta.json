@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p14-d-rupture",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p14-d-rupture.json\u0022}",
-  "rulesSha256": "98cff3f228c66b9d36a12e1bad18b861008ba29de1e7126a29e7f9fc493a8be0",
+  "rulesSha256": "30c4e162e63cde28266e76401955b72702c290a7571e74c45a5f867dc0b16454",
   "counts": {
     "roots": 1,
     "k1": 13,

@@ -389,10 +389,10 @@ public sealed class Rules
         int totalFloor = 0, CombatEnvironmentRules environment = default, CombatMode mode = CombatMode.Standard)
     {
         _cards = cards;
-        // Show Off can retain a card reference even in a root with no arrows or melodies.
+        // Show Off tracks its card identity and Steady Cadence resets melodies even without tagged cards.
         HasFoolMechanics = cards.Where((levels, id) => levels.Any(card => card is not null
             && ((card.Tags & (CardTag.Shoot | CardTag.Wah | CardTag.Cho | CardTag.Ki)) != 0
-                || Registry.Card((ushort)id).NativeId == "SHOW_OFF"))).Any();
+                || Registry.Card((ushort)id).NativeId is "SHOW_OFF" or "STEADY_CADENCE"))).Any();
         bool hasTurnEndInHandCards = false;
         int cardLimit = Math.Min(cards.Length, Registry.CardCount);
         for (int id = 0; id < cardLimit && !hasTurnEndInHandCards; id++)

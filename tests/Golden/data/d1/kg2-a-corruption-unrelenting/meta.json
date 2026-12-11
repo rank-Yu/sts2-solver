@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "kg2-a-corruption-unrelenting",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg2-a-corruption-unrelenting.json\u0022}",
-  "rulesSha256": "2a25dc39731b4288daba56058d85a4e7cae053ef0ba6dea9751ffee3d02a06da",
+  "rulesSha256": "d31e551a0123cbb44bf7ecb573de1b84cf5077784d560e567575762afb9cad4e",
   "counts": {
     "roots": 1,
     "k1": 12,

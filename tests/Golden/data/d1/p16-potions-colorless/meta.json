@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p16-potions-colorless",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p16-potions-colorless.json\u0022}",
-  "rulesSha256": "61d36c9d45a1c7c517b8f1d10644ffaab268cfa1cd60b8878470c2f53306a14d",
+  "rulesSha256": "52d30acaf0868e45d581c59f64fdc7d55148201ebd6cb2720d8540dcfe87a421",
   "counts": {
     "roots": 1,
     "k1": 15,

@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p9-damage",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-damage.json\u0022}",
-  "rulesSha256": "d0393fca674d74ac75f996c55068ed6899536f38f982b284620b04f5477981c3",
+  "rulesSha256": "228f28aabf200f8db69464701563c0e28626c92dfb50ec235a9bff4e89d36713",
   "counts": {
     "roots": 1,
     "k1": 7,

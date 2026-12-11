@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p11-d-potions",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p11-d-potions.json\u0022}",
-  "rulesSha256": "217dcdb07f58ad2dce6ac68a3f82a5b5d89618d9190b9e69567c3d30fb9e4d08",
+  "rulesSha256": "7d4d533340a8e7ae1f4c3fc8092e40c4eab8fee8a2e3742066a9e298aeb80d42",
   "counts": {
     "roots": 1,
     "k1": 10,

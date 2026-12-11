@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "ks-terror-eel-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-ks-terror-eel-elite.json\u0022}",
-  "rulesSha256": "0865f74218a9a0bb1cd3f4d557dfee6989323a569431cd1e899960535a3e2c1b",
+  "rulesSha256": "2381da2483754bc01b10f3f274dc373a9dcac5ca34165a99f135723f006f75f9",
   "counts": {
     "roots": 1,
     "k1": 7,

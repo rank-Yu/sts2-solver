@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "mb-knowledge-demon",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-mb-knowledge-demon.json\u0022}",
-  "rulesSha256": "ce6d0486dcaf8109917642af39e517b693ed7b09e13c9134c0ac018fff28108b",
+  "rulesSha256": "5d98433d2bf567edb34927c45b3418c2107f0c805a022fce9c6797c9a04373da",
   "counts": {
     "roots": 1,
     "k1": 8,

@@ -191,8 +191,9 @@ public sealed class Fabricator : MonsterDef
 
     private static void SpawnBot(ref Exec x, byte owner, bool defensive)
     {
+        if (x.B.Creature(owner).IsDead || !Kernel.IsInProgress(x.B)) return;
         int previous = x.B.Enemy(owner).Ai[LastSpawnRegister];
-        Span<int> candidates = stackalloc int[defensive ? 2 : 2];
+        Span<int> candidates = stackalloc int[2];
         int count = 0;
         int first = defensive ? BotKindGuardbot : BotKindZapbot;
         int second = defensive ? BotKindNoisebot : BotKindStabbot;

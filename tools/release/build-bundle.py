@@ -60,10 +60,10 @@ def assemble(packages, output, provenance):
     for name in ("id", "dependencies", "has_dll", "has_pck"):
         if manifests[0][name] != manifests[1][name]:
             raise ValueError(f"两份清单的 {name} 不同")
-    for target, package in packages.items():
-        runtimes = sorted(p.parent.name for p in package.glob("*/Sts2Solver.Runtime.dll"))
-        if runtimes != [target]:
-            raise ValueError(f"{target} 产物包含错误的 Runtime 目录: {runtimes}")
+    if manifests[1].get("extra_dlls") != ["Sts2Solver.Runtime.dll"] or not (beta / "Sts2Solver.Runtime.dll").is_file():
+        raise ValueError("测试版的 Runtime 与清单不匹配")
+    if manifests[0].get("extra_dlls") or (public / "Sts2Solver.Runtime.dll").exists():
+        raise ValueError("正式版产物包含额外的 Runtime")
     bundle = output / "Sts2Solver"
     bundle.mkdir()
     # 加载器以较低版本游戏为引用构建；两边的加载器源码必须相同。
@@ -73,9 +73,7 @@ def assemble(packages, output, provenance):
     manifest = manifests[1]
     manifest["min_game_version"] = manifests[0]["min_game_version"]
     (bundle / "Sts2Solver.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    for target, package in packages.items():
-        (bundle / target).mkdir()
-        shutil.copy2(package / target / "Sts2Solver.Runtime.dll", bundle / target)
+    shutil.copy2(beta / "Sts2Solver.Runtime.dll", bundle)
     provenance["files"] = {str(p.relative_to(bundle)): sha256(p)
                            for p in sorted(bundle.rglob("*")) if p.is_file()}
     (bundle / "build-info.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n")

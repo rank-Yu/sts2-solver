@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "id-d-fetch-delay",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-id-d-fetch-delay.json\u0022}",
-  "rulesSha256": "e3f0212f4a32393f97a8e7c38a120ac9ea600579f5d0e0edd0f384df58ea1d8c",
+  "rulesSha256": "0cbd39ce28f0ea86d279448099f63369ca7db490ffbfabcaa7e4d1d1e4352acc",
   "counts": {
     "roots": 1,
     "k1": 7,

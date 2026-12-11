@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "r2-a-relic-combat",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-r2-a-relic-combat.json\u0022}",
-  "rulesSha256": "6999c7ff9fa263195d4c01ca878164044bde1bab86f60db500964b5789635ed8",
+  "rulesSha256": "44f2dc78554ead93822c6d64ebe111dbfb9ae1b3ad57fc7e78b55a1666a37875",
   "counts": {
     "roots": 1,
     "k1": 16,

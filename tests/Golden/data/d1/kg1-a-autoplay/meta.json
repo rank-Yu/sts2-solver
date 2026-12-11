@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "kg1-a-autoplay",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-kg1-a-autoplay.json\u0022}",
-  "rulesSha256": "2a927efeda635bfaca3905773b5ae30b3db8c7c78e3f4f848f6f5a8dccfa53db",
+  "rulesSha256": "c08fcb4fb3582fadf8dcc7e98ff34014b5c894723f9814f386ade6aaf2b3d3f6",
   "counts": {
     "roots": 1,
     "k1": 11,

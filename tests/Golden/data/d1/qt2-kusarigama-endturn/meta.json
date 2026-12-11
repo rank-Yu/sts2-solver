@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "qt2-kusarigama-endturn",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-qt2-kusarigama-endturn.json\u0022}",
-  "rulesSha256": "2a77540fbe6e8b5fdf276798523a20d97888b41a75b68124ca411db8bdeb7563",
+  "rulesSha256": "c0becce1d202a8371db4dc36692fdfdd884f4931f8f6923838c2b892f042576b",
   "counts": {
     "roots": 1,
     "k1": 2,

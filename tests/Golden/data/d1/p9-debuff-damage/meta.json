@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p9-debuff-damage",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-debuff-damage.json\u0022}",
-  "rulesSha256": "e04d8a459f3d877a6d1bee05c1ad72f08b022e5860171d6b52aaf1e729fb9cd7",
+  "rulesSha256": "86157a02a44c25a49ada6f44531c156f3a9b577cdbd612704313c4aa4cfe549c",
   "counts": {
     "roots": 1,
     "k1": 9,

@@ -94,9 +94,17 @@ public sealed class DislikeYouPower : PowerDef
     public override decimal ModifyDamageMultiplicative(ref Exec x, Listener self, in DamageContext damage, decimal amount)
         => damage.Target == self.Owner && damage.Props.IsPoweredAttack() && (damage.Props & ValueProps.FromArrow) != 0
             ? 1m + x.B.Powers[self.Index].Amount / 100m : 1m;
-    public override void EndTurnRegular(ref Exec x, Listener self, Side side, bool participates)
+    public override void BeforeAttack(ref Exec x, Listener self, byte attacker, ValueProps props)
     {
-        if (side == Side.Player) Kernel.RemovePowerAt(ref x.B, self.Index);
+        if (props.IsPoweredAttack() && (props & ValueProps.FromArrow) != 0 && x.Target == self.Owner
+            && x.B.Powers[self.Index].Aux0 == 0)
+            x.B.Powers[self.Index].Aux0 = x.B.Fool.ActiveAttack;
+    }
+
+    public override void AfterAttack(ref Exec x, Listener self, byte attacker)
+    {
+        int attack = x.B.Powers[self.Index].Aux0;
+        if (attack != 0 && attack == x.B.Fool.ActiveAttack) Kernel.RemovePowerAt(ref x.B, self.Index);
     }
 }
 
@@ -115,7 +123,7 @@ public sealed class SongPathPower : FoolBuff
 {
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
-        if (self.Owner == Limits.PlayerOwner && Kernel.FirstMelodyPlay(ref x, CardTag.Cho))
+        if (self.Owner == Limits.PlayerOwner && (play.NewMelodies & CardTag.Cho) != 0)
             Kernel.GainBlock(ref x, self.Owner, x.B.Powers[self.Index].Amount, ValueProps.Unpowered, false);
     }
 }
@@ -125,29 +133,19 @@ public sealed class ViolentChordPower : FoolBuff
 {
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
-        if (self.Owner != Limits.PlayerOwner || !Kernel.FirstMelodyPlay(ref x, CardTag.Wah)) return;
-        Span<byte> targets = stackalloc byte[Limits.Enemies];
-        int count = 0;
-        for (int i = 0; i < x.B.RosterCount; i++)
-        {
-            byte owner = Kernel.EnemyOwner(x.B.Roster[i]);
-            if (Kernel.IsHittable(x.B, owner)) targets[count++] = owner;
-        }
-        Kernel.Damage(ref x, targets[..count], x.B.Powers[self.Index].Amount,
-            ValueProps.Unpowered, self.Owner, false, default);
+        if (self.Owner != Limits.PlayerOwner || (play.NewMelodies & CardTag.Wah) == 0) return;
+        byte target = Kernel.RandomHittableEnemy(ref x.B);
+        if (target != Limits.NoOwner)
+            Kernel.Damage(ref x, [target], x.B.Powers[self.Index].Amount,
+                ValueProps.Unpowered, self.Owner, false, default);
     }
 }
 
 public abstract class FirstMelodyCountPower : FoolBuff
 {
-    protected static int FirstCount(ref Exec x, in Card card)
-    {
-        CardTag tags = x.R.Card(card.Id, card.Upgrade).Tags;
-        int count = 0;
-        for (int i = 0; i < 3; i++)
-            if ((tags & (CardTag)((int)CardTag.Wah << i)) != 0 && x.B.Fool.Started[i] == 1) count++;
-        return count;
-    }
+    protected static int FirstCount(in CardPlayInfo play)
+        => System.Numerics.BitOperations.PopCount((uint)play.NewMelodies);
+
 }
 
 [ContentId("MOTIF_POWER")]
@@ -156,7 +154,7 @@ public sealed class MotifPower : FirstMelodyCountPower
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
         if (self.Owner == Limits.PlayerOwner)
-            Kernel.Draw(ref x, FirstCount(ref x, play.Card) * x.B.Powers[self.Index].Amount, false);
+            Kernel.Draw(ref x, FirstCount(play) * x.B.Powers[self.Index].Amount, false);
     }
 }
 
@@ -166,31 +164,18 @@ public sealed class LostLutePower : FirstMelodyCountPower
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
         if (self.Owner == Limits.PlayerOwner)
-            Kernel.AutoPlayFromDrawPile(ref x, FirstCount(ref x, play.Card) * x.B.Powers[self.Index].Amount, false);
+            Kernel.AutoPlayFromDrawPile(ref x, FirstCount(play) * x.B.Powers[self.Index].Amount, false);
     }
 }
 
 [ContentId("TUNE_POWER")]
 public sealed class TunePower : FoolBuff
 {
+    public override IReadOnlyList<string> AppliedPowers => ["AIM_POWER"];
     public override void AfterCardPlayed(ref Exec x, Listener self, in CardPlayInfo play)
     {
-        if (self.Owner != Limits.PlayerOwner || !Kernel.FirstMelodyPlay(ref x, CardTag.Ki)) return;
-        Span<int> options = stackalloc int[x.B.HandCount];
-        int count = 0;
-        for (int i = 0; i < x.B.HandCount; i++)
-        {
-            ref readonly Card card = ref x.B.Cards[i];
-            if (card.Upgrade < x.R.Card(card.Id, card.Upgrade).MaxUpgradeLevel) options[count++] = i;
-        }
-        var rng = x.B.RngStream(RngStream.CombatCardSelection).CreateShuffleRng();
-        for (int i = count - 1; i > 0; i--)
-        {
-            int j = rng.NextInt(i + 1);
-            (options[i], options[j]) = (options[j], options[i]);
-        }
-        for (int i = 0; i < Math.Min(count, x.B.Powers[self.Index].Amount); i++)
-            Kernel.UpgradeCard(x.R, ref x.B.Cards[options[i]]);
+        if (self.Owner == Limits.PlayerOwner && (play.NewMelodies & CardTag.Ki) != 0)
+            Kernel.ApplyPower(ref x, self.Owner, Registry.PowerId<AimPower>(), x.B.Powers[self.Index].Amount, self.Owner);
     }
 }
 

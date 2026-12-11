@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "p9-offensive-powers",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-p9-offensive-powers.json\u0022}",
-  "rulesSha256": "cf0edbd73eb57505edf2327da0aff0bcfd14ca5daabcbec328172c4596d934d9",
+  "rulesSha256": "5364889d7397a49563d109dda0c47a4f997e97a84e36060086b65fc6799b31a2",
   "counts": {
     "roots": 1,
     "k1": 7,

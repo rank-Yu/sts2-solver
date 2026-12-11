@@ -90,12 +90,12 @@ public static partial class BattleImporter
         }
         var history = CombatManager.Instance.History;
         NativeCardTag[] tags = [NativeCardTag.Wah, NativeCardTag.Cho, NativeCardTag.Ki];
+        var sinceReset = history.Entries.Where(entry => entry.HappenedThisTurn(state)).Reverse()
+            .TakeWhile(entry => entry is not MegaCrit.Sts2.Core.Combat.History.Entries.MelodiesLostEntry || entry.Actor != player.Creature).ToArray();
         for (int i = 0; i < tags.Length; i++)
         {
-            battle.Fool.Started[i] = history.CardPlaysStarted.Count(entry => entry.HappenedThisTurn(state)
-                && entry.CardPlay.Player == player && entry.CardPlay.Card.Tags.Contains(tags[i]));
-            battle.Fool.Finished[i] = history.CardPlaysFinished.Count(entry => entry.HappenedThisTurn(state)
-                && entry.CardPlay.Player == player && entry.CardPlay.Card.Tags.Contains(tags[i]));
+            battle.Fool.Started[i] = sinceReset.OfType<MegaCrit.Sts2.Core.Combat.History.Entries.CardPlayStartedEntry>().Count(entry => entry.CardPlay.Player == player && entry.CardPlay.Card.Tags.Contains(tags[i]));
+            battle.Fool.Finished[i] = sinceReset.OfType<MegaCrit.Sts2.Core.Combat.History.Entries.CardPlayFinishedEntry>().Count(entry => entry.CardPlay.Player == player && entry.CardPlay.Card.Tags.Contains(tags[i]));
         }
         battle.Fool.MelodyCount = history.CardPlaysFinished.Count(entry => entry.HappenedThisTurn(state)
             && entry.CardPlay.Player == player && tags.Any(entry.CardPlay.Card.Tags.Contains));

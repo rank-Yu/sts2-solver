@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "a3-knights-elite",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-a3-knights-elite.json\u0022}",
-  "rulesSha256": "57a3f82ded26fcf2fd31599668141918e70f242615bf3bd2a21bbe750834b6ce",
+  "rulesSha256": "412c0abbba96be6cdba2008439d92aff6659ac01748c878372b41df936890b16",
   "counts": {
     "roots": 1,
     "k1": 15,

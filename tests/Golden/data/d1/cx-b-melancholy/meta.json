@@ -1,9 +1,9 @@
 {
-  "formatVersion": 19,
+  "formatVersion": 20,
   "battleSize": 32632,
   "root": "cx-b-melancholy",
   "input": "{\u0022kind\u0022:\u0022fixture\u0022,\u0022fixture\u0022:\u0022coverage/fixtures/cards/flash-cx-b-melancholy.json\u0022}",
-  "rulesSha256": "bcaef92fe49692e0226004f07596cff7512d7b9e1baa931e5ddaba59839177e8",
+  "rulesSha256": "58200c9dcaa49538ffc5ff5fe599cafe13afb3b3f4032134d5dae5f0218807a5",
   "counts": {
     "roots": 1,
     "k1": 3,

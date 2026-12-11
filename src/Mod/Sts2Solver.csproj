@@ -64,7 +64,7 @@
     </MSBuild>
     <Copy SourceFiles="@(LoaderAssembly);$(MSBuildProjectDirectory)/Sts2Solver.json;$(MSBuildProjectDirectory)/../../LICENSE;$(MSBuildProjectDirectory)/../../README.md"
           DestinationFolder="$(ModOutputDir)" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)/$(SolverGameTarget)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" />
     <Message Importance="high" Text="Sts2Solver mod packaged: $(ModOutputDir)" />
   </Target>
 </Project>

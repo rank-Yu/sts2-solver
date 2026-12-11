@@ -468,3 +468,9 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 | `ordered-sly-discard.json` | `play:0:255:1,0` |
 | `ordered-draw-to-hand.json` | `end:1,0` |
 | `ordered-stratagem.json` | `play:0:255:1,0` |
+
+回合开始时，让「混乱」自动打出并重放高射炮，同时消耗已排队的状态牌。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/mayhem-flak-cannon-replay.json end recapture
+```

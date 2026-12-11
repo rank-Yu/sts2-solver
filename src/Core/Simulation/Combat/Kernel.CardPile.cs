@@ -51,8 +51,11 @@ public static partial class Kernel
 
     /// <summary>A card effect can pull an earlier queued card out of Play while another card is resolving.</summary>
     public static bool MoveCardToHand(ref Exec x, Pile from, int index)
+        => MoveCardDuringPlay(ref x, from, index, Pile.Hand);
+
+    private static bool MoveCardDuringPlay(ref Exec x, Pile from, int index, Pile destination)
     {
-        if (!MoveCard(ref x.B, from, index, Pile.Hand))
+        if (!MoveCard(ref x.B, from, index, destination))
             return false;
         if (from == Pile.Play && index < x.PlayPosition)
             x.PlayPosition--;
@@ -363,7 +366,7 @@ public static partial class Kernel
         if (IsOverOrEnding(x.B))
             return;
         Card card = Piles.At(ref x.B, from, index);
-        MoveCard(ref x.B, from, index, Pile.Exhaust);
+        MoveCardDuringPlay(ref x, from, index, Pile.Exhaust);
         x.B.AddCounter(Counter.CardsExhaustedThisTurn, 1);
         AfterCardExhaustedHook after = new() { Card = card, CausedByEthereal = causedByEthereal };
         HookDispatch.Dispatch(ref x, ref after, gatedByEnding: true);

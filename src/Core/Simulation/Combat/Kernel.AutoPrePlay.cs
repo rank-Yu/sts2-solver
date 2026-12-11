@@ -71,54 +71,33 @@ public static partial class Kernel
         finally { x.SelectFirstOptions = previous; }
     }
 
-    /// <summary>
-    /// <c>ContinueAutoPrePlay</c>'s Bombardments stage: the Bombardment instances that were in the
-    /// exhaust pile when the phase started, in exhaust order. A played Bombardment returns to the
-    /// exhaust pile (its result is Exhaust), so the pile still holds exactly the captured count; the
-    /// next unplayed copy of a value is always its first copy in the pile, because every played copy
-    /// was appended after the unplayed ones.
-    /// </summary>
+    // Native Bombardment checks the captured card object's current pile when its hook runs.
     private static void AutoPlayBombardments(ref Exec x)
     {
-        if (!Registry.TryCard(BombardmentId, out ushort bombardment))
-            return;
-        Span<Card> captured = stackalloc Card[x.B.ExhaustCount];
+        if (!Registry.TryCard(BombardmentId, out ushort bombardment)) return;
+        Span<int> slots = stackalloc int[x.B.ExhaustCount];
         int count = 0;
-        int exhaustStart = Piles.Start(x.B, Pile.Exhaust);
-        for (int offset = 0; offset < x.B.ExhaustCount; offset++)
+        for (int i = 0; i < x.B.ExhaustCount; i++)
+            if (Piles.At(ref x.B, Pile.Exhaust, i).Id == bombardment) slots[count++] = i;
+        if (count == 0) return;
+
+        Span<byte> marks = stackalloc byte[count];
+        Span<byte> outer = stackalloc byte[count];
+        int saved = ReserveTransientMarks(ref x, count, out int first);
+        MarkPileCards(ref x.B, Pile.Exhaust, slots[..count], marks, outer, first);
+        try
         {
-            Card card = x.B.Cards[exhaustStart + offset];
-            if (card.Id == bombardment)
-                captured[count++] = card;
+            for (int i = 0; i < count; i++)
+            {
+                if (IsOverOrEnding(x.B) || x.B.Player.IsDead || x.NeedsChoice) return;
+                if (TryFindUniqueTransientMark(x.B, marks[i], out Pile pile, out int slot) && pile == Pile.Exhaust)
+                    AutoPlay(ref x, pile, slot);
+            }
         }
-        for (int index = 0; index < count; index++)
+        finally
         {
-            if (IsOverOrEnding(x.B) || x.B.Player.IsDead)
-                return;
-            int start = Piles.Start(x.B, Pile.Exhaust);
-            int present = 0;
-            for (int offset = 0; offset < x.B.ExhaustCount; offset++)
-            {
-                if (x.B.Cards[start + offset].Id == bombardment)
-                    present++;
-            }
-            if (present != count)
-                throw new UnsupportedException("自动预打出期间消耗堆的轰击数量发生变化。");
-            int position = -1;
-            for (int offset = 0; offset < x.B.ExhaustCount; offset++)
-            {
-                Card candidate = x.B.Cards[start + offset];
-                if (candidate.Id == captured[index].Id && candidate.Upgrade == captured[index].Upgrade)
-                {
-                    position = offset;
-                    break;
-                }
-            }
-            if (position < 0)
-                throw new UnsupportedException("自动预打出的轰击已不在消耗堆。");
-            AutoPlay(ref x, Pile.Exhaust, position);
-            if (x.NeedsChoice)
-                return;
+            RestoreMarkedCards(ref x.B, marks, outer);
+            ReleaseTransientMarks(ref x, saved, first, count);
         }
     }
 

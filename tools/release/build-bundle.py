@@ -55,18 +55,13 @@ def assemble(packages, output, provenance):
         raise ValueError(f"打包目标不匹配: {sorted(packages)}")
     public = packages["game-public"]
     manifest = read_json(public / "Sts2Solver.json")
-    for target, package in packages.items():
-        runtimes = sorted(p.parent.name for p in package.glob("*/Sts2Solver.Runtime.dll"))
-        if runtimes != [target]:
-            raise ValueError(f"{target} 产物包含错误的 Runtime 目录: {runtimes}")
+    if manifest.get("extra_dlls") or (public / "Sts2Solver.Runtime.dll").exists():
+        raise ValueError("正式版产物包含额外的 Runtime")
     bundle = output / "Sts2Solver"
     bundle.mkdir()
     for name in ("Sts2Solver.dll", "LICENSE", "README.md"):
         shutil.copy2(public / name, bundle)
     (bundle / "Sts2Solver.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    for target, package in packages.items():
-        (bundle / target).mkdir()
-        shutil.copy2(package / target / "Sts2Solver.Runtime.dll", bundle / target)
     provenance["files"] = {str(p.relative_to(bundle)): sha256(p)
                            for p in sorted(bundle.rglob("*")) if p.is_file()}
     (bundle / "build-info.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n")

@@ -10,7 +10,7 @@
     <ImplicitUsings>true</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <EnableDynamicLoading>true</EnableDynamicLoading>
-    <AssemblyName>Sts2Solver.Runtime</AssemblyName>
+    <AssemblyName>Sts2Solver</AssemblyName>
     <RootNamespace>Sts2Solver</RootNamespace>
     <Version>$(SolverVersion)</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -32,8 +32,7 @@
     <Compile Include="../Core/**/*.cs" Exclude="../Core/bin/**;../Core/obj/**" LinkBase="Core" />
     <Compile Include="../Import/**/*.cs" Exclude="../Import/bin/**;../Import/obj/**" LinkBase="Import" />
     <Compile Condition="'$(EnableModTesting)' == 'true'" Include="../TestHost/**/*.cs" Exclude="../TestHost/bin/**;../TestHost/obj/**" LinkBase="TestHost" />
-    <ProjectReference Include="../Loader/Sts2Solver.Loader.csproj" ReferenceOutputAssembly="false"
-                      AdditionalProperties="Sts2Dir=$(Sts2Dir);Sts2DataDir=$(Sts2DataDir)" />
+    <Compile Include="../Loader/*.cs" LinkBase="Loader" />
     <ProjectReference Include="../Core/Sts2Solver.Core.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="../Import/Sts2Solver.Import.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Condition="'$(EnableModTesting)' == 'true'" Include="../TestHost/Sts2Solver.TestHost.csproj" ReferenceOutputAssembly="false" />
@@ -59,12 +58,9 @@
   <Target Name="PackSts2SolverMod" AfterTargets="Build">
     <RemoveDir Directories="$(ModOutputDir)" />
     <MakeDir Directories="$(ModOutputDir)" />
-    <MSBuild Projects="../Loader/Sts2Solver.Loader.csproj" Targets="GetTargetPath" Properties="Configuration=$(Configuration)">
-      <Output TaskParameter="TargetOutputs" ItemName="LoaderAssembly" />
-    </MSBuild>
-    <Copy SourceFiles="@(LoaderAssembly);$(MSBuildProjectDirectory)/Sts2Solver.json;$(MSBuildProjectDirectory)/../../LICENSE;$(MSBuildProjectDirectory)/../../README.md"
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/Sts2Solver.json;$(MSBuildProjectDirectory)/../../LICENSE;$(MSBuildProjectDirectory)/../../README.md"
           DestinationFolder="$(ModOutputDir)" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)/$(SolverGameTarget)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModOutputDir)" />
     <Message Importance="high" Text="Sts2Solver mod packaged: $(ModOutputDir)" />
   </Target>
 </Project>

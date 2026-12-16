@@ -262,9 +262,7 @@ internal static partial class CombatSessionController
             }
             return true;
         }
-        RefreshRouteProgress(CanSolve(out _),
-            MegaCrit.Sts2.Core.Runs.RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted,
-            CurrentTurn());
+        RefreshRouteProgress(CanSolve(out _), ActionsSettled(), CurrentTurn());
         if (_latestResult is { } result && CurrentRouteMatches(result))
         {
             BeginExecution(runCombat);

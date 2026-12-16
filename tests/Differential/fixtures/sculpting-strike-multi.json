@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "sculpting-strike-multi",
+  "characterId": "NECROBINDER",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "SCULPTING",
+  "enemyCurrentHp": 100,
+  "clearPlayerPiles": true,
+  "clearPlayerHand": true,
+  "cards": [
+    { "cardId": "SCULPTING_STRIKE", "pile": "Hand", "upgradeLevels": 1 },
+    { "cardId": "STRIKE_NECROBINDER", "pile": "Hand" },
+    { "cardId": "DEFEND_NECROBINDER", "pile": "Hand" },
+    { "cardId": "BASH", "pile": "Hand" }
+  ]
+}

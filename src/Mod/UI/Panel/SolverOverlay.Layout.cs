@@ -32,7 +32,6 @@ internal sealed partial class SolverOverlay
     private Vector2 _resizeStartMousePosition;
     private Vector2 _resizeStartPrimarySize;
     private long _lastResizeLayoutAt;
-    private bool _layoutQueued;
     private int _remainingLayoutPasses;
 
     private void LoadGeometry()
@@ -61,26 +60,9 @@ internal sealed partial class SolverOverlay
         ApplyResponsiveLayout();
     }
 
-    private void QueueLayout()
-    {
-        _remainingLayoutPasses = 2;
-        if (_layoutQueued)
-            return;
-        _layoutQueued = true;
-        Callable.From(ApplyResponsiveLayoutDeferred).CallDeferred();
-    }
-
-    private void ApplyResponsiveLayoutDeferred()
-    {
-        ApplyResponsiveLayout();
-        if (--_remainingLayoutPasses > 0 && _panel != null && IsInstanceValid(_panel))
-        {
-            Callable.From(ApplyResponsiveLayoutDeferred).CallDeferred();
-            return;
-        }
-        _layoutQueued = false;
-        _remainingLayoutPasses = 0;
-    }
+    // MinimumSizeChanged can fire while the container lays out its children. Let Godot
+    // finish that frame before measuring again, including after a panel rebuild.
+    private void QueueLayout() => _remainingLayoutPasses = 2;
 
     private void ApplyResponsiveLayout()
     {

@@ -47,23 +47,28 @@ namespace Sts2Solver.Import;
 public static partial class RulesCompiler
 {
     private static readonly Lazy<Dictionary<string, CardModel>> CanonicalCards = new(() =>
-        ModelDb.All.OfType<CardModel>().GroupBy(card => card.Id.Entry, StringComparer.Ordinal)
+        ModelDb.All.OfType<CardModel>().Where(NativeAccess.IsOriginal)
+            .GroupBy(card => card.Id.Entry, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal));
 
     private static readonly Lazy<Dictionary<string, PowerModel>> CanonicalPowers = new(() =>
-        ModelDb.All.OfType<PowerModel>().GroupBy(power => power.Id.Entry, StringComparer.Ordinal)
+        ModelDb.All.OfType<PowerModel>().Where(NativeAccess.IsOriginal)
+            .GroupBy(power => power.Id.Entry, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal));
 
     private static readonly Lazy<Dictionary<string, RelicModel>> CanonicalRelics = new(() =>
-        ModelDb.All.OfType<RelicModel>().GroupBy(relic => relic.Id.Entry, StringComparer.Ordinal)
+        ModelDb.All.OfType<RelicModel>().Where(NativeAccess.IsOriginal)
+            .GroupBy(relic => relic.Id.Entry, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal));
 
     private static readonly Lazy<Dictionary<string, PotionModel>> CanonicalPotions = new(() =>
-        ModelDb.All.OfType<PotionModel>().GroupBy(potion => potion.Id.Entry, StringComparer.Ordinal)
+        ModelDb.All.OfType<PotionModel>().Where(NativeAccess.IsOriginal)
+            .GroupBy(potion => potion.Id.Entry, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal));
 
     private static readonly Lazy<Dictionary<string, MonsterModel>> CanonicalMonsters = new(() =>
-        ModelDb.All.OfType<MonsterModel>().GroupBy(monster => monster.Id.Entry, StringComparer.Ordinal)
+        ModelDb.All.OfType<MonsterModel>().Where(NativeAccess.IsOriginal)
+            .GroupBy(monster => monster.Id.Entry, StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal));
 
     internal static IReadOnlyDictionary<string, CardModel> CanonicalCardModels
@@ -683,6 +688,7 @@ public static partial class RulesCompiler
         for (int index = 0; index < options.Count; index++)
         {
             PotionModel potion = options[index];
+            NativeAccess.RequireOriginal(potion);
             if (!Registry.TryPotion(potion.Id.Entry, out ushort id))
                 throw new UnsupportedImportException(ImportReason.UnsupportedClosure,
                     $"随机药水 {potion.Id.Entry} 没有 Sts2Solver 定义");
@@ -756,6 +762,7 @@ public static partial class RulesCompiler
         for (int index = 0; index < candidates.Count; index++)
         {
             CardModel candidate = candidates[index];
+            NativeAccess.RequireOriginal(candidate);
             if (!Registry.TryCard(candidate.Id.Entry, out ushort id))
                 throw new UnsupportedImportException(ImportReason.UnsupportedClosure,
                     $"生成卡 {candidate.Id.Entry} 没有 Sts2Solver 定义（卡池 {poolKey}）");

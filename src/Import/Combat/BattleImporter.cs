@@ -239,7 +239,10 @@ public static partial class BattleImporter
         battle.SetCounter(Counter.OstyAttacksThisTurn, osty != null ? history.CreatureAttacksThisTurn(osty) : 0);
         battle.SetCounter(Counter.DoomAppliedThisTurn, history.WasDoomAppliedThisTurn(owner) ? 1 : 0);
         battle.SetCounter(Counter.EtherealPlays, history.EtherealPlays(player));
-        battle.SetCounter(Counter.CardsGeneratedThisCombat, history.CardsGenerated(player));
+        // Untagged cards such as Jest can generate Sadness without activating melodies or arrows.
+        var generated = history.CardsGenerated(player);
+        battle.SetCounter(Counter.CardsGeneratedThisCombat, generated.Total);
+        battle.Fool.SadnessGenerated = generated.Sadness;
         battle.SetCounter(Counter.OrbChannels,
             options.Reconciliation ? history.OrbChannels(player) : 0);
         (int stolenGold, int stolenCards) = ScanHeldLoot(known, state);

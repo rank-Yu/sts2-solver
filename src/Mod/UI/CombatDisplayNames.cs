@@ -1,5 +1,6 @@
 // Adapted from CombatSolver src/Runtime/SolverDisplayNames.cs and src/UI/SolverActionTextIdentity.cs
 // at 5c773caa (MIT License, Copyright (c) 2026 Torch1230 and contributors).
+// On-demand card titles also follow CombatSolver src/Runtime/SolverDisplayNames.cs at 9df8983c (MIT).
 // Names use Sts2Solver native ids, are cached per language and freeze live enemies by CombatId.
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Context;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
+using Sts2Solver.Import;
 using Sts2Solver.Simulation.Combat;
 
 using Creature = MegaCrit.Sts2.Core.Entities.Creatures.Creature;
@@ -137,7 +139,6 @@ internal sealed class CombatDisplayNames
         return _powerNames.TryGetValue(nativeId, out string? name) ? name : nativeId;
     }
 
-    /// <summary>Card title in the current language; the panel re-resolves it after a language change.</summary>
     /// <summary>
     /// Resolves an exact native id carried by an import rejection to its localized title. The id
     /// must match the model table exactly; free-form diagnostic text is never treated as a name.
@@ -151,12 +152,10 @@ internal sealed class CombatDisplayNames
         switch (importReason)
         {
             case "unsupported-card":
-                if (_cardNames.TryGetValue((nativeId, 0), out string? card))
-                {
-                    title = card;
-                    return true;
-                }
-                return false;
+                if (!_cardModels.ContainsKey(nativeId))
+                    return false;
+                title = CardTitle(nativeId, 0);
+                return true;
             case "unsupported-power":
                 return _powerNames.TryGetValue(nativeId, out title!);
             case "unsupported-relic":
@@ -176,6 +175,7 @@ internal sealed class CombatDisplayNames
         }
     }
 
+    /// <summary>Card title in the current language; the panel re-resolves it after a language change.</summary>
     internal static string CardTitle(string nativeId, int upgrade)
     {
         if (string.IsNullOrEmpty(nativeId))
@@ -291,32 +291,29 @@ internal sealed class CombatDisplayNames
         {
             if (string.Equals(_cacheLanguage, language, StringComparison.Ordinal))
                 return;
-            Dictionary<(string Id, int Upgrade), string> cards = [];
-            Dictionary<string, CardModel> models = new(StringComparer.Ordinal);
-            foreach (CardModel canonical in ModelDb.AllCards)
-            {
-                models.Add(canonical.Id.Entry, canonical);
-                cards[(canonical.Id.Entry, 0)] = canonical.ToMutable().Title;
-            }
+            // Formatting a title can run a mod's card logic before the combat is imported.
+            var models = ModelDb.AllCards.Where(NativeAccess.IsOriginal)
+                .ToDictionary(card => card.Id.Entry, StringComparer.Ordinal);
+            var originals = ModelDb.All.Where(NativeAccess.IsOriginal).ToArray();
             Dictionary<string, string> potions = new(StringComparer.Ordinal);
-            foreach (PotionModel potion in ModelDb.All.OfType<PotionModel>())
+            foreach (PotionModel potion in originals.OfType<PotionModel>())
                 potions.TryAdd(potion.Id.Entry, potion.Title.GetFormattedText());
             Dictionary<string, string> relics = new(StringComparer.Ordinal);
-            foreach (RelicModel relic in ModelDb.All.OfType<RelicModel>())
+            foreach (RelicModel relic in originals.OfType<RelicModel>())
                 relics.TryAdd(relic.Id.Entry, relic.Title.GetFormattedText());
             Dictionary<string, string> powers = new(StringComparer.Ordinal);
-            foreach (PowerModel power in ModelDb.All.OfType<PowerModel>())
+            foreach (PowerModel power in originals.OfType<PowerModel>())
                 powers.TryAdd(power.Id.Entry, power.Title.GetFormattedText());
             Dictionary<string, string> monsters = new(StringComparer.Ordinal);
-            foreach (MonsterModel monster in ModelDb.All.OfType<MonsterModel>())
+            foreach (MonsterModel monster in originals.OfType<MonsterModel>())
                 monsters.TryAdd(monster.Id.Entry, monster.Title.GetFormattedText());
-            _orbNames = ModelDb.All.OfType<OrbModel>().ToDictionary(
+            _orbNames = originals.OfType<OrbModel>().ToDictionary(
                 model => model.Id.Entry, model => model.Title.GetFormattedText(), StringComparer.Ordinal);
-            _enchantmentNames = ModelDb.All.OfType<EnchantmentModel>().ToDictionary(
+            _enchantmentNames = originals.OfType<EnchantmentModel>().ToDictionary(
                 model => model.Id.Entry, model => model.Title.GetFormattedText(), StringComparer.Ordinal);
-            _afflictionNames = ModelDb.All.OfType<AfflictionModel>().ToDictionary(
+            _afflictionNames = originals.OfType<AfflictionModel>().ToDictionary(
                 model => model.Id.Entry, model => model.Title.GetFormattedText(), StringComparer.Ordinal);
-            _cardNames = cards;
+            _cardNames = [];
             _cardModels = models;
             _potionNames = potions;
             _relicNames = relics;

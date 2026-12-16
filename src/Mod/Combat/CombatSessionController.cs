@@ -1115,6 +1115,11 @@ internal static partial class CombatSessionController
         PublishSnapshot();
     }
 
+    // A card or potion awaiting a choice leaves the executor idle but remains in the player's queue.
+    private static bool ActionsSettled()
+        => RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted
+            && RunManager.Instance.ActionQueueSet.IsEmpty;
+
     /// <summary>
     /// Refreshes the search/execute gates while no worker is owned by the controller. The only
     /// expensive check is the live-state comparison, and it runs when the turn side, the player
@@ -1126,7 +1131,7 @@ internal static partial class CombatSessionController
         PlayerTurnPhase? phase = _player?.PlayerCombatState?.Phase;
         int turn = CurrentTurn();
         bool playable = _state is { } state && IsPlayable(state, turn);
-        bool actionsIdle = RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted;
+        bool actionsIdle = ActionsSettled();
         PumpObservation observation = new(playable, actionsIdle, turn, side, phase,
             PlayerTurnSetupRuntime.HasActivePage, _turnSetupResult != null,
             PlayerTurnSetupRuntime.IsDriving);
@@ -1301,7 +1306,7 @@ internal static partial class CombatSessionController
             rejection = "executing";
             return false;
         }
-        bool actionsRunning = !RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted;
+        bool actionsRunning = !ActionsSettled();
 #if STS2_SOLVER_TESTING
         actionsRunning |= CombatControllerTestHooks.ForceActionsRunningForTest;
 #endif

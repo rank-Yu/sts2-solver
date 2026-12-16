@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "ironclad-jest",
+  "characterId": "IRONCLAD",
+  "encounterId": "FUZZY_WURM_CRAWLER_WEAK",
+  "seed": "CROSSJEST",
+  "ascension": 10,
+  "initialPlayerEnergy": 5,
+  "enemyCurrentHp": 500,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    { "cardId": "JEST", "pile": "Hand" },
+    { "cardId": "JEST", "pile": "Hand" },
+    { "cardId": "ANGUISH", "pile": "Hand" }
+  ],
+  "timeoutSeconds": 120
+}

@@ -1390,6 +1390,10 @@ static Rules SliceRules()
     builder.SetCard(disintegration, 0, Stats(CardType.Status, TargetType.Self, -1, []));
     Registry.TryCard("MIND_ROT", out ushort mindRot);
     builder.SetCard(mindRot, 0, Stats(CardType.Status, TargetType.Self, -1, []));
+    Registry.TryCard("FIGHT_THROUGH", out ushort fightThrough);
+    builder.SetCard(fightThrough, 0, Stats(CardType.Skill, TargetType.Self, 1, [12m]));
+    Registry.TryCard("WOUND", out ushort wound);
+    builder.SetCard(wound, 0, Stats(CardType.Status, TargetType.None, -1, []));
     // CX: a 0-cost skill whose OnPlay removes another hand card. The Imbued contract uses it to make a
     // captured card disappear before its auto-play turn, which must be an explicit boundary.
     Registry.TryCard("CX_TEST_IMBUED_REMOVER", out ushort cxRemover);
@@ -2156,9 +2160,23 @@ static void CheckCxKernel(Rules rules)
     Kernel.AutoPrePlay(ref imbuedExec);
     Check(imbuedBattle.HandCount == 1, "Imbued 只应在第一回合自动打出");
 
-    // Boundary: the remover plays first and takes the other captured card out of combat. The card count
-    // no longer matches the tracked move, so the kernel must throw UnsupportedException (not replay
-    // a guessed card and not silently skip it).
+    // The first card adds two Wounds to discard, shifting both pending cards in exhaust.
+    Check(Registry.TryCard("FIGHT_THROUGH", out ushort fightThrough), "缺少 FIGHT_THROUGH");
+    Battle generated = NewBattle();
+    generated.PlayerTurn = 1;
+    generated.Flags |= BattleFlags.PlayerHooksActive;
+    Piles.Append(ref generated, Pile.Hand, Enchanted(rules, fightThrough, imbued));
+    Piles.Append(ref generated, Pile.Exhaust, Enchanted(rules, defend, imbued));
+    Piles.Append(ref generated, Pile.Exhaust, Enchanted(rules, defend, imbued));
+    Exec generatedExec = new(ref generated, rules, default);
+    Kernel.AutoPrePlay(ref generatedExec);
+    Check(generated.Counter(Counter.CardsPlayedThisTurn) == 3 && generated.DiscardCount == 5
+        && generated.HandCount == 0 && generated.ExhaustCount == 0,
+        "Imbued 生成伤口后应继续逐张打出原有附魔牌");
+    for (int i = 0; i < generated.CardCount; i++)
+        Check(generated.Cards[i].TransientMark == 0, "Imbued 不应留下瞬态标记");
+
+    // A pending card removed from combat can no longer be identified.
     Battle boundaryBattle = NewBattle();
     boundaryBattle.PlayerTurn = 1;
     boundaryBattle.Flags |= BattleFlags.PlayerHooksActive;

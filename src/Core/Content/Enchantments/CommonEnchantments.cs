@@ -304,7 +304,7 @@ public sealed class SoulsPower : EnchantmentDef
 /// enchantment is auto-played (<c>EnchantmentLifecycleSupport.TriggerAutoPrePlay</c>, vanilla
 /// <c>AfterAutoPrePlayPhaseEntered</c>). The auto-play itself is kernel-side in
 /// <c>Kernel.AutoPrePlay</c>; the definition only admits the enchantment. ShouldStartAtBottomOfDrawPile
-/// is applied by the root setup before the snapshot, so the imported draw pile already reflects it.
+/// is applied by ApplyFirstTurnDrawOrder before the opening hand is drawn.
 /// </summary>
 [ContentId("IMBUED")]
 public sealed class Imbued : EnchantmentDef

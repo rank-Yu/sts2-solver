@@ -222,8 +222,19 @@ internal sealed class NativeHistory
     public int EtherealPlays(Player player)
         => _cardPlaysFinished.Count(entry => ReferenceEquals(entry.CardPlay.Player, player) && entry.WasEthereal);
 
-    public int CardsGenerated(Player player)
-        => _cardsGenerated.Count(entry => ReferenceEquals(entry.Creator, player));
+    public (int Total, int Sadness) CardsGenerated(Player player)
+    {
+        int total = 0, sadness = 0;
+        foreach (CardGeneratedEntry entry in _cardsGenerated)
+        {
+            if (!ReferenceEquals(entry.Creator, player))
+                continue;
+            total++;
+            if (entry.Card is Sadness)
+                sadness++;
+        }
+        return (total, sadness);
+    }
 
     /// <summary>
     /// <c>SimulatedCombatState._returnToHandNextTurn</c> root seeding: the card returns at the next

@@ -612,3 +612,21 @@ dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check
 ```bash
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/mayhem-flak-cannon-replay.json end recapture
 ```
+
+多张 Imbued 附魔牌开局自动打出时，核对相邻附魔牌的顺序和生成伤口后的弃牌堆。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --setup-enumerate opening-imbued-generation
+```
+
+铁甲战士连续打出「说笑」，每次重新读取战斗状态，再核对 `ANGUISH` 根据本场生成的「悲伤」总数造成的伤害。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/ironclad-jest.json play:0:255 recapture play:0:255 recapture play:0:2
+```
+
+升级后的 `SCULPTING_STRIKE` 在同一页从三张牌中选两张。掩码 5 选第一和第三张。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/sculpting-strike-multi.json play:0:2:5 recapture end
+```

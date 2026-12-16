@@ -99,8 +99,6 @@ public static partial class BattleImporter
         }
         battle.Fool.MelodyCount = history.CardPlaysFinished.Count(entry => entry.HappenedThisTurn(state)
             && entry.CardPlay.Player == player && tags.Any(entry.CardPlay.Card.Tags.Contains));
-        battle.Fool.SadnessGenerated = history.Entries.OfType<MegaCrit.Sts2.Core.Combat.History.Entries.CardGeneratedEntry>()
-            .Count(entry => entry.Creator == player && entry.Card is MegaCrit.Sts2.Core.Models.Cards.Sadness);
         Kernel.NormalizeFoolState(ref battle);
     }
 }

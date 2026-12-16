@@ -155,6 +155,11 @@ internal sealed partial class SolverOverlay : CanvasLayer
         else if (now >= _nextTick)
             Tick(now);
         RefreshControls(snapshot);
+        if (_remainingLayoutPasses > 0)
+        {
+            _remainingLayoutPasses--;
+            ApplyResponsiveLayout();
+        }
     }
 
     private static bool InSinglePlayerCombat()
@@ -580,6 +585,8 @@ internal sealed partial class SolverOverlay : CanvasLayer
         CancelPointerGesture();
         if (_panel != null)
         {
+            _panel.MinimumSizeChanged -= QueueLayout;
+            _remainingLayoutPasses = 0;
             RemoveChild(_panel);
             _panel.QueueFree();
             _panel = null;

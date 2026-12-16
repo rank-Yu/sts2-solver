@@ -258,6 +258,8 @@ internal static partial class CombatControllerChecks
                     await Frames(host, 5);
                     NPlayerHand hand = NPlayerHand.Instance!;
                     check("hand_selection_open", hand.IsInCardSelection);
+                    check("selection_blocks_search", !CombatUiStore.Snapshot.CanStartSearch
+                        && !CombatUiCommands.Instance.StartSearch());
                     IReadOnlyList<CardModel> selected = CombatSessionController.ManualRouteChoiceCardsForTest!;
                     if (wrongChoice)
                     {

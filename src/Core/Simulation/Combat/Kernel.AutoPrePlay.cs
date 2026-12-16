@@ -216,115 +216,49 @@ public static partial class Kernel
     }
 
     /// <summary>
-    /// <c>EnchantmentLifecycleSupport.TriggerAutoPrePlay</c>: on the first player turn, auto-play every
-    /// card carrying the Imbued enchantment in <c>AllCards</c> order (hand, draw, discard, exhaust,
-    /// play). The existing engine snapshots the card objects before the loop and keeps playing those
-    /// objects. Sts2Solver has no card identity, so it snapshots each card's absolute position plus a stable
-    /// key (id, enchantment, affliction, clone) and tracks the position through the net move of every
-    /// auto-play. A position whose key no longer matches, a changed card count (generated/removed cards)
-    /// or a played card whose final position cannot be captured is an explicit boundary: the kernel
-    /// must not guess which copy the existing engine would play. Cost modifiers, upgrades and the
-    /// one-time affliction-normalization bit may change in place without moving the card and are read
-    /// from the current value.
+    /// Imbued captures the original cards in AllCards order. Earlier plays can move them or
+    /// generate other cards, so follow the original instances across piles until their turn.
     /// </summary>
     private static void AutoPlayImbued(ref Exec x)
     {
         if (x.B.PlayerTurn > 1 || !Registry.TryEnchantment(ImbuedEnchantmentId, out ushort imbued))
             return;
-        int count = 0;
-        Span<ImbuedCardKey> keys = stackalloc ImbuedCardKey[x.B.CardCount];
         Span<int> positions = stackalloc int[x.B.CardCount];
-        byte enchantment = (byte)(imbued + 1);
+        int count = 0;
         for (int position = 0; position < x.B.CardCount; position++)
+            if (x.B.Cards[position].EnchantmentId == imbued + 1)
+                positions[count++] = position;
+        if (count == 0)
+            return;
+
+        int saved = ReserveTransientMarks(ref x, count, out int first);
+        Span<byte> outer = stackalloc byte[count];
+        for (int i = 0; i < count; i++)
         {
-            ref readonly Card card = ref x.B.Cards[position];
-            if (card.EnchantmentId != enchantment)
-                continue;
-            keys[count] = ImbuedCardKey.Of(card);
-            positions[count] = position;
-            count++;
+            ref Card card = ref x.B.Cards[positions[i]];
+            outer[i] = card.TransientMark;
+            card.TransientMark = checked((byte)(first + i));
         }
-        for (int index = 0; index < count; index++)
+        try
         {
-            if (IsOverOrEnding(x.B) || x.B.Player.IsDead)
-                return;
-            int position = positions[index];
-            if ((uint)position >= (uint)x.B.CardCount || !keys[index].Matches(x.B.Cards[position]))
-                throw new UnsupportedException(
-                    $"Imbued 自动预打出的卡位置已变化：{Registry.Card(keys[index].Id).NativeId}");
-            int before = x.B.CardCount;
-            Card sourceCard = x.B.Cards[position];
-            Pile sourcePile = Piles.PileOf(x.B, position, out int sourceIndex);
-            bool played = AutoPlay(ref x, sourcePile, sourceIndex, Limits.NoOwner, skipXCapture: false,
-                out _, out Pile resultPile, out int resultIndex);
-            if (x.NeedsChoice)
-                return;
-            int destination;
-            if (!played)
+            for (int i = 0; i < count; i++)
             {
-                // MoveToResultPileWithoutPlaying does not run play hooks; the card goes to the exhaust
-                // pile when it would exhaust, otherwise to the discard pile, at the end.
-                if (x.B.CardCount != before)
-                    throw new UnsupportedException("Imbued 未打出的卡改变了战斗牌数。");
-                bool exhaust = (sourceCard.Flags & CardFlags.ExhaustOnNextPlay) != 0
-                    || HasKeyword(x.B, sourceCard, Keywords.Exhaust);
-                Pile target = exhaust ? Pile.Exhaust : Pile.Discard;
-                destination = Piles.Start(x.B, target) + Piles.Count(x.B, target) - 1;
-                if (!CardEffects.Equal(x.B.Cards[destination], sourceCard))
-                    throw new UnsupportedException("Imbued 未打出的卡去向无法捕获。");
+                if (IsOverOrEnding(x.B) || x.B.Player.IsDead)
+                    return;
+                if (!TryFindUniqueTransientMark(x.B, (byte)(first + i), out Pile pile, out int index))
+                    throw new UnsupportedException("Imbued 待打出的卡已离开战斗牌堆。");
+                Piles.At(ref x.B, pile, index).TransientMark = outer[i];
+                AutoPlay(ref x, pile, index, Limits.NoOwner, skipXCapture: false, out _, out _, out _);
+                if (x.NeedsChoice)
+                    return;
             }
-            else if (resultIndex < 0)
-            {
-                if (x.B.CardCount != before - 1)
-                    throw new UnsupportedException("Imbued 打出的卡离场时战斗牌数不一致。");
-                destination = -1;
-            }
-            else
-            {
-                if (x.B.CardCount != before)
-                    throw new UnsupportedException("Imbued 打出的卡改变了战斗牌数。");
-                destination = Piles.Start(x.B, resultPile) + resultIndex;
-            }
-            for (int later = index + 1; later < count; later++)
-                positions[later] = MoveCardPosition(positions[later], position, destination);
         }
-    }
-
-    /// <summary>Net position of an untouched card after one card moved from <paramref name="source"/> to <paramref name="destination"/> (-1 = left combat).</summary>
-    private static int MoveCardPosition(int position, int source, int destination)
-    {
-        int shifted = position > source ? position - 1 : position;
-        if (destination >= 0 && shifted >= destination)
-            shifted++;
-        return shifted;
-    }
-
-    /// <summary>
-    /// The stable part of a card's identity for the Imbued snapshot: the fields an in-place effect does
-    /// not change except through a transform/upgrade (upgrade is intentionally excluded so Dampen's
-    /// re-leveling still matches the same object).
-    /// </summary>
-    private readonly struct ImbuedCardKey
-    {
-        private readonly ushort _id;
-        private readonly byte _enchantment;
-        private readonly byte _affliction;
-        private readonly bool _clone;
-
-        private ImbuedCardKey(in Card card)
+        finally
         {
-            _id = card.Id;
-            _enchantment = card.EnchantmentId;
-            _affliction = card.AfflictionId;
-            _clone = card.IsClone;
+            for (int i = 0; i < count; i++)
+                if (outer[i] != 0)
+                    RestoreTransientMark(ref x.B, (byte)(first + i), outer[i]);
+            ReleaseTransientMarks(ref x, saved, first, count);
         }
-
-        public ushort Id => _id;
-
-        public static ImbuedCardKey Of(in Card card) => new(card);
-
-        public bool Matches(in Card card)
-            => card.Id == _id && card.EnchantmentId == _enchantment && card.AfflictionId == _affliction
-                && card.IsClone == _clone;
     }
 }

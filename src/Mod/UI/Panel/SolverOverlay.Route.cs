@@ -103,7 +103,8 @@ internal sealed partial class SolverOverlay
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
-            VerticalScrollMode = ScrollContainer.ScrollMode.Auto,
+            // Keep wrapping independent of scrollbar visibility (CombatSolver 234e1c33, MIT).
+            VerticalScrollMode = ScrollContainer.ScrollMode.Reserve,
             MouseFilter = Control.MouseFilterEnum.Pass,
         };
         _routeScroll.AddChild(routes);

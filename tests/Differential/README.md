@@ -474,3 +474,9 @@ Omnislice 重复打出时，已死亡的原目标不产生新伤害，也不重�
 ```bash
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/mayhem-flak-cannon-replay.json end recapture
 ```
+
+多张 Imbued 附魔牌开局自动打出时，核对相邻附魔牌的顺序和生成伤口后的弃牌堆。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --setup-enumerate opening-imbued-generation
+```

@@ -618,16 +618,10 @@ internal static class SetupEnumerationCheck
                 nativeRoots.Add(native);
         }
         if (nativeRoots.Count != branches.Count)
-        {
             failures++;
-            Console.WriteLine($"SETUP_NATIVE root={root} status=diff nativeUnique={nativeRoots.Count} "
-                + $"enumerated={branches.Count}");
-        }
-        else
-        {
-            Console.WriteLine($"SETUP_NATIVE root={root} status=same nativeUnique={nativeRoots.Count} "
-                + $"enumerated={branches.Count}");
-        }
+        string status = failures == 0 ? "same" : "diff";
+        Console.WriteLine($"SETUP_NATIVE root={root} status={status} nativeUnique={nativeRoots.Count} "
+            + $"enumerated={branches.Count}");
         return failures;
     }
 

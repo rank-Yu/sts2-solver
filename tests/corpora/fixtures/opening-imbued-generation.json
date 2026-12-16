@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "opening-imbued-generation",
+  "characterId": "DEFECT",
+  "encounterId": "GREMLIN_MERC_NORMAL",
+  "seed": "IMBUEDCARDS",
+  "preserveNativeCombatStateForTest": true,
+  "clearRunDeck": true,
+  "ownedLoadoutForTest": { "hp": 75, "maxHp": 75, "gold": 0 },
+  "runCards": [
+    { "cardId": "STRIKE_DEFECT", "count": 5 },
+    { "cardId": "FIGHT_THROUGH", "enchantmentId": "IMBUED", "count": 2 },
+    { "cardId": "DEFEND_DEFECT", "enchantmentId": "IMBUED" }
+  ],
+  "cards": []
+}

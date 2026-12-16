@@ -99,24 +99,21 @@ public static partial class Kernel
     private static int ApplyFirstTurnDrawOrder(ref Battle battle, int drawCount)
     {
         int start = Piles.Start(battle, Pile.Draw);
-        int count = battle.DrawCount;
-        int bottom = 0;
-        for (int index = 0; index < count; index++)
+        // Only the original prefix is pending. Moving a card to the bottom shifts its
+        // successor into the same slot; never visit an already moved card again.
+        int searchable = battle.DrawCount;
+        for (int index = 0; index < searchable;)
         {
-            ref Card card = ref battle.Cards[start + index];
-            if (card.EnchantmentId == 0)
-                continue;
-            EnchantmentDef enchantment = Registry.Enchantment((ushort)(card.EnchantmentId - 1));
-            if (!enchantment.StartsAtBottomOfDrawPile)
-                continue;
-            Card value = card;
-            for (int move = index; move < count - 1; move++)
-                battle.Cards[start + move] = battle.Cards[start + move + 1];
-            battle.Cards[start + count - 1] = value;
-            bottom++;
+            int enchantment = battle.Cards[start + index].EnchantmentId;
+            if (enchantment != 0 && Registry.Enchantment((ushort)(enchantment - 1)).StartsAtBottomOfDrawPile)
+            {
+                Piles.MoveToEnd(ref battle, Pile.Draw, index, Pile.Draw);
+                searchable--;
+            }
+            else
+                index++;
         }
         int innate = 0;
-        int searchable = count - bottom;
         for (int index = 0; index < searchable; index++)
         {
             if ((battle.Cards[start + index].Keywords & Keywords.Innate) == 0)

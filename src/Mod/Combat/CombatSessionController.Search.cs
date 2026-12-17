@@ -276,14 +276,14 @@ internal static partial class CombatSessionController
             CombatSearchRun run = await RunPortfolioAsync(session, () => StartSearchRun(session));
             if (!ReferenceEquals(_search, session))
                 return;
-            CombatLogRecorder.RecordSearch(run, setup: false, session.StartTurn,
-                ReasonName(session.Reason), resumed: session.Resume != null);
             _search = null;
 #if STS2_SOLVER_TESTING
             LastSearchCaseForTest = run.Case;
             LastSearchRouteForTest = run.Beam?.BestRoute ?? [];
 #endif
             CompleteSearch(session, run);
+            CombatLogRecorder.RecordSearch(run, setup: false, session.StartTurn,
+                ReasonName(session.Reason), resumed: session.Resume != null);
         }
         catch (OperationCanceledException)
         {

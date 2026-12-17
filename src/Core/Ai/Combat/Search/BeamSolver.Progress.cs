@@ -453,6 +453,7 @@ internal sealed partial class BeamSolver
     {
         CapacityPruned = _capacityPruned,
         DeadlineExpiredAtPoll = Interlocked.Read(ref _deadlineExpiredAtPoll),
+        ChoiceBudgetPruned = _choiceBudgetPruned,
         TurnLoopGuarded = TurnLoopGuardedTotal,
         CrossTurnNoProgressPruned = CrossTurnNoProgressPrunedTotal,
         RouteProgressDetailPeakCount = _nodes.PeakProgressEnemyHighsCount,

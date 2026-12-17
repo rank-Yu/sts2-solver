@@ -147,14 +147,14 @@ internal static partial class CombatSessionController
                 session.StartTurn, _searchTier, session.Cancellation.Token));
             if (!ReferenceEquals(_search, session))
                 return;
-            CombatLogRecorder.RecordSearch(run, setup: true, session.StartTurn, "turn_setup",
-                resumed: false);
             _search = null;
 #if STS2_SOLVER_TESTING
             LastSearchCaseForTest = run.Case;
             LastSearchRouteForTest = run.Beam?.BestRoute ?? [];
 #endif
             CompleteTurnSetupSearch(session, run);
+            CombatLogRecorder.RecordSearch(run, setup: true, session.StartTurn, "turn_setup",
+                resumed: false);
         }
         catch (OperationCanceledException)
         {

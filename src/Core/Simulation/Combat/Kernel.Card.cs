@@ -350,8 +350,7 @@ public static partial class Kernel
                 break;
             if (index > 0)
                 SyncCurrentPlayCard(ref x);
-            if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed
-                && x.EffectDepth == 1 && !isAutoPlay)
+            if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed)
                 checkpoint.Observe(ref x, RepeatLoop.CardPlay, repeatStart, index, playCount, card);
             x.CardDamageTotal = 0;
             x.CardKilledTarget = false;

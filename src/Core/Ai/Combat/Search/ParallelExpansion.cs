@@ -712,6 +712,7 @@ internal sealed partial class BeamSolver
         _workspacePrefixChoiceUnshared += workspace.EndTurnPrefixChoiceUnshared;
         _workspacePrefixExtraTurnUnshared += workspace.EndTurnPrefixExtraTurnUnshared;
         _workspacePrefixNotInProgress += workspace.EndTurnPrefixNotInProgress;
+        _choiceBudgetPruned += workspace.ChoiceBudgetPruned;
         _workspaceTurnLoopGuarded += workspace.TurnLoopGuarded;
         _workspaceCrossTurnNoProgressPruned += workspace.CrossTurnNoProgressPruned;
         workspace.ResetDiagnostics();

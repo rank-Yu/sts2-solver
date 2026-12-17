@@ -58,8 +58,7 @@ public sealed class DecisionsDecisions : CardDef
             {
                 if (Kernel.IsOverOrEnding(x.B) || x.B.Player.IsDead)
                     return;
-                if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed
-                    && x.EffectDepth == 1 && !x.CurrentPlayIsAutoPlay && x.PlayIndex == 0)
+                if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed)
                     checkpoint.Observe(ref x, RepeatLoop.SelectedSkill, repeatStart, index, repeats,
                         repeated, leftCombat);
                 bool played;

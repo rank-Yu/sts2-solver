@@ -101,6 +101,8 @@ internal static class CombatSearchRunner
         }
 
 #if STS2_SOLVER_TESTING
+        if (CombatControllerTestHooks.ForceUnscoredRoute && outcome.Beam is { } unscored)
+            outcome = outcome with { Beam = unscored with { BestScore = double.NegativeInfinity } };
         if (CombatControllerTestHooks.ForceCapacityDropForTest is { Count: > 0 } forcedDrops
             && outcome.Beam != null)
         {

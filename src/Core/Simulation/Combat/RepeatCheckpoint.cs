@@ -6,9 +6,9 @@ namespace Sts2Solver.Simulation.Combat;
 internal enum RepeatLoop : byte { CardPlay, SelectedSkill }
 
 /// <summary>
-/// Compares live boundaries inside the outer manual play. The search replays the same base action
-/// and the same selections through loop entry, so the enclosing frames and their saved locals
-/// are identical. Only the loop cursor, values carried between iterations and live Exec can differ.
+/// The same base action and choices through loop entry fix all enclosing frames, including
+/// nested auto-plays. A loop must consume a choice: the first choice after Start identifies
+/// that invocation at this effect depth. Compare the remaining loop state and live Exec.
 /// </summary>
 internal sealed class RepeatCheckpoint
 {

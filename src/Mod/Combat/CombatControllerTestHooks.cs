@@ -56,6 +56,8 @@ internal static class CombatControllerTestHooks
     /// <summary>Makes a forced search failure report that the memory budget was exceeded.</summary>
     internal static bool ForceSearchFailureMemoryExceeded { get; set; }
 
+    internal static bool ForceUnscoredRoute { get; set; }
+
     /// <summary>Adds capacity-drop provenance to a successful searched route, for panel checks.</summary>
     internal static IDictionary<string, int>? ForceCapacityDropForTest { get; set; }
 

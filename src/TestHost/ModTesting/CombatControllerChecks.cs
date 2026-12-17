@@ -3,6 +3,7 @@
 // bypasses the controller's command validation.
 using System.Diagnostics;
 using System.IO.Compression;
+using System.Text.Json;
 using Button = Godot.Button;
 using BaseButton = Godot.BaseButton;
 using Sts2Solver.Ai.Combat;
@@ -449,6 +450,7 @@ internal static partial class CombatControllerChecks
             CombatControllerTestHooks.ForceSearchFailure = null;
             CombatControllerTestHooks.ForceSearchFailureStatus = null;
             CombatControllerTestHooks.ForceSearchFailureMemoryExceeded = false;
+            CombatControllerTestHooks.ForceUnscoredRoute = false;
             CombatControllerTestHooks.ForceCapacityDropForTest = null;
             CombatControllerTestHooks.AutoStopOnCandidate = false;
             CombatControllerTestHooks.TamperTurnSetupContinuationPlanForTest = false;
@@ -958,7 +960,11 @@ internal static partial class CombatControllerChecks
     {
         check("mode_set", CombatSessionController.LeaveRunForTest(autoSearch: false), "manual");
         action("set_mode:manual");
-        CombatControllerTestHooks.SearchMillisecondsPerWidthForTest = FastMillisecondsPerWidth;
+        // Keep the target member active long enough for the frame-driven stop, as in ContinueSearchMiddle.
+        using SettingsOverride singleThread = new(SolverSettings.Current with
+        {
+            Search = SolverSettings.Current.Search with { Threads = 1 },
+        });
         CombatUiSnapshot first = await StopAtMemberAsync(host, action, 1, "first stop");
         int firstStopped = FindStoppedMember(first);
         check("first_stop", firstStopped == 1 && first.CanContinueSearch,
@@ -1188,6 +1194,7 @@ internal static partial class CombatControllerChecks
     /// </summary>
     private static async Task CombatLogFilesAsync(NGame host, Check check, Action action)
     {
+        CombatControllerTestHooks.ForceUnscoredRoute = true;
         check("mode_set", CombatSessionController.LeaveRunForTest(autoSearch: true), "auto search");
         action("set_mode:auto_search");
         await WaitAsync(host, static s => s.Result != null, 900, "latest result");
@@ -1207,6 +1214,21 @@ internal static partial class CombatControllerChecks
         foreach (string file in new[] { "combat.json", "events.log", "search-001.json",
                      "search-001.sreq.br", "search-001.sres.br" })
             check("file_" + file, names.Contains(file), string.Join(",", names.Order()));
+
+        using (JsonDocument summary = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder, "search-001.json"))))
+        {
+            JsonElement entry = summary.RootElement;
+            check("unscored_finished", entry.GetProperty("status").GetString() != "Running"
+                && entry.GetProperty("score").ValueKind == JsonValueKind.Null && !Snapshot().IsSearching);
+        }
+        using (BrotliStream result = new(File.OpenRead(Path.Combine(folder, "search-001.sres.br")),
+                   CompressionMode.Decompress))
+        using (MemoryStream bytes = new())
+        {
+            result.CopyTo(bytes);
+            check("unscored_binary", double.IsNegativeInfinity(SearchCodec.DecodeResult(bytes.ToArray()).BestScore));
+        }
+        check("idle_stop_rejected", !CombatUiCommands.Instance.StopSearch());
 
         // Exercise the real settings button and queue, including a log enqueued immediately before export.
         check("settings_saved", SolverSettings.Update(static current => current));
@@ -3488,18 +3510,18 @@ internal static partial class CombatControllerChecks
         [
             ("capacity_bounded", CombatSearchStatus.CapacityBounded, false,
                 CombatReasonKind.SearchCapacityBounded,
-                "生成的牌太多，超出求解器容量，没有找到能赢的路线"),
+                "ui.the_solver_generated_too_many_cards_and_exceeded_its_capacity"),
             ("memory_limit", CombatSearchStatus.Incomplete, true,
                 CombatReasonKind.SearchMemoryLimit,
-                "达到内存上限，没有找到可执行路线"),
+                "ui.the_search_reached_the_memory_limit_without_finding_an_executable"),
             ("no_route", CombatSearchStatus.Incomplete, false,
                 CombatReasonKind.SearchNoRoute,
-                "没有找到任何可执行路线"),
+                "ui.no_executable_route_was_found"),
         ];
         try
         {
             foreach ((string name, CombatSearchStatus status, bool memory,
-                         string kind, string reasonSource) in cases)
+                         string kind, string reasonKey) in cases)
             {
                 CombatControllerTestHooks.ForceSearchFailure = static _ => "search_failed";
                 CombatControllerTestHooks.ForceSearchFailureStatus = status;
@@ -3515,7 +3537,7 @@ internal static partial class CombatControllerChecks
                     failed.ErrorReason?.Kind ?? "-");
                 string title = SolverPanelText.Error("search_failed");
                 string reason = SolverPanelText.ErrorReason(failed.ErrorReason);
-                check($"{name}_reason", reason == SolverText.Get(reasonSource), reason);
+                check($"{name}_reason", reason == SolverText.Get(reasonKey), reason);
                 await WaitStatusAsync(host, SolverText.Get("ui.solver_message"));
                 await Frames(host, 4);
                 check($"{name}_summary", Summary() == title + "\n" + reason, Summary());

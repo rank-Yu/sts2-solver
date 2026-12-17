@@ -261,6 +261,9 @@ internal sealed record BeamResult(
     /// </summary>
     public int TurnLoopGuarded { get; init; }
 
+    /// <summary>Immediate options skipped by the nested search budget, separate from capacity drops.</summary>
+    public long ChoiceBudgetPruned { get; init; }
+
     /// <summary>
     /// Turn-boundary children refused by the cross-turn no-progress cut. Diagnostic only; this
     /// boundary is not encoded in SRES.
@@ -424,6 +427,10 @@ internal sealed partial class BeamSolver
     /// </summary>
     internal const int MaxChoiceBranches = 32;
 
+    // A parent can always try each legal action and its first two selections. Bound replays
+    // for subsequent selections independently of scheduling, time and chunk boundaries.
+    internal const int MaxNestedSelections = 1024;
+
     /// <summary>
     /// Cap on skipped physical choice alternatives checked per request by the verification switch.
     /// The equality statistics are a bounded sample; the search itself is unaffected.
@@ -586,6 +593,7 @@ internal sealed partial class BeamSolver
     private int _workspacePrefixChoiceUnshared;
     private int _workspacePrefixExtraTurnUnshared;
     private int _workspacePrefixNotInProgress;
+    private long _choiceBudgetPruned;
     private int _workspaceTurnLoopGuarded;
     private int _workspaceCrossTurnNoProgressPruned;
     private SearchEquivalenceDiagnostics _workspaceEquivalence = SearchEquivalenceDiagnostics.Empty;
@@ -745,6 +753,7 @@ internal sealed partial class BeamSolver
         _workspacePrefixChoiceUnshared = 0;
         _workspacePrefixExtraTurnUnshared = 0;
         _workspacePrefixNotInProgress = 0;
+        _choiceBudgetPruned = 0;
         _workspaceTurnLoopGuarded = 0;
         _workspaceCrossTurnNoProgressPruned = 0;
         _workspaceEquivalence = SearchEquivalenceDiagnostics.Empty;
@@ -1068,6 +1077,7 @@ internal sealed partial class BeamSolver
                 _expanded, _transitions, _duplicates, turns, _pruned, watch.Elapsed)
             {
                 CapacityPruned = _capacityPruned,
+                ChoiceBudgetPruned = _choiceBudgetPruned,
                 TurnLoopGuarded = TurnLoopGuardedTotal,
                 CrossTurnNoProgressPruned = CrossTurnNoProgressPrunedTotal,
                 RouteProgressDetailPeakCount = _nodes.PeakProgressEnemyHighsCount,
@@ -1156,6 +1166,7 @@ internal sealed partial class BeamSolver
             _expanded, _transitions, _duplicates, turns, _pruned, watch.Elapsed)
         {
             CapacityPruned = _capacityPruned,
+            ChoiceBudgetPruned = _choiceBudgetPruned,
             TurnLoopGuarded = TurnLoopGuardedTotal,
             CrossTurnNoProgressPruned = CrossTurnNoProgressPrunedTotal,
             RouteProgressDetailPeakCount = _nodes.PeakProgressEnemyHighsCount,

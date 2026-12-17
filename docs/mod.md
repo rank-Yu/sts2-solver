@@ -69,7 +69,7 @@ python3 tools/release/build-bundle.py \
   --public-game /path/to/sts2-public \
   --beta-game /path/to/sts2-public-beta \
   --ritsu-root /path/to/RitsuLib \
-  --output artifacts/bundles/v0.2.28
+  --output artifacts/bundles/v0.2.29
 ```
 
 `--public-ref` 和 `--beta-ref` 也可以直接传提交号。脚本在启动时固定两个提交，导出到临时目录，分别构建正式 Runtime，再打包成一个 ZIP；不包含工作区未提交的改动，也不改玩家安装目录。根加载器使用正式版游戏引用构建，两边的加载器源码必须一致。输出目录必须是新目录，内含安装目录、ZIP、SHA256 和两份构建日志。`build-info.json` 记录各 Runtime 的代码提交、游戏版本、游戏提交及包内文件校验值。临时源码和编译目录在结束时清理。
@@ -220,7 +220,7 @@ python3 -m unittest discover -s tools/release -p 'test_*.py'
 每场单人战斗在 `user://sts2solver/combat-logs/<UTC 时间>-<遭遇 Id>/` 下建一个目录（Mac 上即 `~/Library/Application Support/SlayTheSpire2/sts2solver/combat-logs/`），一直记录，没有开关：
 
 - `combat.json`：Mod 版本、游戏版本、角色、遭遇、房间类型、幕、楼层、进阶和界面语言。
-- `search-NNN.json`：每次出牌搜索或回合准备搜索的种类、回合、原因、是否续搜、档位、线程数、搜索计划、状态、选中的成员、耗时、展开数、选中路线的文字描述，以及每个成员的宽度、评价方式、保留方式、用药阶段、运行或跳过原因、耗时、展开数、截止检查序号（成员内第几次截止检查发现到期，未到期为 0）、停止原因、胜负、预计掉血、用药数和是否采用。请求编好、搜索开始时就先写一份，状态和完成方式都是 `Running`，成员为空；搜索结束后用同一个编号补全。所以搜索中途被取消（战斗结束、局面已变）时仍留有请求和计划，状态停在 `Running`。导入失败等没有请求的情况在 `events.log` 里。
+- `search-NNN.json`：每次出牌搜索或回合准备搜索的种类、回合、原因、是否续搜、档位、线程数、搜索计划、状态、选中的成员、耗时、展开数、选中路线的文字描述，以及每个成员的宽度、评价方式、保留方式、用药阶段、运行或跳过原因、耗时、展开数、截止检查序号（成员内第几次截止检查发现到期，未到期为 0）、停止原因、胜负、预计掉血、用药数和是否采用。请求编好、搜索开始时就先写一份，状态和完成方式都是 `Running`，成员为空；搜索结束后用同一个编号补全。所以搜索中途被取消（战斗结束、局面已变）时仍留有请求和计划，状态停在 `Running`。导入失败等没有请求的情况在 `events.log` 里。评分为无穷大等非有限值时，JSON 中的 `score` 写为 `null`，二进制结果保留原值。
 - `search-NNN.sreq.br`、`search-NNN.sres.br`：交给协调器的基础请求（SREQ，搜索开始时写）和最终选中的结果（SRES，搜索结束时写），Brotli 压缩。
 - `deviation-NN.json` 与 `.predicted.batl.br`、`.actual.batl.br`：出牌偏差、结束回合偏差、续用边界偏差和回合准备开局预测不符时，预测与实际的 `Battle` 以及差异行。
 - `events.log`：本场开始后的 `[Sts2Solver]` 日志行，战斗结束到下一场开始之间的行也记在这里。每个搜索成员结束时的 `SEARCH_DONE`（以及取消、停止、失败行）带运行环境字段：成员运行期间的 GC 停顿总时长 `gc_pause_ms` 和 0/1/2 代回收次数 `gc_counts`、结束时的内存占用比例 `memory_load_pct`（最近一次 GC 时已用内存占 GC 可用内存的百分比）、游戏帧达到防卡顿阈值的帧数 `long_frames` 和最长一帧 `max_frame_ms`。帧基线 `frame_baseline_ms`、压力阈值 `frame_threshold_ms`、空闲样本数 `frame_baseline_samples` 及恢复开关 `frame_recovery_enabled` / 当前许可 `frame_recovery_allowed` 用于区分正常限帧和实际压力。GC 和内存是整个游戏进程的数，同时搜索的其他 Mod 也算在内。`CONTROLLER_SEARCH` 给出各成员的 GC 停顿、等帧次数、长帧数合计和最长一帧。

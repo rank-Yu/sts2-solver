@@ -34,15 +34,19 @@ internal sealed partial class BeamSolver
         }
 
         private bool HasExpandedRepeat(in Battle parent, in PlayerAction action,
-            ChoiceEffect? primaryEffect, in RoutingRef routing, in ChoiceRequest request)
+            ChoiceEffect? primaryEffect, in RoutingRef routing, in ChoiceRequest request,
+            out int representative)
         {
+            representative = -1;
             ulong hash = _repeatCheckpoint.Hash;
             // A full probe window merely forgoes the optimization. It never drops a branch.
             for (int probe = 0; probe < 8; probe++)
             {
-                ref RepeatEntry entry = ref _repeatEntries[((int)hash + probe) & (RepeatSlots - 1)];
+                int slot = ((int)hash + probe) & (RepeatSlots - 1);
+                ref RepeatEntry entry = ref _repeatEntries[slot];
                 if (entry.Generation != _repeatGeneration)
                 {
+                    representative = slot;
                     entry.Generation = _repeatGeneration;
                     entry.Hash = hash;
                     entry.Representative = action;

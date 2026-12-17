@@ -199,12 +199,12 @@ internal static class SearchSession
             // Process-wide like the allocation count: another mod's collections stop these workers too.
             GcActivity gcBefore = GcActivity.Capture();
 
+            CancellationToken workerToken = cancellation.Token;
             worker = Task.Run(() =>
             {
                 solver = new BeamSolver(searchCase.Rules, solveOptions);
-                return solver.Solve(searchCase.Battles, storage ?? new SearchStorage(),
-                    cancellation.Token);
-            });
+                return solver.Solve(searchCase.Battles, storage ?? new SearchStorage(), workerToken);
+            }, workerToken);
             lock (Gate)
                 _worker = worker;
 
@@ -240,8 +240,12 @@ internal static class SearchSession
                 + $"max_frame_ms={maxFrameMilliseconds:0}";
 
             bool workerExited = worker.IsCompleted;
+            // WhenAny only signals completion. A solver using the linked progress token can
+            // finish Faulted even on cancellation. Observe its exception before classifying it.
+            Exception? error = worker.Exception?.GetBaseException();
             SearchRunResult result;
-            if (cancellation.IsCancellationRequested || worker.IsCanceled)
+            if (worker.IsCanceled || (workerToken.IsCancellationRequested
+                && error is null or OperationCanceledException))
             {
                 result = SearchRunResult.Cancelled(root, elapsed.ElapsedMilliseconds,
                     solver?.ExpandedNodes ?? 0, solver?.TransitionCount ?? 0,
@@ -258,9 +262,8 @@ internal static class SearchSession
                     + $"worker_exited={workerExited} yields={result.PacerYields} "
                     + $"frame_waits={frameWaits} frame_wait_ms={frameWaitMilliseconds} {runtime}");
             }
-            else if (worker.IsFaulted)
+            else if (error != null)
             {
-                Exception? error = worker.Exception?.GetBaseException();
                 (string status, string reason) = Classify(error);
                 result = SearchRunResult.Failed(root, elapsed.ElapsedMilliseconds,
                     managedPeak, workingSetPeak, allocated, workerExited, pacer?.YieldCount ?? 0,
@@ -315,6 +318,7 @@ internal static class SearchSession
                         + $"frame_waits={frameWaits} frame_wait_ms={frameWaitMilliseconds} "
                         + $"workspace_overflow_parents={beam.WorkspaceOverflowParents} "
                         + $"workspace_chunks={beam.WorkspaceChunks} "
+                        + $"choice_budget_pruned={beam.ChoiceBudgetPruned} "
                         + $"turn_loop_guarded={beam.TurnLoopGuarded} "
                         + $"cross_turn_no_progress_pruned={beam.CrossTurnNoProgressPruned} "
                         + $"workspace_growable_peak_mb={ToMegabytes(beam.SearchWorkspaceGrowablePeakBytes):0.0} "

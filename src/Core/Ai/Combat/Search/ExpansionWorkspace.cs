@@ -123,6 +123,8 @@ internal sealed partial class BeamSolver
 
         private readonly BeamSolver _solver;
         private int _choiceSelections;
+        private int _nestedSelections;
+        internal long ChoiceBudgetPruned;
         private readonly PlayerAction[] _actions = new PlayerAction[Kernel.MaxLegalActions];
         private readonly PlayerAction[] _commitmentActions = new PlayerAction[Kernel.MaxLegalActions];
 
@@ -347,6 +349,7 @@ internal sealed partial class BeamSolver
             EndTurnPrefixChoiceUnshared = 0;
             EndTurnPrefixExtraTurnUnshared = 0;
             EndTurnPrefixNotInProgress = 0;
+            ChoiceBudgetPruned = 0;
             TurnLoopGuarded = 0;
             CrossTurnNoProgressPruned = 0;
         }
@@ -367,6 +370,7 @@ internal sealed partial class BeamSolver
             _parentChildren = 0;
             _parentTerminals = 0;
             _parentChoices = 0;
+            _nestedSelections = 0;
             _direct = false;
             _parentDirect = false;
             _generation++;
@@ -651,7 +655,8 @@ internal sealed partial class BeamSolver
             int parentBrightestFlameSpent, in TurnProgressState parentProgress,
             in EnemyProgressHighs parentEnemyHighs,
             PlayerAction action, ChoiceEffect? primaryEffect, scoped ReadOnlySpan<Card> selectedPowers,
-            in RoutingRef routing, bool allowFetchedPowerCommit, CancellationToken cancellationToken)
+            in RoutingRef routing, bool allowFetchedPowerCommit, CancellationToken cancellationToken,
+            int choiceLimit = MaxNestedSelections)
         {
             ushort usedPotion = ushort.MaxValue;
             if (action.Kind == PlayerActionKind.UsePotion
@@ -703,14 +708,20 @@ internal sealed partial class BeamSolver
                 {
                     if (action.Kind == PlayerActionKind.PlayCard && action.ChoiceCount == 0 && !fetchedParent)
                         BeginRepeatAction();
+                    int representative = -1;
                     if (compareRepeats && _repeatCheckpoint.Observed
-                        && HasExpandedRepeat(in parent, action, primaryEffect, in routing, in request))
+                        && HasExpandedRepeat(in parent, action, primaryEffect, in routing, in request,
+                            out representative))
                         return;
+                    long cuts = ChoiceBudgetPruned;
                     ExpandChoice(in parent, fetchedParent, parentNodeKey, parentDepth, parentFacts,
                         parentRank, parentScore, hasParentCommitment, parentCommitment,
                         parentBrightestFlameSpent, parentProgress, parentEnemyHighs, action,
                         primaryEffect, selectedPowers, in routing, allowFetchedPowerCommit,
-                        in request, cancellationToken);
+                        in request, cancellationToken, choiceLimit);
+                    // Another path may have more budget to finish this same continuation.
+                    if (representative >= 0 && cuts != ChoiceBudgetPruned)
+                        _repeatEntries[representative].Generation = 0;
                     return;
                 }
                 int spentAfterAction = 0;
@@ -927,7 +938,8 @@ internal sealed partial class BeamSolver
             int parentBrightestFlameSpent, in TurnProgressState parentProgress,
             in EnemyProgressHighs parentEnemyHighs, PlayerAction action,
             ChoiceEffect? primaryEffect, scoped ReadOnlySpan<Card> selectedPowers, in RoutingRef routing,
-            bool allowFetchedPowerCommit, in ChoiceRequest request, CancellationToken cancellationToken)
+            bool allowFetchedPowerCommit, in ChoiceRequest request, CancellationToken cancellationToken,
+            int choiceLimit)
         {
             Span<Card> optionCards = stackalloc Card[request.OptionCount];
             for (int option = 0; option < request.OptionCount; option++)
@@ -1008,6 +1020,15 @@ internal sealed partial class BeamSolver
                 if (_solver._options.DeadlineExpired != null && (++_choiceSelections & 31) == 0
                     && _solver.DeadlineExpired())
                     throw new SearchDeadlineException();
+                if (action.ChoiceCount >= 2)
+                {
+                    if (_nestedSelections >= choiceLimit)
+                    {
+                        ChoiceBudgetPruned += count - index;
+                        break;
+                    }
+                    _nestedSelections++;
+                }
                 ChoiceEffect? effect = primaryEffect;
                 scoped ReadOnlySpan<Card> chosenPowers = selectedPowers;
                 if (captureFetchedPowers)
@@ -1060,11 +1081,17 @@ internal sealed partial class BeamSolver
                 PlayerAction withChoice = index < canonical
                     ? action.WithChoice(selections[index])
                     : action.WithChoice(orderedRanks[index - canonical], ordered: true);
+                // Small trees can spend the first half freely. Divide the rest across
+                // siblings, redistributing unused work as each sibling finishes.
+                int start = Math.Max(_nestedSelections, MaxNestedSelections / 2);
+                int share = Math.Max(Limits.MaxChoices - withChoice.ChoiceCount,
+                    (choiceLimit - start) / (count - index));
+                int childLimit = Math.Min(choiceLimit, start + share);
                 ExpandAction(in parent, fetchedParent, parentNodeKey, parentDepth, parentFacts,
                     parentRank, parentScore, hasParentCommitment, parentCommitment,
                     parentBrightestFlameSpent, in parentProgress, in parentEnemyHighs, withChoice,
                     effect, chosenPowers, in branchRouting, allowFetchedPowerCommit,
-                    cancellationToken);
+                    cancellationToken, childLimit);
             }
             EmitChoiceEnd();
         }

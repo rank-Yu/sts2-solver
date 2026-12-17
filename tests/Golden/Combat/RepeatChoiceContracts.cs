@@ -31,6 +31,34 @@ internal static class RepeatChoiceContracts
             || skill.Effect != ChoiceEffect.AutoPlayRepeated || skill.Options[0] != 0)
             throw new InvalidDataException("没有进入选择降灵的重复出牌。");
         Verify(root, test.Rules, play.WithChoice(1));
+
+        // Nested selected-skill loop: Decisions -> Decisions -> Seance.
+        while (root.DrawCount < 24)
+            Piles.Append(ref root, Pile.Draw, strike);
+        Piles.Append(ref root, Pile.Hand, decisions);
+        PlayerAction nested = PlayerAction.PlayCard(2, Limits.NoOwner).WithChoice(2).WithChoice(1);
+        Verify(root, test.Rules, nested, nestedLoop: true);
+
+        // Replays on the automatically played skill itself have a separate loop cursor.
+        root.Cards[0].ReplayCount = 2;
+        Verify(root, test.Rules, play.WithChoice(1), nestedLoop: true);
+        CheckBudget(test, root);
+    }
+
+    private static void CheckBudget(SearchCase test, Battle root)
+    {
+        BeamOptions options = SearchBudgetPolicy.ApplyRegression(test.Options with
+        {
+            MaxExpandedNodes = 1,
+            MaxTurns = 1,
+        });
+        BeamResult Search(int threads)
+            => new BeamSolver(test.Rules, options with { SearchThreads = threads })
+                .Solve([root], CancellationToken.None);
+        BeamResult direct = Search(1), parallel = Search(4);
+        if (direct.ChoiceBudgetPruned == 0 || direct.ChoiceBudgetPruned != parallel.ChoiceBudgetPruned
+            || !SearchCodec.EncodeResult(direct).AsSpan().SequenceEqual(SearchCodec.EncodeResult(parallel)))
+            throw new InvalidDataException("嵌套选牌预算未生效或展开结果受并行度影响。");
     }
 
     // Transforming either of two identical Souls leaves the same pile for Glam's second play.
@@ -58,7 +86,7 @@ internal static class RepeatChoiceContracts
         }
     }
 
-    private static void Verify(Battle root, Rules rules, PlayerAction start)
+    private static void Verify(Battle root, Rules rules, PlayerAction start, bool nestedLoop = false)
     {
         RepeatCheckpoint checkpoint = new();
         PlayerAction first = start.WithChoice(1).WithChoice(2);
@@ -83,9 +111,10 @@ internal static class RepeatChoiceContracts
         for (int i = 0; i < request.OptionCount; i++)
         {
             Battle a = root, b = root;
-            if (Kernel.Step(ref a, first.WithChoice(1UL << i), rules, out _) != StepResult.Completed
-                || Kernel.Step(ref b, equivalent.WithChoice(1UL << i), rules, out _) != StepResult.Completed
-                || !Fingerprint.Equal(in a, in b))
+            StepResult step = Kernel.Step(ref a, first.WithChoice(1UL << i), rules, out var next);
+            if (step != Kernel.Step(ref b, equivalent.WithChoice(1UL << i), rules, out var other)
+                || (step == StepResult.Completed ? !Fingerprint.Equal(in a, in b)
+                    : !nestedLoop || !RepeatCheckpoint.BytesEqual(in next, in other)))
                 throw new InvalidDataException("汇合后继续选牌得到不同终态。");
         }
     }

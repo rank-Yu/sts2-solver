@@ -544,6 +544,14 @@ CrushUnder 和 DyingStar 在伤害前记录减力量的目标，死亡后新生�
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/distilled-chaos-nested-havoc.json play:0:255 play:0:255 potion:0:255
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/knife-trap-blocked-autoplay.json random:900245:100
 
+「幻景」自动打出另一张「幻景」时，外层应继续打出已经移入弃牌堆的两张防御。不可打出的牌留在消耗堆，已经生效并离开战斗的能力牌只结算一次。
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/eidolon-nested.json play:0:255 recapture
+
+连续弃牌期间，Tingsha 击杀施加 Dampen 的骑士，剩余手牌恢复升级后仍应按原顺序弃掉。
+
+    dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/discard-dampen.json end play:0:255 recapture
+
 临时属性的 BeforeApplied 引发死亡后，不再给已死亡的幻象补入临时能力：
 
     dotnet run --project tests/Differential -c Release -- --native-effect-check tests/Differential/fixtures/temporary-stat-death-before-apply.json random:1000555:100

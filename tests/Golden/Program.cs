@@ -24,6 +24,7 @@ try
             SearchContracts.Run();
             BrightestFlameContracts.Run();
             RepeatChoiceContracts.Run();
+            EidolonContracts.Run();
             SearchProgressContracts.Run();
             SearchResumeContracts.Run();
             PowerEvidenceContracts.Run();

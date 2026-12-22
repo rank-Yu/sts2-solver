@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "eidolon-nested",
+  "characterId": "NECROBINDER",
+  "encounterId": "FUZZY_WURM_CRAWLER_WEAK",
+  "seed": "NESTEDEIDOLON",
+  "ascension": 10,
+  "initialPlayerEnergy": 10,
+  "enemyCurrentHp": 500,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    { "cardId": "EIDOLON", "pile": "Hand", "upgradeLevels": 1 },
+    { "cardId": "EIDOLON", "pile": "Exhaust", "afflictionId": "HEXED" },
+    { "cardId": "ASCENDERS_BANE", "pile": "Exhaust" },
+    { "cardId": "DEFEND_NECROBINDER", "pile": "Exhaust", "afflictionId": "HEXED" },
+    { "cardId": "ASCENDERS_BANE", "pile": "Exhaust" },
+    { "cardId": "DEFEND_NECROBINDER", "pile": "Exhaust", "afflictionId": "HEXED" },
+    { "cardId": "SENTRY_MODE", "pile": "Exhaust", "afflictionId": "HEXED" }
+  ],
+  "powers": [{ "powerId": "HEX_POWER", "target": "Player", "amount": 1 }]
+}

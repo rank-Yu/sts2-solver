@@ -216,10 +216,8 @@ public sealed class Transfigure : CardDef
 }
 
 /// <summary>
-/// <c>Eidolon</c>: auto-play every Ethereal, playable card in the exhaust pile in pile order
-/// (<c>CardOnPlaySupport.Batch043</c>'s ApplyEidolon). The snapshot follows the existing engine's
-/// <c>ExhaustPile.Cards.Where(...).ToArray()</c>: positions are taken before the loop and shifted only by
-/// the removals of earlier plays, so a card that exhausts back into the pile is not played again.
+/// Eidolon snapshots the eligible card instances in exhaust order. An earlier play can itself
+/// be Eidolon and move the remaining cards to other piles before the outer loop reaches them.
 /// </summary>
 [ContentId("EIDOLON")]
 public sealed class Eidolon : CardDef
@@ -230,25 +228,41 @@ public sealed class Eidolon : CardDef
         int count = 0;
         for (int offset = 0; offset < x.B.ExhaustCount; offset++)
         {
-            Card card = Piles.At(ref x.B, Pile.Exhaust, offset);
+            ref readonly Card card = ref Piles.At(ref x.B, Pile.Exhaust, offset);
             if (Kernel.HasKeyword(x.B, card, Keywords.Ethereal)
                 && !Kernel.HasKeyword(x.B, card, Keywords.Unplayable))
             {
                 positions[count++] = offset;
             }
         }
-        for (int index = 0; index < count; index++)
+        if (count == 0)
+            return;
+        if (count == 1)
         {
-            int position = positions[index];
-            // A blocked auto-play still moves this card and the native loop attempts the rest.
-            Kernel.AutoPlay(ref x, Pile.Exhaust, position);
-            if (x.NeedsChoice || Kernel.IsOverOrEnding(x.B))
-                return;
-            for (int later = index + 1; later < count; later++)
+            Kernel.AutoPlay(ref x, Pile.Exhaust, positions[0]);
+            return;
+        }
+
+        Span<byte> marks = stackalloc byte[count];
+        Span<byte> outer = stackalloc byte[count];
+        int saved = Kernel.ReserveTransientMarks(ref x, count, out int first);
+        Kernel.MarkPileCards(ref x.B, Pile.Exhaust, positions[..count], marks, outer, first);
+        try
+        {
+            for (int i = 0; i < count; i++)
             {
-                if (positions[later] > position)
-                    positions[later]--;
+                // A power already resolved by a nested play has left combat.
+                if (!Kernel.TryFindUniqueTransientMark(x.B, marks[i], out Pile pile, out int index))
+                    continue;
+                Kernel.AutoPlay(ref x, pile, index);
+                if (x.NeedsChoice || Kernel.IsOverOrEnding(x.B) || x.B.Player.IsDead)
+                    return;
             }
+        }
+        finally
+        {
+            Kernel.RestoreMarkedCards(ref x.B, marks, outer);
+            Kernel.ReleaseTransientMarks(ref x, saved, first, count);
         }
     }
 }

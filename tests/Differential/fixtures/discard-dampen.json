@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "discard-dampen",
+  "characterId": "SILENT",
+  "encounterId": "KNIGHTS_ELITE",
+  "seed": "GAMBLE0",
+  "ascension": 10,
+  "actIndexForTest": 2,
+  "initialPlayerMaxHp": 500,
+  "initialPlayerHp": 500,
+  "initialPlayerEnergy": 3,
+  "initialEnemyCurrentHps": [
+    108,
+    97,
+    2
+  ],
+  "initialEnemyMoveIds": [
+    "RAM_MOVE",
+    "HEX",
+    "DAMPEN_MOVE"
+  ],
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "clearRunDeck": true,
+  "clearAllPowers": true,
+  "timeoutSeconds": 180,
+  "cards": [
+    {
+      "cardId": "CALCULATED_GAMBLE",
+      "pile": "Draw"
+    },
+    {
+      "cardId": "DEFEND_SILENT",
+      "upgradeLevels": 1,
+      "pile": "Draw",
+      "count": 4
+    }
+  ],
+  "relics": [
+    {
+      "relicId": "TINGSHA",
+      "addWithoutObtainedEffects": true
+    }
+  ]
+}

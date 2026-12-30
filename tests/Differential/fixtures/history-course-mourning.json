@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "history-course-mourning",
+  "characterId": "FOOL",
+  "encounterId": "FUZZY_WURM_CRAWLER_WEAK",
+  "seed": "COURSE456",
+  "initialPlayerEnergy": 8,
+  "enemyCurrentHp": 240,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    { "cardId": "MOURNING_BLOW", "pile": "Hand", "upgradeLevels": 1 },
+    { "cardId": "DEFEND_FOOL", "pile": "Draw", "count": 6 }
+  ],
+  "relics": [{ "relicId": "HISTORY_COURSE", "addWithoutObtainedEffects": true }]
+}

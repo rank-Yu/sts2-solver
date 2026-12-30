@@ -61,9 +61,8 @@ internal sealed class BattleProjections(NativeHistory history, PrivateStateLedge
                 target.Aux0 = ennui.DynamicVars.Cards.IntValue;
                 break;
             case LullabyPower lullaby:
-                int? completion = MegaCrit.Sts2.Core.Commands.MelodyCmd.AllMelodiesCompletion(lullaby.Owner.Player!);
-                target.Aux0 = completion.HasValue && NativeAccess.PowerData<LullabyPower.Data>(lullaby, "paidCompletions")
-                    .paidCompletions.Contains(completion.Value) ? 1 : 0;
+                target.Aux0 = history.MelodyGroupPaid(lullaby.Owner.Player!,
+                    NativeAccess.PowerData<LullabyPower.Data>(lullaby, "paidCompletions").paidCompletions);
                 break;
             case JugglingPower juggling:
                 target.Aux0 = NativeAccess.PowerData<JugglingPower.Data>(juggling, "attacksPlayedThisTurn").attacksPlayedThisTurn;
@@ -203,8 +202,7 @@ internal sealed class BattleProjections(NativeHistory history, PrivateStateLedge
                 break;
 
             case ConductorsBaton baton:
-                int? completion = MegaCrit.Sts2.Core.Commands.MelodyCmd.AllMelodiesCompletion(baton.Owner);
-                target.Counter = completion.HasValue && baton._triggeredCompletions.Contains(completion.Value) ? 1 : 0;
+                target.Counter = history.MelodyGroupPaid(baton.Owner, baton._triggeredCompletions);
                 break;
             case ArtOfWar:
                 (target.Counter, target.Aux) = Stateful(relic);

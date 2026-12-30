@@ -135,11 +135,23 @@ internal static partial class CombatControllerChecks
                 using NativeChoiceSurfaceLock locked = await waiting;
                 var map = MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.Instance!;
                 map.Open(isOpenedFromTopBar: true);
+                TaskCompletionSource pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
+                Task waitingForAction = CombatDeploymentTiming.WaitForTaskAsync(host, pending.Task,
+                    TimeSpan.FromMilliseconds(100), "action_timeout", "map", CancellationToken.None);
+                using CancellationTokenSource cancel = new();
+                Task canceled = CombatDeploymentTiming.WaitForTaskAsync(host, pending.Task,
+                    TimeSpan.FromMilliseconds(100), "action_timeout", "map", cancel.Token);
+                cancel.Cancel();
+                await ExpectChoiceCanceledAsync(canceled, check);
                 Task submit = NativeChoiceSurface.SelectAsync(host, locked, request,
                     [request.Options[^1]], CancellationToken.None);
                 await Task.Delay(TimeSpan.FromSeconds(31));
                 check("map_keeps_locked_selection_pending", !submit.IsCompleted && !selection.IsCompleted);
+                check("map_pauses_action_timeout", !waitingForAction.IsCompleted);
                 map.Close(false);
+                pending.SetResult();
+                await waitingForAction;
+                check("same_action_resumed", waitingForAction.IsCompletedSuccessfully);
                 await submit;
                 check("resumed_after_map", (await selection).Single() == request.Options[^1]);
             }

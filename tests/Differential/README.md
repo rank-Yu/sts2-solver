@@ -359,10 +359,11 @@ dotnet artifacts/bin/Differential/release/Differential.dll --healing-bound-check
 输出包含每一步动作、实际打出的卡牌计数、执行步数和结局，可按相同输入和种子重放。
 这项检查补充求解路线之外的动作顺序，不能替代搜索质量评估。
 
-旋律致胜回归核对“指挥棒”在战斗正式结束前的出牌后触发：
+旋律回归核对指挥棒在制胜出牌后的触发，以及敌方回合战败时本轮的触发记录。
 
 ```bash
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-melody-lethal.json play:0:2
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/fool-baton-enemy-turn.json play:0:2 end
 ```
 
 
@@ -637,4 +638,21 @@ dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check
 
 ```bash
 dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/sculpting-strike-multi.json play:0:2:5 recapture end
+```
+
+### 历史课复制已变形的攻击牌
+
+打出升级攻击，取回手牌后用 `PRIMAL_FORCE` 变形。验证当步状态、重新导入、固定前缀后的规则表和下回合复制效果。愚者用例覆盖「悲痛一击」打出后直接变为「悲伤」。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/history-course-transform.json play:0:2 play:0:255:1 play:0:255 recapture generation-closure end
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/history-course-mourning.json play:0:2 recapture generation-closure end
+```
+
+### 抉择重放受束缚的消耗牌
+
+选择受束缚的震荡波。第一次打出后，后续尝试仍将它送入消耗堆并触发消耗效果。连同抉择自身，本回合共计四次消耗。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/decisions-bound.json play:0:255:1
 ```

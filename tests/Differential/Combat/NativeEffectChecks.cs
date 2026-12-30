@@ -291,6 +291,11 @@ internal static class NativeEffectChecks
                 Check(Registry.Power(id));
             }
         }
+        if ((root.Flags & BattleFlags.HistoryCourseCardPresent) != 0)
+        {
+            _ = rules.Card(root.HistoryCourseCard.Id, root.HistoryCourseCard.Upgrade);
+            Check(Registry.Card(root.HistoryCourseCard.Id));
+        }
         for (int i = 0; i < root.CardCount; i++)
             Check(Registry.Card(root.Cards[i].Id));
         for (int i = 0; i < root.PotionSlotCount; i++)

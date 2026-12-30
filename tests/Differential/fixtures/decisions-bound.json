@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "decisions-bound",
+  "characterId": "REGENT",
+  "encounterId": "QUEEN_BOSS",
+  "seed": "BOUND23",
+  "clearPlayerPiles": true,
+  "initialPlayerEnergy": 8,
+  "initialPlayerStars": 10,
+  "enemyCurrentHp": 200,
+  "cards": [
+    { "cardId": "DECISIONS_DECISIONS", "pile": "Hand" },
+    { "cardId": "SHOCKWAVE", "pile": "Hand", "afflictionId": "BOUND" },
+    { "cardId": "STRIKE_REGENT", "pile": "Draw", "count": 6 }
+  ],
+  "powers": [
+    { "powerId": "CHAINS_OF_BINDING_POWER", "target": "Player", "amount": 3 }
+  ]
+}

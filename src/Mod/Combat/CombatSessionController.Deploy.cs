@@ -231,7 +231,7 @@ internal static partial class CombatSessionController
             PublishSnapshot();
         }
         if (endedTurn)
-            await KickAutoSearchIfNeededAsync();
+            ScheduleTurnAfterDeployment();
     }
 
     private static void ReleaseDeployment(CombatDeploymentSession deployment)

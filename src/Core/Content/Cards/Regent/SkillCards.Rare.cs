@@ -61,20 +61,19 @@ public sealed class DecisionsDecisions : CardDef
                 if (index > 0 && x.RepeatCheckpoint is { } checkpoint && x.AllChoicesConsumed)
                     checkpoint.Observe(ref x, RepeatLoop.SelectedSkill, repeatStart, index, repeats,
                         repeated, leftCombat);
-                bool played;
                 Card playedCard;
                 Pile resultPile;
                 int resultIndex;
                 if (Kernel.TryFindUniqueTransientMark(x.B, mark, out Pile pile, out int position))
                 {
-                    played = Kernel.AutoPlay(ref x, pile, position, Limits.NoOwner, skipXCapture: false,
+                    Kernel.AutoPlay(ref x, pile, position, Limits.NoOwner, skipXCapture: false,
                         out playedCard, out resultPile, out resultIndex);
                 }
                 else if (leftCombat)
                 {
                     // The existing engine's AutoPlay re-adds a live card whose GetPile(State) is null
                     // and plays it again (a Power that left combat on its previous play).
-                    played = Kernel.AutoPlay(ref x, repeated, Limits.NoOwner, skipXCapture: false,
+                    Kernel.AutoPlay(ref x, repeated, Limits.NoOwner, skipXCapture: false,
                         historyCourseDupe: false, out playedCard, out resultPile, out resultIndex);
                 }
                 else
@@ -84,8 +83,8 @@ public sealed class DecisionsDecisions : CardDef
                 }
                 if (x.NeedsChoice)
                     return;
-                if (!played)
-                    break;
+                // The native loop attempts every repeat. A blocked play (e.g. Bound) still
+                // moves this instance to its result pile and can trigger exhaust again.
                 repeated = playedCard;
                 leftCombat = resultIndex < 0;
             }

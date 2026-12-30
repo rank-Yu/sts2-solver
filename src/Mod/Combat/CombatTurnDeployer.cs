@@ -67,11 +67,10 @@ internal sealed class CombatTurnDeployer(
         for (int actionIndex = 0; actionIndex < actions.Length; actionIndex++)
         {
             ReplayedAction action = actions[actionIndex];
-            token.ThrowIfCancellationRequested();
-            if (stopRequested?.Invoke() == true)
-                return StoppedDeployment();
             if (action.Action.Kind == PlayerActionKind.EndTurn)
                 continue;
+            if (!await ReadyToActAsync())
+                return StoppedDeployment();
             actionStarted?.Invoke(action);
 #if STS2_SOLVER_TESTING
             if (CombatControllerTestHooks.ForceDeploymentFailure?.Invoke(action, turn)
@@ -130,7 +129,7 @@ internal sealed class CombatTurnDeployer(
 
         if (!CombatManager.Instance.IsInProgress || !IsSamePlayableTurn(turn))
             return new CombatTurnDeployment(false, false, null, null, [], false, null);
-        if (stopRequested?.Invoke() == true)
+        if (!await ReadyToActAsync())
             return StoppedDeployment();
         if (endTurn == null)
             return new CombatTurnDeployment(false, false, "turn_plan_exhausted",
@@ -209,6 +208,19 @@ internal sealed class CombatTurnDeployer(
         finally
         {
             CombatDeploymentTiming.RestoreFastMode(originalFastMode);
+        }
+
+        async ValueTask<bool> ReadyToActAsync()
+        {
+            while (true)
+            {
+                token.ThrowIfCancellationRequested();
+                if (stopRequested?.Invoke() == true)
+                    return false;
+                if (!CombatDeploymentTiming.IsSuspended(host))
+                    return true;
+                await CombatFrameWaiter.NextFrameAsync(host);
+            }
         }
 
         static CombatTurnDeployment Failure(string reason, string detail)

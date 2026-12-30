@@ -142,6 +142,20 @@ internal sealed class NativeHistory
             && ReferenceEquals(entry.CardPlay.Player.Creature, owner)
             && entry.Props.IsCardOrMonsterMove()).DistinctBy(entry => entry.CardPlay).Count();
 
+    // Baton and Lullaby retain their paid groups until the next player turn. During an
+    // enemy turn MelodyCmd only sees enemy-side plays, even when capturing a defeat.
+    public int MelodyGroupPaid(Player player, HashSet<int> paid)
+    {
+        if (paid.Count == 0)
+            return 0;
+        int group = CombatManager.Instance.History.Entries.Count(entry =>
+            entry is MelodiesLostEntry && ReferenceEquals(entry.Actor, player.Creature)
+            && entry.CurrentSide == CombatSide.Player
+            && entry._playerTurnNumbers.TryGetValue(player.NetId, out int turn)
+            && turn == player.PlayerCombatState!.TurnNumber);
+        return paid.Contains(group) ? 1 : 0;
+    }
+
     public int CardsExhaustedThisTurn(Creature owner)
         => _cardsExhausted.Count(entry => ThisTurn(entry) && ReferenceEquals(entry.Actor, owner));
 

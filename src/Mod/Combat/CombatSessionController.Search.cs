@@ -60,6 +60,11 @@ internal static partial class CombatSessionController
             ModLog.Info($"[Sts2Solver] CONTROLLER_SEARCH_REJECT reason={rejection}");
             return;
         }
+        if (reason == CombatSearchReason.AutoTurnStart)
+        {
+            _autoTurnStartTurn = turn;
+            ModLog.Info($"[Sts2Solver] CONTROLLER_AUTO_SEARCH turn={turn} run={_runCombat}");
+        }
         ClearFailureState();
         bool continuation = resume != null;
         InvalidateSearchContinuation(continuation ? "consumed" : "new_search");
@@ -273,6 +278,10 @@ internal static partial class CombatSessionController
     {
         try
         {
+#if STS2_SOLVER_TESTING
+            if (CombatControllerTestHooks.BeforeSearchRun is { } beforeRun)
+                await beforeRun(session.StartTurn, session.Cancellation.Token);
+#endif
             CombatSearchRun run = await RunPortfolioAsync(session, () => StartSearchRun(session));
             if (!ReferenceEquals(_search, session))
                 return;

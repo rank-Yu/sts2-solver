@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "history-course-transform",
+  "characterId": "IRONCLAD",
+  "encounterId": "FUZZY_WURM_CRAWLER_WEAK",
+  "seed": "COURSE123",
+  "initialPlayerEnergy": 8,
+  "enemyCurrentHp": 240,
+  "clearPlayerHand": true,
+  "clearPlayerPiles": true,
+  "cards": [
+    { "cardId": "STRIKE_IRONCLAD", "pile": "Hand", "upgradeLevels": 1 },
+    { "cardId": "HOLOGRAM", "pile": "Hand" },
+    { "cardId": "PRIMAL_FORCE", "pile": "Hand" },
+    { "cardId": "DEFEND_IRONCLAD", "pile": "Draw", "count": 6 }
+  ],
+  "relics": [{ "relicId": "HISTORY_COURSE", "addWithoutObtainedEffects": true }]
+}

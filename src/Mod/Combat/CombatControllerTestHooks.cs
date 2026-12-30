@@ -11,6 +11,8 @@ namespace Sts2Solver;
 
 internal static class CombatControllerTestHooks
 {
+    internal static Func<int, CancellationToken, Task>? BeforeSearchRun { get; set; }
+
     internal static Func<CombatState, int, CancellationToken, Task>? BeforeAutoSearch { get; set; }
 
     /// <summary>Returns a deployment failure reason for the action, or null to execute it.</summary>

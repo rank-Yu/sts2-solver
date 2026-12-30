@@ -847,6 +847,8 @@ internal static class NativeChoiceSurface
     private static readonly FieldInfo ChoosePeek = AccessTools.Field(typeof(NChooseACardSelectionScreen), "_peekButton");
     private static readonly FieldInfo GridPeek = AccessTools.Field(typeof(NCardGridSelectionScreen), "_peekButton");
 
+    internal static bool CombatCovered => IsCovered(null) || NOverlayStack.Instance?.Peek() != null;
+
     private static bool IsCovered(Node? surface)
         => NMapScreen.Instance?.IsOpen == true || NCapstoneContainer.Instance?.InUse == true
             || NModalContainer.Instance?.OpenModal != null || surface switch

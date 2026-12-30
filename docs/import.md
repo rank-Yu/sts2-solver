@@ -55,7 +55,7 @@ Battle battle = BattleImporter.Import(combatState, player, rules, options);
 | `DetachedCards` | `NightmarePower.selectedCard`、`SwipePower.StolenCard` | 直接读 |
 | `DecimalVars` | `DynamicVars` 与规则基值的差 | `DecimalVars.TryAllocate/TryCanonicalize` |
 | `Counters` | `CombatManager.History` 的 13 类条目，加上根上为 0 的账本 | 独立实现，对照 `RootCombatHistorySnapshot`、`SimulatedCombatState` 的 getter |
-| `HistoryCourseCard` | `CombatManager.History.CardPlaysFinished` | 持有历史课时取玩家最后一次打完的非复制攻击牌，与历史课在自动出牌阶段的查找相同：出牌阶段的根取本回合，回合开始（准备）根取上一个玩家回合；槽里放这张牌在牌堆中的导入值，并给原牌标记来源。结束阶段也可读取当前记录；没有历史记录时保持空槽。牌已不在牌堆中，或根处于自动出牌阶段（历史课可能已触发）时显式拒绝 |
+| `HistoryCourseCard` | `CombatManager.History.CardPlaysFinished` | 历史课记录玩家最后打完的非复制攻击牌。准备阶段取上个玩家回合，出牌和结束阶段取本回合。原牌在牌堆中时按实例标记来源，变形或离场后从出牌记录读取原牌，编译其规则和生成内容。无记录时留空。自动预打出阶段已有记录时无法确定遗物是否已触发，拒绝导入 |
 
 敌人的 `PoweredAttackHitsThisTurn` 从原生 History 统计，导入和内核都接受 0–65535 次命中，超过上限明确拒绝。
 

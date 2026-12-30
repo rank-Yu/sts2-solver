@@ -488,3 +488,19 @@ dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check
 ```bash
 dotnet artifacts/bin/Differential/release/Differential.dll --setup-enumerate opening-imbued-generation
 ```
+
+### 历史课复制已变形的攻击牌
+
+打出升级攻击，取回手牌后用 `PRIMAL_FORCE` 变形。验证当步状态、重新导入、固定前缀后的规则表和下回合复制效果。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/history-course-transform.json play:0:2 play:0:255:1 play:0:255 recapture generation-closure end
+```
+
+### 抉择重放受束缚的消耗牌
+
+选择受束缚的震荡波。第一次打出后，后续尝试仍将它送入消耗堆并触发消耗效果。连同抉择自身，本回合共计四次消耗。
+
+```bash
+dotnet artifacts/bin/Differential/release/Differential.dll --native-effect-check tests/Differential/fixtures/decisions-bound.json play:0:255:1
+```

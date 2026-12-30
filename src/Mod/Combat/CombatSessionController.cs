@@ -901,6 +901,15 @@ internal static partial class CombatSessionController
             _pendingTurnStartedState = state;
             return;
         }
+        // A player can finish a turn while its search is still running. Its root is obsolete.
+        if (_search is { } previous && previous.StartTurn != turn)
+        {
+            CountCancelledSearch();
+            CancelSearch();
+            _finishedSearch = BuildFinishedSearch(previous, null, "cancelled", "cancelled");
+            _phase = CombatUiPhase.WaitingTurn;
+            PublishSnapshot();
+        }
         ResetConsecutiveFailures(turn);
         if (_automaticSearchPaused
             && _automaticSearchPausedTurn is { } stoppedTurn
@@ -973,6 +982,13 @@ internal static partial class CombatSessionController
 #if STS2_SOLVER_TESTING
             await CombatControllerTestHooks.BeforeAutoSearchAsync(state, turn, token);
 #endif
+            // The executor may have finished while a queued action still awaits a choice.
+            while (IsPlayable(state, turn) && _search == null && _deployment == null
+                && !_automaticSearchPaused && !ActionsSettled())
+            {
+                await CombatFrameWaiter.NextFrameAsync(host);
+                token.ThrowIfCancellationRequested();
+            }
             if (!_combatActive
                 || IsMultiplayerSession
                 || _automaticSearchPaused
@@ -1117,8 +1133,14 @@ internal static partial class CombatSessionController
 
     // A card or potion awaiting a choice leaves the executor idle but remains in the player's queue.
     private static bool ActionsSettled()
-        => RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted
+    {
+#if STS2_SOLVER_TESTING
+        if (CombatControllerTestHooks.ForceActionsRunningForTest)
+            return false;
+#endif
+        return RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted
             && RunManager.Instance.ActionQueueSet.IsEmpty;
+    }
 
     /// <summary>
     /// Refreshes the search/execute gates while no worker is owned by the controller. The only
@@ -1306,11 +1328,7 @@ internal static partial class CombatSessionController
             rejection = "executing";
             return false;
         }
-        bool actionsRunning = !ActionsSettled();
-#if STS2_SOLVER_TESTING
-        actionsRunning |= CombatControllerTestHooks.ForceActionsRunningForTest;
-#endif
-        if (actionsRunning)
+        if (!ActionsSettled())
         {
             rejection = "actions_running";
             return false;
@@ -1487,43 +1505,18 @@ internal static partial class CombatSessionController
         return !enemiesAlive ? "victory" : null;
     }
 
-    private static async Task KickAutoSearchIfNeededAsync()
+    // Some turn transitions finish before the native TurnStarted callback reaches us.
+    // Use the same queue/choice wait as the callback, never a second dispatch path.
+    private static void ScheduleTurnAfterDeployment()
     {
-        if (!_combatActive
-            || _search != null
-            || _deployment != null
-            || !ShouldAutomaticallySearchNextTurn
-            || _automaticSearchPaused
-            || _state == null
-            || _player?.PlayerCombatState is not { Phase: PlayerTurnPhase.Play } state)
+        if (_turnSchedule == null && _search == null && _deployment == null
+            && ShouldAutomaticallySearchNextTurn && !_automaticSearchPaused
+            && _state is { } state && IsPlayable(state, CurrentTurn()))
         {
-            return;
+            OnTurnStarted(state);
         }
-        int turn = state.TurnNumber;
-        if (!IsPlayable(_state, turn))
-            return;
-        NGame? host = NGame.Instance;
-        if (host != null)
-            await CombatFrameWaiter.NextFrameAsync(host);
-        if (!IsPlayable(_state!, turn) || _search != null || _deployment != null)
-            return;
-#if STS2_SOLVER_TESTING
-        await CombatControllerTestHooks.BeforeAutoSearchAsync(_state!, turn,
-            _combatCancellation.Token);
-        if (!IsPlayable(_state!, turn) || _search != null || _deployment != null)
-            return;
-#endif
-        RequestAutoTurnStartSearch(turn);
     }
 
-    /// <summary>
-    /// Dispatches the one automatic search owned by a turn start. Native TurnStarted can arrive
-    /// more than once for the same turn (the event itself plus a pending replay after a setup page
-    /// or deployment releases), and the deployment fallback can race the scheduled turn-start
-    /// task. Both routes come through here so a turn never issues two automatic searches.
-    /// It re-checks the auto-search switch, so a search scheduled before the player turns it off is
-    /// dropped when it finally runs.
-    /// </summary>
     private static void RequestAutoTurnStartSearch(int turn)
     {
         if (!ShouldAutomaticallySearchNextTurn)
@@ -1539,8 +1532,6 @@ internal static partial class CombatSessionController
                 $"[Sts2Solver] CONTROLLER_AUTO_TURN_START_SKIP turn={turn} reason=already_requested");
             return;
         }
-        _autoTurnStartTurn = turn;
-        ModLog.Info($"[Sts2Solver] CONTROLLER_AUTO_SEARCH turn={turn} run={_runCombat}");
         RequestSearch(CombatSearchReason.AutoTurnStart, deployWhenReady: false);
     }
 

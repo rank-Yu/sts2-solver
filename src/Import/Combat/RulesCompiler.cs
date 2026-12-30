@@ -226,6 +226,12 @@ public static partial class RulesCompiler
                 $"怪物规则 {known.Count}+{spawnClosure.Count}");
 
         List<(string CardId, int Upgrade)> detachedCards = [];
+        if (hasHistoryCourse && history.HistoryCourseAttack(player,
+                lastPlayerTurn: playerState.Phase == PlayerTurnPhase.Start) is { } attack
+            && !builder.HasCard(CardId(attack), attack.CurrentUpgradeLevel))
+        {
+            detachedCards.Add((attack.Id.Entry, attack.CurrentUpgradeLevel));
+        }
         foreach (PowerModel power in EffectivePowers(state))
         {
             if (power is NightmarePower nightmare)

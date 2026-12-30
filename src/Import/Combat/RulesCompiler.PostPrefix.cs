@@ -157,6 +157,11 @@ public static partial class RulesCompiler
                 $"怪物规则 {root.EnemyCount}+{spawnClosure.Count}");
 
         List<(string CardId, int Upgrade)> detachedCards = [];
+        if ((root.Flags & BattleFlags.HistoryCourseCardPresent) != 0
+            && !builder.HasCard(root.HistoryCourseCard.Id, root.HistoryCourseCard.Upgrade))
+        {
+            detachedCards.Add((Registry.Card(root.HistoryCourseCard.Id).NativeId, root.HistoryCourseCard.Upgrade));
+        }
         for (int index = 0; index < Limits.DetachedCards; index++)
         {
             ref readonly Card card = ref root.DetachedCards[index];

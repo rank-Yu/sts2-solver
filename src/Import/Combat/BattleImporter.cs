@@ -610,7 +610,7 @@ public static partial class BattleImporter
     private static void ImportCards(ref Battle battle, Player player, PlayerCombatState playerState, Rules rules,
         NativeHistory history, ImportOptions options)
     {
-        Dictionary<CardModel, int> dampen = [];
+        Dictionary<CardModel, int> dampen = new(ReferenceEqualityComparer.Instance);
         foreach (DampenPower power in player.Creature.Powers.OfType<DampenPower>())
         {
             if (power.Amount <= 0)
@@ -619,10 +619,14 @@ public static partial class BattleImporter
             foreach ((CardModel card, int level) in upgrades)
                 dampen[card] = level;
         }
-        HashSet<CardModel> imported = new(ReferenceEqualityComparer.Instance);
-        Dictionary<CardModel, int>? values = rules.HasHistoryCourse
-            ? new(ReferenceEqualityComparer.Instance)
+        bool beforeHandDraw = playerState.Phase == PlayerTurnPhase.Start;
+        CardModel? attack = rules.HasHistoryCourse
+            ? history.HistoryCourseAttack(player, lastPlayerTurn: beforeHandDraw)
             : null;
+        if (attack != null && playerState.Phase == PlayerTurnPhase.AutoPrePlay)
+            throw new UnsupportedImportException(ImportReason.Unrepresentable,
+                $"历史课在回合阶段 {playerState.Phase} 的记录无法表示");
+        int sourceIndex = -1;
         (CardPile Pile, Pile Target)[] piles =
         [
             (playerState.Hand, Pile.Hand),
@@ -635,69 +639,62 @@ public static partial class BattleImporter
         {
             foreach (CardModel card in pile.Cards)
             {
-                imported.Add(card);
-                int originalUpgrade = dampen.TryGetValue(card, out int level) ? level : -1;
-                // A turn-setup root reports the exact card objects captured at the Start snapshot;
-                // cards created during setup (Toolbox's chosen card) are not in that set and therefore
-                // carry CreatedAfterRoot, matching CombatSolver's _liveCardsAtSnapshot. Older callers
-                // without the set keep the run-deck-source approximation for setup roots.
-                bool rootCard = options.RootCards is { } rootCards
-                    ? rootCards.Contains(card)
-                    : !options.TurnSetupRoot || card.DeckVersion != null;
-                Card value = Card(ref battle, card, rules, rootCard, originalUpgrade);
-                if (card is SovereignBlade)
-                {
-                    // At a live boundary the native BaseReplayCount already includes every
-                    // SwordSage amount this blade has seen, so its applied-replay ledger is the
-                    // current power amount. Importing the root baseline here would make the next
-                    // NormalizeSwordSageReplays add the delta a second time. A fresh root capture
-                    // keeps the frozen root baseline the old bridge recorded.
-                    value.Private = options.Reconciliation
-                        ? checked((short)CurrentSwordSageAmount(in battle))
-                        : checked((short)rules.RootSwordSageAmount);
-                }
-                else if (history.FetchPlayedThisTurn(card))
-                    value.Private |= FetchPlayedBit;
-                if (history.ReturnsToHand(card, beforeHandDraw: playerState.Phase == PlayerTurnPhase.Start))
-                    value.ReturnToHandNextTurn = true;
-                values?.Add(card, battle.CardCount);
+                if (ReferenceEquals(card, attack))
+                    sourceIndex = battle.CardCount;
+                Card value = ReadCard(ref battle, card);
                 Piles.Append(ref battle, target, value);
             }
         }
-        if (values != null)
-            ImportHistoryCourseCard(ref battle, player, playerState, history, values);
+        // 历史课复制出牌记录中的原对象。变形或移除后仍保留原牌的值，不能把来源标给替代牌。
+        if (attack != null)
+        {
+            Card source;
+            if (sourceIndex >= 0)
+            {
+                battle.Cards[sourceIndex].HistoryCourseRole = 1;
+                source = battle.Cards[sourceIndex];
+            }
+            else
+            {
+                source = ReadCard(ref battle, attack);
+                // 与内核在原牌离场前保存的值一致，复制品不继承离场标记。
+                source.Flags &= ~CardFlags.RemovedFromState;
+            }
+            battle.HistoryCourseCard = Kernel.HistoryCourseValue(source);
+            battle.Flags |= BattleFlags.HistoryCourseCardPresent;
+        }
         foreach (CardModel card in dampen.Keys)
         {
-            if (imported.Contains(card))
-                continue;
             if (card.HasBeenRemovedFromState)
                 continue;
             throw new UnsupportedImportException(ImportReason.Unrepresentable,
-                $"Dampen 记录不在牌堆中：{card.Id.Entry}");
+                $"Dampen 记录找不到原牌：{card.Id.Entry}");
         }
-    }
 
-    /// <summary>
-    /// <see cref="Battle.HistoryCourseCard"/>: the attack HistoryCourse will copy, as its card row in the
-    /// piles. A Play root holds this turn's last attack (the kernel records each finished attack); a Start
-    /// root still holds last turn's, which the coming AutoPrePlay takes. During AutoPrePlay the relic may
-    /// already have fired, so such a root is not represented.
-    /// </summary>
-    private static void ImportHistoryCourseCard(ref Battle battle, Player player, PlayerCombatState playerState,
-        NativeHistory history, Dictionary<CardModel, int> values)
-    {
-        if (history.HistoryCourseAttack(player, lastPlayerTurn: playerState.Phase == PlayerTurnPhase.Start)
-            is not { } attack)
-            return;
-        if (playerState.Phase == PlayerTurnPhase.AutoPrePlay)
-            throw new UnsupportedImportException(ImportReason.Unrepresentable,
-                $"历史课在回合阶段 {playerState.Phase} 的记录无法表示");
-        if (!values.TryGetValue(attack, out int sourceIndex))
-            throw new UnsupportedImportException(ImportReason.Unrepresentable,
-                $"历史课记录的攻击牌不在牌堆中：{attack.Id.Entry}");
-        battle.Cards[sourceIndex].HistoryCourseRole = 1;
-        battle.HistoryCourseCard = Kernel.HistoryCourseValue(battle.Cards[sourceIndex]);
-        battle.Flags |= BattleFlags.HistoryCourseCardPresent;
+        Card ReadCard(ref Battle battle, CardModel card)
+        {
+            int originalUpgrade = dampen.Remove(card, out int level) ? level : -1;
+            bool rootCard = options.RootCards is { } rootCards
+                ? rootCards.Contains(card)
+                : !options.TurnSetupRoot || card.DeckVersion != null;
+            Card value = Card(ref battle, card, rules, rootCard, originalUpgrade);
+            if (card is SovereignBlade)
+            {
+                // At a live boundary the native BaseReplayCount already includes every
+                // SwordSage amount this blade has seen, so its applied-replay ledger is the
+                // current power amount. Importing the root baseline here would make the next
+                // NormalizeSwordSageReplays add the delta a second time. A fresh root capture
+                // keeps the frozen root baseline the old bridge recorded.
+                value.Private = options.Reconciliation
+                    ? checked((short)CurrentSwordSageAmount(in battle))
+                    : checked((short)rules.RootSwordSageAmount);
+            }
+            else if (history.FetchPlayedThisTurn(card))
+                value.Private |= FetchPlayedBit;
+            if (history.ReturnsToHand(card, beforeHandDraw))
+                value.ReturnToHandNextTurn = true;
+            return value;
+        }
     }
 
     private static Card Card(ref Battle battle, CardModel card, Rules rules, bool rootCard, int dampenOriginalUpgrade)

@@ -164,6 +164,7 @@ internal static class TestSession
                 // needs to change mode before the scheduled search runs, and the once-per-turn
                 // scenario needs the search failure hook installed before the first event.
                 bool deferTurnStartResume = scenarioName is "manual_switch_at_turn_start"
+                    or "auto_search_cross_turn"
                     or "auto_turn_start_once";
                 bool turnSetupTurnTwo = TurnSetupTurnTwoScenario(scenarioName);
                 bool turnSetupTakeover = request.TurnSetupTakeoverForTest

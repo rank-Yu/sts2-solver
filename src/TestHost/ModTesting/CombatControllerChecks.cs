@@ -103,6 +103,9 @@ internal static partial class CombatControllerChecks
                 case "manual_switch_at_turn_start":
                     await ManualSwitchAtTurnStartAsync(host, Check, Action);
                     break;
+                case "auto_search_cross_turn":
+                    await AutoSearchCrossTurnAsync(host, Check, Action);
+                    break;
                 case "auto_turn_start_once":
                     await AutoTurnStartOnceAsync(host, Check, Action);
                     break;
@@ -442,6 +445,7 @@ internal static partial class CombatControllerChecks
             CombatControllerTestHooks.ChoiceHandedOffForTest = null;
             CombatControllerTestHooks.ForceChoicePlanUnderflowOnce = false;
             CombatControllerTestHooks.ForceCardChoicePlanUnderflowOnce = false;
+            CombatControllerTestHooks.BeforeSearchRun = null;
             CombatControllerTestHooks.BeforeAutoSearch = null;
             CombatControllerTestHooks.ForceDeploymentFailure = null;
             CombatControllerTestHooks.ForceActionsRunningForTest = false;
@@ -607,8 +611,20 @@ internal static partial class CombatControllerChecks
     private static async Task AutoTurnStartOnceAsync(NGame host, Check check, Action action)
     {
         CombatControllerTestHooks.ForceSearchFailure = static _ => "search_failed";
+        bool atDispatch = false;
+        CombatControllerTestHooks.BeforeAutoSearch = (_, _, _) =>
+        {
+            atDispatch = true;
+            CombatControllerTestHooks.ForceActionsRunningForTest = true;
+            return Task.CompletedTask;
+        };
         CombatSessionController.ResumeAutoSearchForTest();
         action("resume_turn_start");
+        await WaitAsync(host, _ => atDispatch, 900, "turn-start action queued");
+        await Frames(host, 5);
+        check("wait_for_actions", Snapshot().Searches == 0, Snapshot().Searches.ToString());
+        CombatControllerTestHooks.BeforeAutoSearch = null;
+        CombatControllerTestHooks.ForceActionsRunningForTest = false;
         CombatUiSnapshot failed = await WaitAsync(host,
             static s => s.Phase == CombatUiPhase.Failed && !s.IsSearching, 1800,
             "first automatic turn-start failure");
@@ -624,6 +640,26 @@ internal static partial class CombatControllerChecks
         check("failure_retained", after.Phase == CombatUiPhase.Failed
             && after.ErrorCode == "search_failed", $"{after.Phase}/{after.ErrorCode ?? "-"}");
         CombatControllerTestHooks.ForceSearchFailure = null;
+    }
+
+    private static async Task AutoSearchCrossTurnAsync(NGame host, Check check, Action action)
+    {
+        CancellationToken first = default;
+        CombatControllerTestHooks.BeforeSearchRun = (turn, token) =>
+        {
+            if (turn != 1)
+                return Task.CompletedTask;
+            first = token;
+            return Task.Delay(Timeout.Infinite, token);
+        };
+        CombatSessionController.ResumeAutoSearchForTest();
+        await WaitAsync(host, s => first.CanBeCanceled && s.IsSearching, 900, "turn one search");
+        await ForceEndTurnAsync(host);
+        action("advance_during_search");
+        CombatUiSnapshot next = await WaitAsync(host, s => s.Turn == 2 && s.Searches == 2
+            && s.CurrentTurnRouteReady && !s.IsSearching, 1800, "fresh turn two route");
+        check("stale_search_cancelled", first.IsCancellationRequested);
+        check("one_search_per_turn", next.Searches == 2, next.Searches.ToString());
     }
 
     private static async Task AutoSearchFullAsync(NGame host, Check check, Action action)

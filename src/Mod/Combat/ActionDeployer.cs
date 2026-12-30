@@ -3,7 +3,6 @@
 // DeployCurrentTurn/EnqueueAndCaptureActionAsync at a62f1850 (MIT, Copyright (c) 2026 Torch1230 and
 // contributors). Choices use the automated ICardSelector surface instead of the visible-screen
 // driver, so headless and visible runs take the same card-selection path.
-using System.Diagnostics;
 using Godot;
 using Sts2Solver.Simulation.Combat;
 using Sts2Solver.Import;
@@ -402,12 +401,9 @@ internal sealed class ActionDeployer(
         try
         {
             enqueue();
-            return await captured.Task.WaitAsync(ActionTimeout, token);
-        }
-        catch (TimeoutException)
-        {
-            throw new DeploymentFailureException("action_not_enqueued",
-                "动作已请求但没有进入原版动作队列。");
+            await CombatDeploymentTiming.WaitForTaskAsync(host, captured.Task, ActionTimeout,
+                "action_not_enqueued", "动作已请求但没有进入原版动作队列。", token);
+            return await captured.Task;
         }
         finally
         {
@@ -418,7 +414,8 @@ internal sealed class ActionDeployer(
     private async Task AwaitActionAsync(GameAction action, string kind,
         PlannedNativeSelector selector, CancellationToken token)
     {
-        await Task.WhenAny(action.CompletionTask, selector.Failure).WaitAsync(ActionTimeout, token);
+        await CombatDeploymentTiming.WaitForTaskAsync(host, Task.WhenAny(action.CompletionTask, selector.Failure),
+            ActionTimeout, "action_timeout", $"等待原版动作 {kind} 完成超时。", token);
         if (selector.FailureDetail is { } mismatch)
             throw new DeploymentFailureException("choice_mismatch", mismatch);
         await action.CompletionTask;
@@ -436,8 +433,8 @@ internal sealed class ActionDeployer(
     private async Task WaitForBoundaryAsync(Battle expected, CancellationToken token,
         PlannedNativeSelector selector, int terminalPlayTurn = int.MaxValue)
     {
-        Stopwatch watch = Stopwatch.StartNew();
-        Stopwatch? continuedWatch = null;
+        CombatDeploymentTiming.ActiveClock clock = new();
+        TimeSpan? continuedSince = null;
         while (true)
         {
             if (selector.FailureDetail is { } mismatch)
@@ -463,25 +460,22 @@ internal sealed class ActionDeployer(
                     && playState.TurnNumber >= terminalPlayTurn
                     && RunManager.Instance.ActionExecutor.FinishedExecutingActions().IsCompleted)
                 {
-                    continuedWatch ??= Stopwatch.StartNew();
-                    if (continuedWatch.Elapsed >= TerminalContinuedSettle)
+                    continuedSince ??= clock.Elapsed;
+                    if (clock.Elapsed - continuedSince.Value >= TerminalContinuedSettle)
                         return;
                 }
                 else
                 {
-                    continuedWatch = null;
+                    continuedSince = null;
                 }
-                if (watch.Elapsed > BoundaryTimeout)
+                if (clock.Elapsed > BoundaryTimeout)
                 {
                     throw new DeploymentFailureException("boundary_timeout",
                         $"预测战斗结束，等待原生战斗结束超时（turn={expected.PlayerTurn} " +
                         $"outcome={expected.Outcome}）。");
                 }
-                await CombatFrameWaiter.NextFrameAsync(host);
-                continue;
             }
-            Player? current = LocalContext.GetMe(live);
-            if (current?.PlayerCombatState is { } state
+            else if (LocalContext.GetMe(live)?.PlayerCombatState is { } state
                 && live.CurrentSide == CombatSide.Player
                 && state.Phase == PlayerTurnPhase.Play
                 && state.TurnNumber == expected.PlayerTurn
@@ -490,14 +484,16 @@ internal sealed class ActionDeployer(
             {
                 return;
             }
-            if (watch.Elapsed > BoundaryTimeout)
+            else if (clock.Elapsed > BoundaryTimeout)
             {
+                Player? current = LocalContext.GetMe(live);
                 throw new DeploymentFailureException("boundary_timeout",
                     $"等待预测边界 turn={expected.PlayerTurn} phase={expected.Phase} 超时。" +
                     $"live_side={live.CurrentSide} live_phase={current?.PlayerCombatState?.Phase} " +
                     $"live_turn={current?.PlayerCombatState?.TurnNumber} in_progress={CombatManager.Instance.IsInProgress}");
             }
             await CombatFrameWaiter.NextFrameAsync(host);
+            clock.Tick(host);
         }
     }
 
@@ -510,8 +506,8 @@ internal sealed class ActionDeployer(
     {
         token.ThrowIfCancellationRequested();
         Task finished = RunManager.Instance.ActionExecutor.FinishedExecutingActions();
-        if (!finished.IsCompleted)
-            await finished.WaitAsync(TimeSpan.FromSeconds(30), token);
+        await CombatDeploymentTiming.WaitForTaskAsync(host, finished, TimeSpan.FromSeconds(30),
+            "settle_timeout", "等待原版动作队列清空超时。", token);
         if (planned.After.Outcome == Outcome.None
             && planned.After.PlayerTurn > planned.Before.PlayerTurn)
         {
